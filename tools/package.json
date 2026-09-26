@@ -1,0 +1,10 @@
+{
+  "name": "taxonomy-tools",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "mammoth": "^1.8.0"
+  }
+}
