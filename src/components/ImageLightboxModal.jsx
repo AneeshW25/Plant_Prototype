@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCcw, Download, ExternalLink, Leaf } from 'lucide-react';
+import { handleImageError } from '../services/plantService';
 
 export default function ImageLightboxModal({ isOpen, onClose, images = [], initialImage = null, plantName = '' }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -258,6 +259,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
         <img
           src={currentImage.url}
           alt={currentImage.name || `${plantName} ${currentImage.organ}`}
+          onError={handleImageError}
           style={{
             maxHeight: '75vh',
             maxWidth: '85vw',
@@ -294,6 +296,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
               <img
                 src={img.url}
                 alt=""
+                onError={handleImageError}
                 style={{ width: '60px', height: '50px', objectFit: 'cover', display: 'block' }}
               />
             </button>

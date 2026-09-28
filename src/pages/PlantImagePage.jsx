@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Camera, ExternalLink, Image as ImageIcon } from 'lucide-react';
-import { fetchPlantBySlug, getOrganImagesMap } from '../services/plantService';
+import { fetchPlantBySlug, getOrganImagesMap, getFolderCandidates, handleImageError, resolveImageUrl } from '../services/plantService';
 import { supabase } from '../services/supabaseClient';
 
 export default function PlantImagePage() {
@@ -23,49 +23,64 @@ export default function PlantImagePage() {
 
         if (supabase) {
           const bucketName = 'plant_images';
-          const folderCandidate = data.name || data.slug || slug;
+          const candidates = getFolderCandidates(data, slug);
           const storageImages = [];
 
           try {
-            const { data: subfolders } = await supabase.storage
-              .from(bucketName)
-              .list(folderCandidate);
+            const timeoutPromise = new Promise((_, reject) =>
+              setTimeout(() => reject(new Error('Storage query timeout')), 2000)
+            );
 
-            const organFolders = (subfolders && subfolders.length > 0)
-              ? subfolders.filter(sub => sub.name && !sub.name.startsWith('.'))
-              : ['habit', 'stem', 'leaf', 'flower', 'fruit'].map(name => ({ name }));
+            const queryTask = (async () => {
+              for (const folderCandidate of candidates) {
+                const { data: subfolders, error: listErr } = await supabase.storage
+                  .from(bucketName)
+                  .list(folderCandidate);
 
-            await Promise.all(organFolders.map(async (sub) => {
-              const rawFolderName = sub.name;
-              const organKey = rawFolderName.toLowerCase();
+                if (!listErr && subfolders && subfolders.length > 0) {
+                  const organFolders = subfolders.filter(sub => sub.name && !sub.name.startsWith('.'));
+                  const targetFolders = organFolders.length > 0
+                    ? organFolders
+                    : ['habit', 'stem', 'leaf', 'flower', 'fruit'].map(name => ({ name }));
 
-              const { data: files } = await supabase.storage
-                .from(bucketName)
-                .list(`${folderCandidate}/${rawFolderName}`);
+                  await Promise.all(targetFolders.map(async (sub) => {
+                    const rawFolderName = sub.name;
+                    const organKey = rawFolderName.toLowerCase();
 
-              if (files && files.length > 0) {
-                files.forEach(file => {
-                  if (file.name && !file.name.startsWith('.') && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(file.name)) {
-                    const { data: publicData } = supabase.storage
+                    const { data: files } = await supabase.storage
                       .from(bucketName)
-                      .getPublicUrl(`${folderCandidate}/${rawFolderName}/${file.name}`);
+                      .list(`${folderCandidate}/${rawFolderName}`);
 
-                    if (publicData?.publicUrl && typeof publicData.publicUrl === 'string' && publicData.publicUrl.toLowerCase() !== 'null' && !publicData.publicUrl.endsWith('/null')) {
-                      storageImages.push({
-                        organ: organKey,
-                        url: publicData.publicUrl
+                    if (files && files.length > 0) {
+                      files.forEach(file => {
+                        if (file.name && !file.name.startsWith('.') && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(file.name)) {
+                          const { data: publicData } = supabase.storage
+                            .from(bucketName)
+                            .getPublicUrl(`${folderCandidate}/${rawFolderName}/${file.name}`);
+
+                          if (publicData?.publicUrl) {
+                            storageImages.push({
+                              organ: organKey,
+                              url: resolveImageUrl(publicData.publicUrl)
+                            });
+                          }
+                        }
                       });
                     }
-                  }
-                });
-              }
-            }));
+                  }));
 
-            if (storageImages.length > 0) {
-              setOrganImagesMap(getOrganImagesMap(data, storageImages));
-            }
+                  if (storageImages.length > 0) break;
+                }
+              }
+            })();
+
+            await Promise.race([queryTask, timeoutPromise]);
           } catch (e) {
-            console.warn('Storage fetch warning:', e);
+            // Non-blocking timeout fallback
+          }
+
+          if (storageImages.length > 0) {
+            setOrganImagesMap(getOrganImagesMap(data, storageImages));
           }
         }
       }
@@ -173,6 +188,7 @@ export default function PlantImagePage() {
               src={currentImageUrl} 
               alt="" 
               style={{ maxWidth: '100%', maxHeight: '600px', objectFit: 'contain', borderRadius: 'var(--radius-sm)' }}
+              onError={handleImageError}
             />
           ) : (
             <div style={{ padding: '4rem 1rem', color: 'var(--text-muted)' }}>
@@ -207,7 +223,7 @@ export default function PlantImagePage() {
                     transition: 'all 0.2s ease'
                   }}
                 >
-                  <img src={url} alt={`Thumbnail ${index + 1}`} style={{ width: '90px', height: '70px', objectFit: 'cover', display: 'block' }} />
+                  <img src={url} alt={`Thumbnail ${index + 1}`} style={{ width: '90px', height: '70px', objectFit: 'cover', display: 'block' }} onError={handleImageError} />
                 </button>
               ))}
             </div>

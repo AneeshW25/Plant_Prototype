@@ -11,7 +11,7 @@ export default function Header({ compareCount = 0, onOpenCompare }) {
       <div className="nav-container">
         <Link to="/" className="brand">
           <div className="brand-icon">
-            <Leaf size={22} color="#042f2e" />
+            <Leaf size={22} color="var(--icon-brand-color)" />
           </div>
           <div>
             <span>FloraIndex</span>
@@ -59,7 +59,7 @@ export default function Header({ compareCount = 0, onOpenCompare }) {
                 <span 
                   style={{
                     background: 'var(--accent-teal)',
-                    color: '#042f2e',
+                    color: 'var(--bg-dark)',
                     fontSize: '0.75rem',
                     fontWeight: 700,
                     borderRadius: '10px',

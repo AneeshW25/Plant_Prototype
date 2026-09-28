@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import Fuse from 'fuse.js';
-import { Search, Layers, X, LayoutGrid, Table, ArrowRight } from 'lucide-react';
+import { Search, Layers, X, ArrowRight } from 'lucide-react';
 import { fetchAllPlants } from '../services/plantService';
 import PlantCard from '../components/PlantCard';
 import TraitComparer from '../components/TraitComparer';
@@ -10,7 +10,6 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
   const [plants, setPlants] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'table'
   const [isCompareOpen, setIsCompareOpen] = useState(false);
 
   useEffect(() => {
@@ -59,7 +58,7 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
   };
 
   return (
-    <main>
+    <main className="catalog-page-layout sidebar-aligned">
       <section className="hero" style={{ marginBottom: '2.5rem' }}>
         <h1>Botanical Taxonomy Library</h1>
         <p>
@@ -96,7 +95,7 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
         </div>
       </section>
 
-      {/* Control Bar: Stats Counter & View Mode Switcher */}
+      {/* Control Bar: Stats Counter */}
       <div 
         style={{
           display: 'flex',
@@ -121,54 +120,6 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
               {activeFilterCount} Filter{activeFilterCount > 1 ? 's' : ''} Active
             </span>
           )}
-        </div>
-
-        {/* View Mode Switcher: Grid vs Herbarium Register Table */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span style={{ fontSize: '0.82rem', color: 'var(--text-dim)', fontWeight: 600 }}>LAYOUT:</span>
-          <div style={{ display: 'flex', background: 'var(--modal-bg)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '3px' }}>
-            <button
-              onClick={() => setViewMode('grid')}
-              title="Grid Card View"
-              style={{
-                background: viewMode === 'grid' ? 'var(--primary-dark)' : 'transparent',
-                border: 'none',
-                color: viewMode === 'grid' ? 'var(--text-main)' : 'var(--text-muted)',
-                padding: '0.35rem 0.75rem',
-                borderRadius: 'var(--radius-sm)',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                transition: 'all 0.15s ease'
-              }}
-            >
-              <LayoutGrid size={16} /> Grid Cards
-            </button>
-
-            <button
-              onClick={() => setViewMode('table')}
-              title="List View"
-              style={{
-                background: viewMode === 'table' ? 'var(--primary-dark)' : 'transparent',
-                border: 'none',
-                color: viewMode === 'table' ? 'var(--text-main)' : 'var(--text-muted)',
-                padding: '0.35rem 0.75rem',
-                borderRadius: 'var(--radius-sm)',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                transition: 'all 0.15s ease'
-              }}
-            >
-              <Table size={16} /> List
-            </button>
-          </div>
         </div>
       </div>
 
@@ -213,7 +164,7 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
               to="/compare"
               style={{
                 background: 'linear-gradient(135deg, var(--primary), var(--accent-teal))',
-                color: '#042f2e',
+                color: 'var(--button-text-dark)',
                 border: 'none',
                 padding: '0.55rem 1.25rem',
                 borderRadius: 'var(--radius-md)',
@@ -246,62 +197,23 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
         </div>
       )}
 
-      {/* Catalog Render (Grid Cards or Herbarium Register Table) */}
+      {/* Catalog Render (Grid Cards) */}
       {loading ? (
         <div style={{ textAlign: 'center', padding: '5rem 1rem', color: 'var(--text-muted)' }}>
           <div style={{ width: '40px', height: '40px', border: '3px solid rgba(20,184,166,0.2)', borderTopColor: 'var(--accent-teal)', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 1rem auto' }} />
           <h3>Loading Botanical Catalog...</h3>
         </div>
       ) : filteredPlants.length > 0 ? (
-        viewMode === 'grid' ? (
-          <section className="catalog-grid">
-            {filteredPlants.map((plant) => (
-              <PlantCard 
-                key={plant.id} 
-                plant={plant}
-                isCompared={comparedPlantIds.includes(plant.id)}
-                onToggleCompare={onToggleCompare}
-                viewMode="grid"
-              />
-            ))}
-          </section>
-        ) : (
-          <div 
-            style={{
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border-glass)',
-              borderRadius: 'var(--radius-lg)',
-              overflow: 'hidden',
-              boxShadow: 'var(--card-shadow)'
-            }}
-          >
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
-                <thead>
-                  <tr style={{ background: 'var(--header-bg)', borderBottom: '2px solid var(--table-border)', color: 'var(--text-dim)', textTransform: 'uppercase', fontSize: '0.76rem', fontFamily: 'var(--font-mono)' }}>
-                    <th style={{ padding: '0.85rem 1rem', width: '50px', textAlign: 'center' }}>Compare</th>
-                    <th style={{ padding: '0.85rem 1rem', textAlign: 'left' }}>Scientific Name & Taxonomy</th>
-                    <th style={{ padding: '0.85rem 1rem', textAlign: 'left' }}>Common & Sanskrit Name</th>
-                    <th style={{ padding: '0.85rem 1rem', textAlign: 'left' }}>Phenology</th>
-                    <th style={{ padding: '0.85rem 1rem', textAlign: 'left' }}>Traits</th>
-                    <th style={{ padding: '0.85rem 1rem', textAlign: 'right' }}>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredPlants.map((plant) => (
-                    <PlantCard
-                      key={plant.id}
-                      plant={plant}
-                      isCompared={comparedPlantIds.includes(plant.id)}
-                      onToggleCompare={onToggleCompare}
-                      viewMode="table"
-                    />
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )
+        <section className="catalog-grid">
+          {filteredPlants.map((plant) => (
+            <PlantCard 
+              key={plant.id} 
+              plant={plant}
+              isCompared={comparedPlantIds.includes(plant.id)}
+              onToggleCompare={onToggleCompare}
+            />
+          ))}
+        </section>
       ) : (
         <div style={{ textAlign: 'center', padding: '5rem 1rem', background: 'var(--bg-card)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-lg)' }}>
           <h3 style={{ color: 'var(--text-main)', marginBottom: '0.5rem' }}>No botanical species found matching your criteria.</h3>

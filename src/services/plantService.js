@@ -32,6 +32,74 @@ function mapDbRecordToPlant(row) {
   };
 }
 
+/**
+ * Returns clean candidate folder names for searching storage buckets and local photo directories.
+ * Strips out author citations like "(L.) Sweet" from botanical names.
+ */
+export function getFolderCandidates(plant, fallbackSlug = '') {
+  if (!plant && !fallbackSlug) return [];
+  const candidates = new Set();
+  
+  if (plant) {
+    if (plant.name) {
+      // Strips author citations in parentheses, e.g. "Brugmansia arborea (L.) Sweet" -> "Brugmansia arborea"
+      const cleanName = plant.name.replace(/\([^\)]*\)/g, '').trim();
+      if (cleanName) candidates.add(cleanName);
+    }
+    if (plant.classification?.species) {
+      const cleanSpecies = plant.classification.species.replace(/\([^\)]*\)/g, '').trim();
+      if (cleanSpecies) candidates.add(cleanSpecies);
+    }
+    if (plant.slug) candidates.add(plant.slug);
+    if (plant.id) candidates.add(plant.id);
+    if (plant.name) candidates.add(plant.name);
+  }
+  
+  if (fallbackSlug) candidates.add(fallbackSlug);
+  
+  return Array.from(candidates).filter(Boolean);
+}
+
+export function resolveImageUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  const cleanUrl = url.trim();
+  if (!cleanUrl || cleanUrl.toLowerCase() === 'null' || cleanUrl.toLowerCase() === 'undefined') return '';
+
+  // Converts remote Supabase Storage URLs to instant local asset paths (/plant_images/...)
+  const match = cleanUrl.match(/\/storage\/v1\/object\/public\/plant_images\/(.+)$/i);
+  if (match && match[1]) {
+    return `/plant_images/${match[1]}`;
+  }
+  return cleanUrl;
+}
+
+/**
+ * Image error handler fallback:
+ * Handles fallback between local static asset paths and remote Supabase Storage URLs.
+ */
+export function handleImageError(e) {
+  const currentSrc = e.currentTarget.src || '';
+  
+  const matchLocal = currentSrc.match(/\/plant_images\/(.+)$/i);
+  if (matchLocal && matchLocal[1] && !currentSrc.includes('/storage/v1/object/public/')) {
+    const remoteFallback = `https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/${matchLocal[1]}`;
+    if (e.currentTarget.src !== remoteFallback) {
+      e.currentTarget.src = remoteFallback;
+      return;
+    }
+  }
+
+  const matchRemote = currentSrc.match(/\/storage\/v1\/object\/public\/plant_images\/(.+)$/i);
+  if (matchRemote && matchRemote[1]) {
+    const localFallback = `/plant_images/${matchRemote[1]}`;
+    if (e.currentTarget.src !== window.location.origin + localFallback) {
+      e.currentTarget.src = localFallback;
+      return;
+    }
+  }
+}
+
+
 const plantCache = new Map();
 let allPlantsCache = null;
 
@@ -120,19 +188,20 @@ export function extractAllPlantImages(plant, storageImages = []) {
 
   const addImage = (organ, url) => {
     if (!url || typeof url !== 'string') return;
-    const cleanUrl = url.trim();
-    const lower = cleanUrl.toLowerCase();
+    const resolvedUrl = resolveImageUrl(url);
+    if (!resolvedUrl) return;
+    const lower = resolvedUrl.toLowerCase();
 
     let dedupKey = lower;
     try {
-      dedupKey = decodeURIComponent(cleanUrl).toLowerCase();
+      dedupKey = decodeURIComponent(resolvedUrl).toLowerCase();
     } catch (e) {
       dedupKey = lower;
     }
 
     if (
-      !cleanUrl || 
-      cleanUrl.endsWith('/') || 
+      !resolvedUrl || 
+      resolvedUrl.endsWith('/') || 
       lower === 'null' || 
       lower === 'undefined' || 
       lower.endsWith('/null') || 
@@ -143,7 +212,7 @@ export function extractAllPlantImages(plant, storageImages = []) {
     addedUrls.add(dedupKey);
     allImages.push({
       organ: organ.toLowerCase(),
-      url: cleanUrl
+      url: resolvedUrl
     });
   };
 
