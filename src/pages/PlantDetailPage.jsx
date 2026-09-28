@@ -1,27 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Sparkles, Layers, Tag, FileText, CheckSquare, Square, Share2, Printer, Leaf, Calendar, Info, Check, Download, Copy, X, MessageSquare, Smartphone, Search, Maximize2, BookOpen } from 'lucide-react';
-import { fetchPlantBySlug, extractAllPlantImages } from '../services/plantService';
+import { fetchPlantBySlug, extractAllPlantImages, getFolderCandidates, handleImageError, resolveImageUrl } from '../services/plantService';
 import { supabase } from '../services/supabaseClient';
 import ImageLightboxModal from '../components/ImageLightboxModal';
-
-// Botanical Terms Glossary Dictionary
-const BOTANICAL_GLOSSARY = {
-  pubescent: 'Covered with soft, short, downy hairs.',
-  campanulate: 'Bell-shaped floral corolla structure.',
-  drupe: 'Fleshy fruit with a thin skin and central stony endocarp enclosing a seed.',
-  cyme: 'A determinate inflorescence in which the terminal flower blooms first.',
-  hypocrateriform: 'Salver-shaped corolla with a narrow cylindrical tube opening abruptly into a flat limb.',
-  thyrse: 'A dense, compact panicle inflorescence with indeterminate main axis and determinate lateral branches.',
-  accrescent: 'Continuing to grow and enlarge after flowering (e.g. fruiting calyx).',
-  opposite: 'Leaves arranged in pairs directly opposite each other on the stem node.',
-  verticillate: 'Arranged in whorls of three or more around a single stem node.',
-  glandular: 'Bearing glands or hairs that secrete resinous, sticky, or fragrant compounds.',
-  corolla: 'The collective term for all petals of a flower.',
-  calyx: 'The outer protective whorl of sepals enclosing a flower bud.',
-  androecium: 'The male reproductive organs of a flower (stamens).',
-  gynoecium: 'The female reproductive organs of a flower (carpels/pistil).'
-};
+import { BOTANICAL_GLOSSARY } from '../utils/botanicalGlossary';
 
 export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare }) {
   const { slug } = useParams();
@@ -57,51 +40,67 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
 
     const fetchedImages = [];
     const bucketName = 'plant_images';
-    const folderCandidate = plant.name || plant.slug || slug;
+    const candidates = getFolderCandidates(plant, slug);
 
     try {
-      const { data: subfolders } = await supabase.storage
-        .from(bucketName)
-        .list(folderCandidate);
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('Storage query timeout')), 2000)
+      );
 
-      const organFolders = (subfolders && subfolders.length > 0)
-        ? subfolders.filter(sub => sub.name && !sub.name.startsWith('.'))
-        : ['habit', 'stem', 'leaf', 'flower', 'fruit'].map(name => ({ name }));
+      const queryTask = (async () => {
+        for (const folderCandidate of candidates) {
+          const { data: subfolders, error: listErr } = await supabase.storage
+            .from(bucketName)
+            .list(folderCandidate);
 
-      await Promise.all(organFolders.map(async (sub) => {
-        const rawFolderName = sub.name;
-        const organKey = rawFolderName.toLowerCase();
+          if (!listErr && subfolders && subfolders.length > 0) {
+            const organFolders = subfolders.filter(sub => sub.name && !sub.name.startsWith('.'));
+            const targetFolders = organFolders.length > 0
+              ? organFolders
+              : ['habit', 'stem', 'leaf', 'flower', 'fruit'].map(name => ({ name }));
 
-        const { data: files } = await supabase.storage
-          .from(bucketName)
-          .list(`${folderCandidate}/${rawFolderName}`);
+            await Promise.all(targetFolders.map(async (sub) => {
+              const rawFolderName = sub.name;
+              const organKey = rawFolderName.toLowerCase();
 
-        if (files && files.length > 0) {
-          files.forEach(file => {
-            if (file.name && !file.name.startsWith('.') && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(file.name)) {
-              const { data: publicData } = supabase.storage
+              const { data: files } = await supabase.storage
                 .from(bucketName)
-                .getPublicUrl(`${folderCandidate}/${rawFolderName}/${file.name}`);
+                .list(`${folderCandidate}/${rawFolderName}`);
 
-              if (publicData?.publicUrl && typeof publicData.publicUrl === 'string' && publicData.publicUrl.toLowerCase() !== 'null' && !publicData.publicUrl.endsWith('/null')) {
-                fetchedImages.push({
-                  organ: organKey,
-                  url: publicData.publicUrl,
-                  name: file.name
+              if (files && files.length > 0) {
+                files.forEach(file => {
+                  if (file.name && !file.name.startsWith('.') && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(file.name)) {
+                    const { data: publicData } = supabase.storage
+                      .from(bucketName)
+                      .getPublicUrl(`${folderCandidate}/${rawFolderName}/${file.name}`);
+
+                    if (publicData?.publicUrl) {
+                      fetchedImages.push({
+                        organ: organKey,
+                        url: resolveImageUrl(publicData.publicUrl),
+                        name: file.name
+                      });
+                    }
+                  }
                 });
               }
-            }
-          });
+            }));
+
+            if (fetchedImages.length > 0) break;
+          }
         }
-      }));
+      })();
+
+      await Promise.race([queryTask, timeoutPromise]);
     } catch (e) {
-      console.warn('Storage list warning:', e);
+      // Graceful timeout fallback
     }
 
     if (fetchedImages.length > 0) {
       setStorageImages(fetchedImages);
     }
   };
+
 
   useEffect(() => {
     if (plant) {
@@ -685,35 +684,13 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
         {/* 7. Interactive Botanical Specimen Gallery & Lightbox Trigger */}
         {allSpecimenImages.length > 0 && (
           <div className="detail-section" id="specimen-gallery-section" style={{ marginTop: '2.5rem', scrollMarginTop: '90px' }}>
-            <div style={{ marginBottom: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
-              <div>
-                <h3 className="section-title" style={{ margin: 0 }}>
-                  <Leaf size={20} color="var(--accent-teal)" /> Botanical Specimen Gallery ({allSpecimenImages.length} Photos)
-                </h3>
-                <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-                  Photos organized by anatomical type (Habit, Stem, Leaf, Flower, Fruit)
-                </p>
-              </div>
-
-              <button
-                onClick={fetchStorageImages}
-                title="Refresh specimen images from Supabase Storage"
-                style={{
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid var(--border-glass)',
-                  color: 'var(--accent-teal)',
-                  padding: '0.35rem 0.75rem',
-                  borderRadius: 'var(--radius-md)',
-                  fontSize: '0.82rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.4rem'
-                }}
-              >
-                🔄 Refresh Storage Bucket
-              </button>
+            <div style={{ marginBottom: '1.25rem' }}>
+              <h3 className="section-title" style={{ margin: 0 }}>
+                <Leaf size={20} color="var(--accent-teal)" /> Botanical Specimen Gallery ({allSpecimenImages.length} Photos)
+              </h3>
+              <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                Photos organized by anatomical type (Habit, Stem, Leaf, Flower, Fruit)
+              </p>
             </div>
 
             {/* Organ Type Filter Pills */}
@@ -790,7 +767,7 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
                           style={{ cursor: 'pointer', position: 'relative', overflow: 'hidden' }}
                           title={`Click to view full-screen ${img.organ} photo`}
                         >
-                          <img src={img.url} alt={`${plant.name} ${img.organ}`} loading="lazy" decoding="async" />
+                          <img src={img.url} alt={`${plant.name} ${img.organ}`} loading="lazy" decoding="async" onError={handleImageError} />
                         </div>
                       ))}
                     </div>
