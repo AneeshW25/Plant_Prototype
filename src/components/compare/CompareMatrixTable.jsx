@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { X, ArrowRight, Plus } from 'lucide-react';
+import { X, ArrowRight } from 'lucide-react';
 import GlossaryTooltip from '../detail/GlossaryTooltip';
 
 export default function CompareMatrixTable({

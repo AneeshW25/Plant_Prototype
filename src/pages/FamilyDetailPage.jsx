@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, BookOpen, Layers, Filter, Sparkles, FolderTree, Leaf, CheckSquare, Square } from 'lucide-react';
+import { ArrowLeft, FolderTree, Sparkles } from 'lucide-react';
 import { fetchAllPlants } from '../services/plantService';
 import { cleanTaxonName, getAuthority } from '../utils/taxonomy';
 import PlantCard from '../components/PlantCard';

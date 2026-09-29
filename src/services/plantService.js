@@ -186,7 +186,7 @@ export function extractAllPlantImages(plant, storageImages = []) {
   const allImages = [];
   const addedUrls = new Set();
 
-  const addImage = (organ, url) => {
+  const addImage = (organ, url, name = '') => {
     if (!url || typeof url !== 'string') return;
     const resolvedUrl = resolveImageUrl(url);
     if (!resolvedUrl) return;
@@ -210,9 +210,11 @@ export function extractAllPlantImages(plant, storageImages = []) {
     ) return;
     
     addedUrls.add(dedupKey);
+    const fileName = name || decodeURIComponent((resolvedUrl.split('/').pop() || '').split('?')[0]);
     allImages.push({
       organ: organ.toLowerCase(),
-      url: resolvedUrl
+      url: resolvedUrl,
+      name: fileName
     });
   };
 
@@ -250,7 +252,7 @@ export function extractAllPlantImages(plant, storageImages = []) {
   if (Array.isArray(storageImages) && storageImages.length > 0) {
     storageImages.forEach(img => {
       if (img && img.organ && img.url) {
-        addImage(img.organ, img.url);
+        addImage(img.organ, img.url, img.name);
       }
     });
 
