@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCcw, Download, ExternalLink, Leaf } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCcw, ExternalLink, Leaf } from 'lucide-react';
 import { handleImageError } from '../services/plantService';
 
 export default function ImageLightboxModal({ isOpen, onClose, images = [], initialImage = null, plantName = '' }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [zoomLevel, setZoomLevel] = useState(1);
+  const touchStartXRef = useRef(null);
 
   useEffect(() => {
     if (initialImage && images.length > 0) {
@@ -42,6 +43,23 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
     setZoomLevel(1);
   };
 
+  const handleTouchStart = (e) => {
+    if (e.touches && e.touches.length === 1) {
+      touchStartXRef.current = e.touches[0].clientX;
+    }
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartXRef.current === null || !e.changedTouches || e.changedTouches.length === 0) return;
+    const diffX = e.changedTouches[0].clientX - touchStartXRef.current;
+    if (diffX > 50) {
+      handlePrev();
+    } else if (diffX < -50) {
+      handleNext();
+    }
+    touchStartXRef.current = null;
+  };
+
   const handleZoomIn = () => setZoomLevel(prev => Math.min(prev + 0.35, 3));
   const handleZoomOut = () => setZoomLevel(prev => Math.max(prev - 0.35, 0.7));
   const handleResetZoom = () => setZoomLevel(1);
@@ -49,12 +67,15 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
   return (
     <div 
       className="lightbox-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${plantName} Specimen Image Lightbox`}
       style={{
         position: 'fixed',
         inset: 0,
         zIndex: 2000,
-        backgroundColor: 'rgba(2, 6, 4, 0.92)',
-        backdropFilter: 'blur(12px)',
+        backgroundColor: 'rgba(2, 6, 4, 0.94)',
+        backdropFilter: 'blur(14px)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -64,6 +85,8 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
       onClick={(e) => {
         if (e.target.className === 'lightbox-overlay') onClose();
       }}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       {/* Lightbox Top Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'var(--text-main)', zIndex: 2010 }}>
@@ -84,12 +107,13 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
           <button
             onClick={handleZoomOut}
             title="Zoom Out"
+            aria-label="Zoom Out"
             style={{
               background: 'rgba(255, 255, 255, 0.1)',
               border: '1px solid var(--border-glass)',
               color: 'var(--text-main)',
-              width: '36px',
-              height: '36px',
+              width: '40px',
+              height: '40px',
               borderRadius: 'var(--radius-md)',
               display: 'flex',
               alignItems: 'center',
@@ -107,12 +131,13 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
           <button
             onClick={handleZoomIn}
             title="Zoom In"
+            aria-label="Zoom In"
             style={{
               background: 'rgba(255, 255, 255, 0.1)',
               border: '1px solid var(--border-glass)',
               color: 'var(--text-main)',
-              width: '36px',
-              height: '36px',
+              width: '40px',
+              height: '40px',
               borderRadius: 'var(--radius-md)',
               display: 'flex',
               alignItems: 'center',
@@ -127,6 +152,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
             <button
               onClick={handleResetZoom}
               title="Reset Zoom"
+              aria-label="Reset Zoom"
               style={{
                 background: 'rgba(255, 255, 255, 0.1)',
                 border: '1px solid var(--border-glass)',
@@ -138,7 +164,8 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.3rem'
+                gap: '0.3rem',
+                minHeight: '40px'
               }}
             >
               <RotateCcw size={14} /> Reset
@@ -150,6 +177,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
             target="_blank"
             rel="noopener noreferrer"
             title="Open Original Image"
+            aria-label="Open original image in new tab"
             style={{
               background: 'rgba(20, 184, 166, 0.2)',
               border: '1px solid var(--accent-teal)',
@@ -161,7 +189,8 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
               textDecoration: 'none',
               display: 'flex',
               alignItems: 'center',
-              gap: '0.35rem'
+              gap: '0.35rem',
+              minHeight: '40px'
             }}
           >
             <ExternalLink size={14} /> Original
@@ -170,12 +199,13 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
           <button
             onClick={onClose}
             title="Close Lightbox (Esc)"
+            aria-label="Close Lightbox Modal"
             style={{
               background: 'rgba(239, 68, 68, 0.2)',
               border: '1px solid rgba(239, 68, 68, 0.4)',
               color: '#f87171',
-              width: '36px',
-              height: '36px',
+              width: '40px',
+              height: '40px',
               borderRadius: '50%',
               display: 'flex',
               alignItems: 'center',
@@ -207,6 +237,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
             <button
               onClick={handlePrev}
               title="Previous Photo (Left Arrow)"
+              aria-label="Previous Specimen Photo"
               style={{
                 position: 'absolute',
                 left: '1rem',
@@ -232,6 +263,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
             <button
               onClick={handleNext}
               title="Next Photo (Right Arrow)"
+              aria-label="Next Specimen Photo"
               style={{
                 position: 'absolute',
                 right: '1rem',
@@ -282,6 +314,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
                 setCurrentIndex(idx);
                 setZoomLevel(1);
               }}
+              aria-label={`View photo ${idx + 1}`}
               style={{
                 background: 'none',
                 border: idx === currentIndex ? '2px solid var(--accent-teal)' : '2px solid transparent',
@@ -290,7 +323,9 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
                 cursor: 'pointer',
                 opacity: idx === currentIndex ? 1 : 0.5,
                 transition: 'all 0.15s ease',
-                overflow: 'hidden'
+                overflow: 'hidden',
+                minWidth: '44px',
+                minHeight: '44px'
               }}
             >
               <img

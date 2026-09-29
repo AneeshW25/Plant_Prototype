@@ -676,7 +676,7 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
               <FileText size={20} color="var(--accent-teal)" /> Taxonomic Overview & Description
             </h3>
             <div className={`description-card-box ${plant.description.length > 250 ? 'long-desc' : 'short-desc'}`}>
-              <p className="description-text">{plant.description}</p>
+              <p className="description-text">{renderInteractiveTraitValue(plant.description)}</p>
             </div>
           </div>
         )}

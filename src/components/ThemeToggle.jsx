@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import { Sun, Moon } from 'lucide-react';
 
-export default function ThemeToggle() {
+function ThemeToggle() {
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('botany_theme') || 'dark';
   });
@@ -20,7 +20,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       className="theme-toggle-btn"
       title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      aria-label="Toggle dark/light theme"
+      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       style={{
         background: 'rgba(255, 255, 255, 0.08)',
         border: '1px solid var(--border-glass)',
@@ -33,6 +33,8 @@ export default function ThemeToggle() {
         gap: '0.4rem',
         fontSize: '0.85rem',
         fontWeight: 600,
+        minHeight: '44px',
+        minWidth: '44px',
         transition: 'all 0.2s ease'
       }}
     >
@@ -50,3 +52,5 @@ export default function ThemeToggle() {
     </button>
   );
 }
+
+export default memo(ThemeToggle);
