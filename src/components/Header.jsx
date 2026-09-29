@@ -1,52 +1,90 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Leaf, Layers } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Leaf, Layers, BookOpen, Search } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 export default function Header({ compareCount = 0 }) {
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleQuickSearchClick = () => {
+    if (location.pathname === '/') {
+      const input = document.querySelector('.hero-search-input');
+      if (input) {
+        input.focus();
+        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } else {
+      navigate('/?focus=search');
+    }
+  };
 
   return (
     <header className="site-header">
       <div className="nav-container">
-        <Link to="/" className="brand" aria-label="FloraIndex Botanical Portal Home">
-          <div className="brand-icon">
-            <Leaf size={22} color="var(--icon-brand-color)" />
+        {/* Brand Group */}
+        <Link to="/" className="brand-link" aria-label="FloraIndex Botanical Portal Home">
+          <div className="brand-icon-emblem">
+            <Leaf size={20} className="brand-leaf-svg" />
+            <div className="emblem-glow" />
           </div>
-          <div className="brand-text-group">
-            <span className="brand-title">FloraIndex</span>
+
+          <div className="brand-text-block">
+            <div className="brand-title-row">
+              <span className="brand-title">FloraIndex</span>
+
+            </div>
             <span className="brand-subtitle">
-              Botanical Taxonomy Portal
+              Taxonomy & Morphology Library
             </span>
           </div>
         </Link>
 
+        {/* Center / Search Quick Trigger (Desktop) */}
+        <div className="nav-center-search">
+          <button
+            type="button"
+            className="nav-quick-search-btn"
+            onClick={handleQuickSearchClick}
+            aria-label="Search botanical species"
+          >
+            <Search size={14} className="search-quick-icon" />
+            <span className="search-quick-placeholder">Search flora, Sanskrit, family...</span>
+            <kbd className="nav-search-kbd">/</kbd>
+          </button>
+        </div>
+
+        {/* Navigation & Controls on Right */}
         <div className="nav-right-group">
           <nav className="site-nav" aria-label="Primary navigation">
             <Link
               to="/"
-              className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
+              className={`nav-tab-link ${location.pathname === '/' ? 'active' : ''}`}
               aria-current={location.pathname === '/' ? 'page' : undefined}
             >
-              Catalog
+              <BookOpen size={16} className="nav-tab-icon" />
+              <span>Catalog</span>
             </Link>
 
             <Link
               to="/compare"
-              className={`nav-link nav-compare-link ${location.pathname === '/compare' || compareCount > 0 ? 'has-items' : ''} ${location.pathname === '/compare' ? 'active' : ''}`}
+              className={`nav-tab-link nav-compare-tab ${location.pathname === '/compare' ? 'active' : ''} ${compareCount > 0 ? 'has-items' : ''}`}
               aria-current={location.pathname === '/compare' ? 'page' : undefined}
               aria-label={`Compare plants matrix (${compareCount} selected)`}
             >
-              <Layers size={16} className="nav-compare-icon" />
+              <Layers size={16} className="nav-tab-icon" />
               <span>Compare</span>
               {compareCount > 0 && (
-                <span className="nav-compare-badge">
+                <span className="nav-compare-pill">
                   {compareCount}
                 </span>
               )}
             </Link>
           </nav>
 
+          <div className="nav-divider" />
+
+          {/* Theme Switcher */}
           <ThemeToggle />
         </div>
       </div>

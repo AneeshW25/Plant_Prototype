@@ -1,450 +1,322 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { ChevronRight, ChevronLeft, Leaf, Search, X, Sparkles, FolderTree } from 'lucide-react';
-import { buildTaxonomyTree } from '../utils/taxonomy';
-import { fetchAllPlants, extractAllPlantImages, handleImageError } from '../services/plantService';
+import React, { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { 
+  FolderTree, 
+  Search, 
+  X, 
+  ChevronRight, 
+  ChevronDown, 
+  RotateCcw,
+  ExternalLink
+} from 'lucide-react';
+import { cleanTaxonName } from '../utils/taxonomy';
 
-export default function TaxonomySidebar() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [plants, setPlants] = useState([]);
-  const [loading, setLoading] = useState(true);
+export default function TaxonomySidebar({
+  plants = [],
+  selectedFamily = null,
+  onSelectFamily,
+  selectedGenus = null,
+  onSelectGenus,
+  selectedHabit = null,
+  onSelectHabit,
+  onResetAll,
+  isMobileOpen = false,
+  onCloseMobile
+}) {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [expandedFamilies, setExpandedFamilies] = useState(new Set());
 
-  // Selected state for horizontal pane expansion on click
-  const [selectedFamilyName, setSelectedFamilyName] = useState(null);
-  const [selectedGenusName, setSelectedGenusName] = useState(null);
-  
-  // Search state inside sidebar
-  const [sidebarSearch, setSidebarSearch] = useState('');
+  // Aggregate families and genera from plant data
+  const taxonomyData = useMemo(() => {
+    const familyMap = new Map();
 
-  // Mobile viewport detector (<768px)
-  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' ? window.innerWidth < 768 : false);
+    plants.forEach(plant => {
+      const rawFamily = plant.classification?.family || 'Unclassified';
+      const cleanFam = cleanTaxonName(rawFamily);
+      const rawGenus = plant.classification?.genus || 'Unclassified';
+      const cleanGen = cleanTaxonName(rawGenus);
 
-  const isCatalogPage = location.pathname === '/';
+      if (!familyMap.has(cleanFam)) {
+        familyMap.set(cleanFam, {
+          rawName: rawFamily,
+          cleanName: cleanFam,
+          count: 0,
+          generaMap: new Map()
+        });
+      }
 
-  useEffect(() => {
-    function handleResize() {
-      setIsMobile(window.innerWidth < 768);
-    }
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+      const famObj = familyMap.get(cleanFam);
+      famObj.count += 1;
 
-  useEffect(() => {
-    async function loadPlants() {
-      setLoading(true);
-      const data = await fetchAllPlants();
-      setPlants(data);
-      setLoading(false);
-    }
-    loadPlants();
-  }, []);
+      if (!famObj.generaMap.has(cleanGen)) {
+        famObj.generaMap.set(cleanGen, {
+          rawName: rawGenus,
+          cleanName: cleanGen,
+          count: 0
+        });
+      }
 
-  const taxonomyTree = useMemo(() => {
-    return buildTaxonomyTree(plants);
+      famObj.generaMap.get(cleanGen).count += 1;
+    });
+
+    return Array.from(familyMap.values())
+      .map(f => ({
+        ...f,
+        genera: Array.from(f.generaMap.values()).sort((a, b) => a.cleanName.localeCompare(b.cleanName))
+      }))
+      .sort((a, b) => a.cleanName.localeCompare(b.cleanName));
   }, [plants]);
 
-  // Filtered taxonomy tree based on search query
-  const filteredTree = useMemo(() => {
-    if (!sidebarSearch.trim()) return taxonomyTree;
-    const q = sidebarSearch.toLowerCase().trim();
+  // Filtered families according to search term
+  const filteredFamilies = useMemo(() => {
+    if (!searchTerm.trim()) return taxonomyData;
+    const q = searchTerm.toLowerCase().trim();
 
-    return taxonomyTree.map(fam => {
-      const famMatches = fam.familyName.toLowerCase().includes(q) || fam.fullFamily.toLowerCase().includes(q);
-      const filteredGenera = fam.genera.map(gen => {
-        const genMatches = gen.genusName.toLowerCase().includes(q) || gen.fullGenus.toLowerCase().includes(q);
-        const filteredSpecies = gen.species.filter(sp => 
-          sp.name.toLowerCase().includes(q) ||
-          (sp.sanskritName && sp.sanskritName.toLowerCase().includes(q)) ||
-          (sp.commonName && sp.commonName.toLowerCase().includes(q)) ||
-          (sp.slug && sp.slug.toLowerCase().includes(q))
-        );
+    return taxonomyData.filter(fam => {
+      const famMatch = fam.cleanName.toLowerCase().includes(q) || fam.rawName.toLowerCase().includes(q);
+      const genusMatch = fam.genera.some(g => g.cleanName.toLowerCase().includes(q) || g.rawName.toLowerCase().includes(q));
+      return famMatch || genusMatch;
+    });
+  }, [taxonomyData, searchTerm]);
 
-        if (genMatches || filteredSpecies.length > 0) {
-          return {
-            ...gen,
-            species: genMatches ? gen.species : filteredSpecies
-          };
-        }
-        return null;
-      }).filter(Boolean);
+  // Keep selected family automatically expanded
+  React.useEffect(() => {
+    if (selectedFamily) {
+      setExpandedFamilies(prev => {
+        const next = new Set(prev);
+        next.add(selectedFamily);
+        return next;
+      });
+    }
+  }, [selectedFamily]);
 
-      if (famMatches || filteredGenera.length > 0) {
-        return {
-          ...fam,
-          genera: famMatches ? fam.genera : filteredGenera
-        };
+  const toggleExpand = (cleanName, e) => {
+    e.stopPropagation();
+    setExpandedFamilies(prev => {
+      const next = new Set(prev);
+      if (next.has(cleanName)) {
+        next.delete(cleanName);
+      } else {
+        next.add(cleanName);
       }
-      return null;
-    }).filter(Boolean);
-  }, [taxonomyTree, sidebarSearch]);
+      return next;
+    });
+  };
 
-  const handleFamilyClick = (famName) => {
-    if (selectedFamilyName === famName) {
-      setSelectedFamilyName(null);
-      setSelectedGenusName(null);
-    } else {
-      setSelectedFamilyName(famName);
-      setSelectedGenusName(null);
+  const handleFamilyClick = (cleanName) => {
+    if (onSelectFamily) {
+      onSelectFamily(cleanName);
+    }
+    // Also toggle expansion
+    setExpandedFamilies(prev => {
+      const next = new Set(prev);
+      if (!next.has(cleanName)) {
+        next.add(cleanName);
+      }
+      return next;
+    });
+  };
+
+  const handleGenusClick = (genusName, e) => {
+    e.stopPropagation();
+    if (onSelectGenus) {
+      onSelectGenus(genusName);
     }
   };
 
-  const handleGenusClick = (genName) => {
-    if (selectedGenusName === genName) {
-      setSelectedGenusName(null);
-    } else {
-      setSelectedGenusName(genName);
-    }
-  };
+  const habitOptions = [
+    { label: 'All Habits', value: null },
+    { label: '🌳 Trees', value: 'tree' },
+    { label: '🌿 Shrubs', value: 'shrub' },
+    { label: '🌱 Herbs', value: 'herb' },
+    { label: '🪴 Climbers', value: 'climber' }
+  ];
 
-  const selectedFamilyObj = useMemo(() => {
-    if (!selectedFamilyName) return null;
-    return filteredTree.find(f => f.familyName === selectedFamilyName) || null;
-  }, [filteredTree, selectedFamilyName]);
+  const hasActiveFilters = Boolean(selectedFamily || selectedGenus || selectedHabit || searchTerm);
 
-  const selectedGenusObj = useMemo(() => {
-    if (!selectedFamilyObj || !selectedGenusName) return null;
-    return selectedFamilyObj.genera.find(g => g.genusName === selectedGenusName) || null;
-  }, [selectedFamilyObj, selectedGenusName]);
-
-  const handleSpeciesClick = (slug) => {
-    navigate(`/plant/${encodeURIComponent(slug)}`);
-  };
-
-  if (!isCatalogPage) return null;
-
-  // On Mobile (<768px): Render ONE pane at a time with a Back button and Breadcrumb
-  if (isMobile) {
-    return (
-      <div className="mobile-taxonomy-wrapper">
-        {/* Mobile Navigation Header & Breadcrumb */}
-        <div className="mobile-pane-header">
-          {selectedGenusObj ? (
-            <div className="mobile-header-nav">
-              <button
-                className="btn-mobile-back"
-                onClick={() => setSelectedGenusName(null)}
-                aria-label="Back to genera"
-              >
-                <ChevronLeft size={18} /> Back to Genera
-              </button>
-              <div className="mobile-breadcrumb">
-                <span>Families</span> / <span>{selectedFamilyName}</span> / <strong className="active-crumb">{selectedGenusName}</strong>
-              </div>
-            </div>
-          ) : selectedFamilyObj ? (
-            <div className="mobile-header-nav">
-              <button
-                className="btn-mobile-back"
-                onClick={() => setSelectedFamilyName(null)}
-                aria-label="Back to families"
-              >
-                <ChevronLeft size={18} /> Back to Families
-              </button>
-              <div className="mobile-breadcrumb">
-                <span>Families</span> / <strong className="active-crumb">{selectedFamilyName}</strong>
-              </div>
-            </div>
-          ) : (
-            <div className="mobile-header-nav">
-              <div className="mobile-breadcrumb">
-                <FolderTree size={16} /> <strong className="active-crumb">Botanical Taxonomy Explorer</strong>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Mobile Active Single Pane Content */}
-        <div className="mobile-pane-container">
-          {selectedGenusObj ? (
-            /* SPECIES PANE ON MOBILE */
-            <div className="horiz-pane pane-species">
-              <div className="pane-header">
-                <div className="pane-title-group">
-                  <span className="pane-subtitle">Species in Genus</span>
-                  <h4 className="pane-title" style={{ color: 'var(--accent-teal)' }}>{selectedGenusObj.genusName}</h4>
-                </div>
-              </div>
-
-              <div className="pane-content-area">
-                <div className="horiz-list">
-                  {selectedGenusObj.species.map(sp => {
-                    const images = extractAllPlantImages(sp);
-                    const habitImg = images.find(img => (img.organ || '').toLowerCase() === 'habit')?.url;
-                    const thumb = habitImg || images[0]?.url || null;
-
-                    return (
-                      <div
-                        key={sp.id || sp.slug}
-                        className="horiz-item species-item"
-                        onClick={() => handleSpeciesClick(sp.slug)}
-                      >
-                        {thumb ? (
-                          <img src={thumb} alt={sp.name} className="horiz-sp-thumb" loading="lazy" onError={handleImageError} />
-                        ) : (
-                          <div className="horiz-sp-placeholder">
-                            <Leaf size={14} color="var(--primary)" />
-                          </div>
-                        )}
-                        <div className="sp-text">
-                          <span className="sp-name">{sp.name}</span>
-                          {sp.sanskritName && sp.sanskritName !== ' - ' && (
-                            <span className="sp-sanskrit">Sanskrit: {sp.sanskritName}</span>
-                          )}
-                          {sp.commonName && (
-                            <span className="sp-common">{sp.commonName}</span>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          ) : selectedFamilyObj ? (
-            /* GENERA PANE ON MOBILE */
-            <div className="horiz-pane pane-genera">
-              <div className="pane-header">
-                <div className="pane-title-group">
-                  <span className="pane-subtitle">Genera in Family</span>
-                  <h4 className="pane-title">{selectedFamilyObj.familyName}</h4>
-                </div>
-              </div>
-
-              <div className="pane-content-area">
-                <div className="horiz-list">
-                  {selectedFamilyObj.genera.map(gen => {
-                    const isGenSelected = selectedGenusName === gen.genusName;
-                    return (
-                      <div
-                        key={gen.genusName}
-                        className={`horiz-item gen-item ${isGenSelected ? 'selected' : ''}`}
-                        onClick={() => handleGenusClick(gen.genusName)}
-                      >
-                        <div className="item-main-text">
-                          <span className="gen-title">{gen.genusName}</span>
-                        </div>
-                        <ChevronRight size={16} className={`horiz-arrow ${isGenSelected ? 'active-arrow' : ''}`} />
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* FAMILIES PANE ON MOBILE */
-            <div className="horiz-pane pane-families">
-              <div className="side-search-wrapper">
-                <Search size={15} className="side-search-icon" />
-                <input
-                  type="text"
-                  placeholder="Search family, genus..."
-                  value={sidebarSearch}
-                  onChange={(e) => setSidebarSearch(e.target.value)}
-                  aria-label="Search taxonomy families"
-                />
-                {sidebarSearch && (
-                  <button className="side-search-clear" onClick={() => setSidebarSearch('')} aria-label="Clear search">
-                    <X size={13} />
-                  </button>
-                )}
-              </div>
-
-              <div className="pane-content-area">
-                {loading ? (
-                  <div className="side-loading-box">
-                    <Sparkles size={20} className="spin-icon" color="var(--primary)" />
-                    <span>Loading families...</span>
-                  </div>
-                ) : filteredTree.length === 0 ? (
-                  <div className="side-empty-box">
-                    <p>No matching family found.</p>
-                    <button className="btn-secondary-sm" onClick={() => setSidebarSearch('')}>Clear Search</button>
-                  </div>
-                ) : (
-                  <div className="horiz-list">
-                    <div className="horiz-col-title">
-                      <span>Botanical Families</span>
-                    </div>
-                    {filteredTree.map(fam => {
-                      const isSelected = selectedFamilyName === fam.familyName;
-                      return (
-                        <div
-                          key={fam.familyName}
-                          className={`horiz-item fam-item ${isSelected ? 'selected' : ''}`}
-                          onClick={() => handleFamilyClick(fam.familyName)}
-                        >
-                          <div className="item-main-text">
-                            <span className="fam-title">{fam.familyName}</span>
-                          </div>
-                          <ChevronRight size={16} className={`horiz-arrow ${isSelected ? 'active-arrow' : ''}`} />
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  }
-
-  // DESKTOP LAYOUT (≥768px): 3-Column horizontal expanding layout
   return (
-    <div className="horizontal-taxonomy-container">
-      {/* COLUMN 1: FAMILIES (Docked on left) */}
-      <aside className="horiz-pane pane-families">
-        <div className="side-search-wrapper">
-          <Search size={15} className="side-search-icon" />
+    <>
+      {/* Mobile Backdrop */}
+      {isMobileOpen && (
+        <div 
+          className="sidebar-mobile-backdrop" 
+          onClick={onCloseMobile}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside className={`taxonomy-sidebar-card ${isMobileOpen ? 'mobile-open' : ''}`}>
+        {/* Sidebar Header */}
+        <div className="sidebar-header">
+          <div className="sidebar-header-title">
+            <div className="sidebar-icon-wrap">
+              <FolderTree size={18} />
+            </div>
+            <div>
+              <h3 className="sidebar-title">Taxonomy Explorer</h3>
+              <span className="sidebar-subtitle">{taxonomyData.length} Botanical Families</span>
+            </div>
+          </div>
+
+          {onCloseMobile && (
+            <button 
+              className="btn-sidebar-close-mobile" 
+              onClick={onCloseMobile}
+              aria-label="Close taxonomy filter drawer"
+            >
+              <X size={18} />
+            </button>
+          )}
+        </div>
+
+        {/* Sidebar Search */}
+        <div className="sidebar-search-box">
+          <Search size={14} className="sidebar-search-icon" />
           <input
             type="text"
-            placeholder="Search family, genus..."
-            value={sidebarSearch}
-            onChange={(e) => setSidebarSearch(e.target.value)}
-            aria-label="Search taxonomy families"
+            placeholder="Filter family or genus..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="sidebar-search-input"
+            aria-label="Filter families and genera"
           />
-          {sidebarSearch && (
-            <button className="side-search-clear" onClick={() => setSidebarSearch('')} aria-label="Clear search">
-              <X size={13} />
+          {searchTerm && (
+            <button 
+              className="sidebar-search-clear" 
+              onClick={() => setSearchTerm('')}
+              aria-label="Clear filter search"
+            >
+              <X size={12} />
             </button>
           )}
         </div>
 
-        <div className="pane-content-area">
-          {loading ? (
-            <div className="side-loading-box">
-              <Sparkles size={20} className="spin-icon" color="var(--primary)" />
-              <span>Loading families...</span>
+        {/* Habit Quick Filter Section */}
+        <div className="sidebar-section-habit">
+          <span className="sidebar-section-title">Growth Habit</span>
+          <div className="sidebar-habit-chips">
+            {habitOptions.map(opt => {
+              const isActive = selectedHabit === opt.value;
+              return (
+                <button
+                  key={opt.label}
+                  type="button"
+                  className={`habit-chip ${isActive ? 'active' : ''}`}
+                  onClick={() => onSelectHabit && onSelectHabit(opt.value)}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Botanical Families Tree */}
+        <div className="sidebar-families-section">
+          <div className="sidebar-section-header">
+            <span className="sidebar-section-title">Families & Genera</span>
+            {hasActiveFilters && onResetAll && (
+              <button 
+                type="button" 
+                className="btn-sidebar-reset"
+                onClick={onResetAll}
+                title="Reset all filters"
+              >
+                <RotateCcw size={11} /> Reset
+              </button>
+            )}
+          </div>
+
+          {/* All Species Reset Item */}
+          <button
+            type="button"
+            className={`family-nav-item all-item ${!selectedFamily && !selectedGenus ? 'selected' : ''}`}
+            onClick={() => {
+              if (onSelectFamily) onSelectFamily(null);
+              if (onSelectGenus) onSelectGenus(null);
+            }}
+          >
+            <div className="family-name-group">
+              <span className="family-bullet">•</span>
+              <span className="family-name-text">All Botanical Families</span>
             </div>
-          ) : filteredTree.length === 0 ? (
-            <div className="side-empty-box">
-              <p>No matching family found.</p>
-              <button className="btn-secondary-sm" onClick={() => setSidebarSearch('')}>Clear Search</button>
-            </div>
-          ) : (
-            <div className="horiz-list">
-              <div className="horiz-col-title">
-                <span>Botanical Families</span>
+            <span className="family-count-badge">{plants.length}</span>
+          </button>
+
+          {/* Families List */}
+          <div className="families-scroll-list">
+            {filteredFamilies.length === 0 ? (
+              <div className="sidebar-empty-search">
+                <span>No family matches "{searchTerm}"</span>
               </div>
-              {filteredTree.map(fam => {
-                const isSelected = selectedFamilyName === fam.familyName;
-                return (
-                  <div
-                    key={fam.familyName}
-                    ref={(el) => {
-                      if (isSelected && el) {
-                        el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-                      }
-                    }}
-                    className={`horiz-item fam-item ${isSelected ? 'selected' : ''}`}
-                    onClick={() => handleFamilyClick(fam.familyName)}
-                  >
-                    <div className="item-main-text">
-                      <span className="fam-title">{fam.familyName}</span>
-                    </div>
-
-                    <div className="item-actions">
-                      <ChevronRight size={15} className={`horiz-arrow ${isSelected ? 'active-arrow' : ''}`} />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </aside>
-
-      {/* COLUMN 2: GENERA (Opens HORIZONTALLY to the right when a family is clicked) */}
-      {selectedFamilyObj && (
-        <aside className="horiz-pane pane-genera horiz-slide-in">
-          <div className="pane-header">
-            <div className="pane-title-group">
-              <span className="pane-subtitle">Genera in</span>
-              <h4 className="pane-title">{selectedFamilyObj.familyName}</h4>
-            </div>
-            <button className="pane-close-icon" onClick={() => setSelectedFamilyName(null)} title="Close Genera">
-              <X size={14} />
-            </button>
-          </div>
-
-          <div className="pane-content-area">
-            <div className="horiz-list">
-              {selectedFamilyObj.genera.map(gen => {
-                const isGenSelected = selectedGenusName === gen.genusName;
-                return (
-                  <div
-                    key={gen.genusName}
-                    ref={(el) => {
-                      if (isGenSelected && el) {
-                        el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-                      }
-                    }}
-                    className={`horiz-item gen-item ${isGenSelected ? 'selected' : ''}`}
-                    onClick={() => handleGenusClick(gen.genusName)}
-                  >
-                    <div className="item-main-text">
-                      <span className="gen-title">{gen.genusName}</span>
-                    </div>
-                    <ChevronRight size={15} className={`horiz-arrow ${isGenSelected ? 'active-arrow' : ''}`} />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </aside>
-      )}
-
-      {/* COLUMN 3: SPECIES (Opens HORIZONTALLY to the right when a genus is clicked) */}
-      {selectedGenusObj && selectedGenusObj.species.length > 0 && (
-        <aside className="horiz-pane pane-species horiz-slide-in">
-          <div className="pane-header">
-            <div className="pane-title-group">
-              <span className="pane-subtitle">Species in</span>
-              <h4 className="pane-title" style={{ color: 'var(--accent-teal)' }}>{selectedGenusObj.genusName}</h4>
-            </div>
-            <button className="pane-close-icon" onClick={() => setSelectedGenusName(null)} title="Close Species">
-              <X size={14} />
-            </button>
-          </div>
-
-          <div className="pane-content-area">
-            <div className="horiz-list">
-              {selectedGenusObj.species.map(sp => {
-                const images = extractAllPlantImages(sp);
-                const habitImg = images.find(img => (img.organ || '').toLowerCase() === 'habit')?.url;
-                const thumb = habitImg || images[0]?.url || null;
+            ) : (
+              filteredFamilies.map(fam => {
+                const isSelected = selectedFamily === fam.cleanName;
+                const isExpanded = expandedFamilies.has(fam.cleanName);
 
                 return (
-                  <div
-                    key={sp.id || sp.slug}
-                    className="horiz-item species-item"
-                    onClick={() => handleSpeciesClick(sp.slug)}
-                  >
-                    {thumb ? (
-                      <img src={thumb} alt={sp.name} className="horiz-sp-thumb" loading="lazy" onError={handleImageError} />
-                    ) : (
-                      <div className="horiz-sp-placeholder">
-                        <Leaf size={14} color="var(--primary)" />
+                  <div key={fam.cleanName} className="family-accordion-group">
+                    <div 
+                      className={`family-nav-item ${isSelected ? 'selected' : ''}`}
+                      onClick={() => handleFamilyClick(fam.cleanName)}
+                    >
+                      <button
+                        type="button"
+                        className="family-expand-toggle"
+                        onClick={(e) => toggleExpand(fam.cleanName, e)}
+                        aria-label={`Toggle genera for ${fam.cleanName}`}
+                      >
+                        {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                      </button>
+
+                      <div className="family-name-group">
+                        <span className="family-name-text" title={fam.rawName}>
+                          {fam.cleanName}
+                        </span>
+                      </div>
+
+                      <div className="family-actions-group">
+                        <span className="family-count-badge">{fam.count}</span>
+                      </div>
+                    </div>
+
+                    {/* Genera Sub-list when expanded */}
+                    {isExpanded && fam.genera.length > 0 && (
+                      <div className="genera-sub-list">
+                        {fam.genera.map(gen => {
+                          const isGenSelected = selectedGenus === gen.cleanName;
+                          return (
+                            <button
+                              key={gen.cleanName}
+                              type="button"
+                              className={`genus-nav-item ${isGenSelected ? 'selected' : ''}`}
+                              onClick={(e) => handleGenusClick(gen.cleanName, e)}
+                            >
+                              <span className="genus-indicator">↳</span>
+                              <span className="genus-name-text"><em>{gen.cleanName}</em></span>
+                              <span className="genus-count-badge">{gen.count}</span>
+                            </button>
+                          );
+                        })}
+
+                        {/* Dedicated Family Detail Link */}
+                        <Link 
+                          to={`/family/${encodeURIComponent(fam.cleanName)}`} 
+                          className="link-family-profile"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <span>Full {fam.cleanName} Profile</span>
+                          <ExternalLink size={11} />
+                        </Link>
                       </div>
                     )}
-                    <div className="sp-text">
-                      <span className="sp-name">{sp.name}</span>
-                      {sp.sanskritName && sp.sanskritName !== ' - ' && (
-                        <span className="sp-sanskrit">Sanskrit: {sp.sanskritName}</span>
-                      )}
-                      {sp.commonName && (
-                        <span className="sp-common">{sp.commonName}</span>
-                      )}
-                    </div>
                   </div>
                 );
-              })}
-            </div>
+              })
+            )}
           </div>
-        </aside>
-      )}
-    </div>
+        </div>
+      </aside>
+    </>
   );
 }

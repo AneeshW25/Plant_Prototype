@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { Link } from 'react-router-dom';
-import { Leaf } from 'lucide-react';
+import { Leaf, Calendar, Sparkles } from 'lucide-react';
 import { extractAllPlantImages, handleImageError } from '../services/plantService';
 
 export function HighlightMatch({ text = '', query = '' }) {
@@ -24,7 +24,7 @@ export function HighlightMatch({ text = '', query = '' }) {
   );
 }
 
-function PlantCard({ plant, isCompared = false, searchQuery = '' }) {
+function PlantCard({ plant, isCompared = false, onToggleCompare, searchQuery = '', viewMode = 'grid' }) {
   const rawSanskrit = (plant.sanskritName || '').trim();
   const sanskritVal = (rawSanskrit && rawSanskrit !== '-' && rawSanskrit !== '- ') ? rawSanskrit : null;
 
@@ -35,19 +35,28 @@ function PlantCard({ plant, isCompared = false, searchQuery = '' }) {
   const habitImg = images.find(img => (img.organ || '').toLowerCase() === 'habit')?.url;
   const thumbnail = habitImg || images[0]?.url || null;
 
-  const familyName = plant.classification?.family || 'Botanical';
+  const genusName = plant.classification?.genus || '';
   const targetSlug = plant.slug || plant.id;
 
+  // Extract quick morphological traits
+  const habitTrait = plant.traits?.['Plant Habit']?.['Habit'] ||
+                     plant.traits?.['Stem & Bark']?.['Habit'] ||
+                     null;
+
   return (
-    <div className={`plant-card-wrapper ${isCompared ? 'compared-active' : ''}`}>
-      <Link to={`/plant/${encodeURIComponent(targetSlug)}`} className="plant-card-click-area" aria-label={`View detail profile for ${plant.name}`}>
-        <div className="plant-card">
-          {/* Fixed Aspect Ratio Specimen Image Box */}
+    <div className={`plant-card-wrapper ${isCompared ? 'compared-active' : ''} ${viewMode === 'compact' ? 'is-compact' : ''}`}>
+      <Link
+        to={`/plant/${encodeURIComponent(targetSlug)}`}
+        className="plant-card-click-area"
+        aria-label={`View botanical profile for ${plant.name}`}
+      >
+        <article className={`plant-card ${viewMode === 'compact' ? 'is-compact' : ''}`}>
+          {/* Specimen Photo Thumbnail Box */}
           <div className="card-image-box">
             {thumbnail ? (
               <img
                 src={thumbnail}
-                alt={plant.name}
+                alt={`${plant.name} herbarium specimen`}
                 className="card-thumb-img"
                 loading="lazy"
                 decoding="async"
@@ -55,13 +64,14 @@ function PlantCard({ plant, isCompared = false, searchQuery = '' }) {
               />
             ) : (
               <div className="card-thumb-placeholder">
-                <Leaf size={28} className="placeholder-leaf-icon" />
+                <Leaf size={32} className="placeholder-leaf-icon" />
                 <span className="placeholder-label">No Specimen Photo</span>
               </div>
             )}
-            <span className="card-family-tag">
-              {familyName}
-            </span>
+
+            <div className="card-image-overlay">
+              <span>View Specimen Profile</span>
+            </div>
           </div>
 
           {/* Card Body */}
@@ -71,35 +81,59 @@ function PlantCard({ plant, isCompared = false, searchQuery = '' }) {
               <HighlightMatch text={plant.name} query={searchQuery} />
             </h3>
 
-            {/* Secondary & Tertiary Hierarchy: Sanskrit & Common Names */}
+            {/* Genus / Subtitle */}
+            {genusName && (
+              <div className="card-genus-row">
+                <span>Genus: <em>{genusName}</em></span>
+              </div>
+            )}
+
+            {/* Sanskrit & Common Names Badges */}
             <div className="card-names-stack">
               {sanskritVal && (
-                <div className="card-name-row sanskrit-row">
-                  <span className="lang-label">Sanskrit: </span>
-                  <span className="lang-value sanskrit-value">
+                <div className="card-name-pill sanskrit-pill" title={`Sanskrit: ${sanskritVal}`}>
+                  <Sparkles size={11} className="sanskrit-icon" />
+                  <span className="name-pill-label">संस्कृत:</span>
+                  <span className="name-pill-val">
                     <HighlightMatch text={sanskritVal} query={searchQuery} />
                   </span>
                 </div>
               )}
-              
+
               {commonVal && (
-                <div className="card-name-row common-row">
-                  <span className="lang-label">Common: </span>
-                  <span className="lang-value common-value">
+                <div className="card-name-pill common-pill" title={`Common Name: ${commonVal}`}>
+                  <span className="name-pill-label">Common:</span>
+                  <span className="name-pill-val">
                     <HighlightMatch text={commonVal} query={searchQuery} />
                   </span>
                 </div>
               )}
             </div>
 
-            {/* Description snippet if available */}
+            {/* Trait & Phenology Chips */}
+            {(habitTrait || plant.floweringSeason) && (
+              <div className="card-quick-traits">
+                {habitTrait && (
+                  <span className="quick-trait-chip" title="Growth Habit">
+                    🌳 {habitTrait.split('(')[0].trim()}
+                  </span>
+                )}
+                {plant.floweringSeason && (
+                  <span className="quick-trait-chip" title="Flowering Season">
+                    <Calendar size={11} /> {plant.floweringSeason}
+                  </span>
+                )}
+              </div>
+            )}
+
+            {/* Brief Description Snippet */}
             {plant.description && (
               <p className="card-description-snippet">
                 <HighlightMatch text={plant.description} query={searchQuery} />
               </p>
             )}
           </div>
-        </div>
+        </article>
       </Link>
     </div>
   );
