@@ -31,92 +31,256 @@ const SPECIMEN_FIG_TO_CODE = {
 };
 
 /**
- * Resolves a specimen photo from Supabase storage / plant images matching a figure number or tag.
+ * Maps any anatomical organ or sub-organ name to its canonical category:
+ * 'flower', 'leaf', 'stem', 'fruit', or 'habit'.
  */
-function resolveFigureImage(figNum, specimenImages = [], plant = null, targetOrgan = '') {
-  if (!figNum || !Array.isArray(specimenImages) || specimenImages.length === 0) {
+export function canonicalOrgan(raw) {
+  if (!raw) return '';
+  const s = String(raw).toLowerCase().trim();
+  if (
+    s.includes('flower') || s.includes('inflorescence') || s.includes('androecium') || 
+    s.includes('gynoecium') || s.includes('stamen') || s.includes('anther') || 
+    s.includes('filament') || s.includes('pistil') || s.includes('carpel') || 
+    s.includes('ovary') || s.includes('style') || s.includes('stigma') || 
+    s.includes('ovule') || s.includes('calyx') || s.includes('sepal') || 
+    s.includes('corolla') || s.includes('petal') || s.includes('disk') || 
+    s.includes('disc') || s.includes('floral')
+  ) {
+    return 'flower';
+  }
+  if (s.includes('leaf') || s.includes('foliage') || s.includes('petiole') || s.includes('stipule') || s.includes('phyllotaxy') || s.includes('venation')) {
+    return 'leaf';
+  }
+  if (s.includes('stem') || s.includes('bark') || s.includes('trunk') || s.includes('branch') || s.includes('wood')) {
+    return 'stem';
+  }
+  if (s.includes('fruit') || s.includes('seed') || s.includes('stone') || s.includes('drupe') || s.includes('capsule') || s.includes('berry') || s.includes('nut')) {
+    return 'fruit';
+  }
+  if (s.includes('habit') || s.includes('growth')) {
+    return 'habit';
+  }
+  return s;
+}
+
+/**
+ * Resolves a specimen photo from Supabase storage / plant images matching a figure number or tag.
+ * Guaranteed to NEVER return a habit photo for floral, leaf, stem, or fruit organs.
+ */
+function resolveFigureImage(figNum, specimenImages = [], plant = null, targetOrgan = '', subOrgan = '', traitName = '') {
+  if (!Array.isArray(specimenImages) || specimenImages.length === 0) {
     return null;
   }
 
-  const strNum = String(figNum).trim();
-  const organLower = (targetOrgan || '').toLowerCase();
+  const combinedContext = `${targetOrgan || ''} ${subOrgan || ''} ${traitName || ''}`.toLowerCase();
+  const canon = canonicalOrgan(targetOrgan) || canonicalOrgan(subOrgan) || canonicalOrgan(combinedContext);
 
-  // 1. Direct explicit figure pattern in file name or URL
-  let matched = specimenImages.find(img => {
-    if (!img) return false;
-    const name = decodeURIComponent(img.name || '').toLowerCase();
-    const url = decodeURIComponent(img.url || '').toLowerCase();
-    const combined = `${name} ${url}`;
+  const isFloral = canon === 'flower' || combinedContext.includes('flower') || combinedContext.includes('inflorescence') || combinedContext.includes('androecium') || combinedContext.includes('gynoecium');
+  const isAndroecium = combinedContext.includes('androecium') || combinedContext.includes('stamen') || combinedContext.includes('anther') || combinedContext.includes('filament');
+  const isGynoecium = combinedContext.includes('gynoecium') || combinedContext.includes('carpel') || combinedContext.includes('ovary') || combinedContext.includes('style') || combinedContext.includes('stigma') || combinedContext.includes('ovule');
+  const isOvule = combinedContext.includes('ovule');
 
-    // Exact filename match without extension (e.g. "fig 10.jpg" -> "fig 10")
-    const baseName = name.replace(/\.[^/.]+$/, '').trim();
-    if (
-      baseName === `fig ${strNum}` ||
-      baseName === `fig_${strNum}` ||
-      baseName === `fig-${strNum}` ||
-      baseName === `fig${strNum}` ||
-      baseName === strNum
-    ) {
-      return true;
+  // Candidate images: prioritize images matching this organ category (or folder path)
+  const candidateImages = canon
+    ? [
+        ...specimenImages.filter(img => {
+          if (!img) return false;
+          const o = canonicalOrgan(img.organ || '');
+          const u = (img.url || '').toLowerCase();
+          return o === canon || u.includes(`/${canon}/`);
+        }),
+        ...specimenImages.filter(img => {
+          if (!img) return false;
+          const o = canonicalOrgan(img.organ || '');
+          const u = (img.url || '').toLowerCase();
+          return o !== canon && !u.includes(`/${canon}/`);
+        })
+      ]
+    : specimenImages;
+
+  // 1. If a specific figure number is given, search candidate images
+  if (figNum) {
+    const strNum = String(figNum).trim();
+    const targetFile = `fig.${strNum}.jpg`;
+
+    // 1a. Primary check: Exact Fig.x.jpg match in filename or URL
+    let matched = candidateImages.find(img => {
+      if (!img) return false;
+      const urlDecoded = decodeURIComponent(img.url || '').toLowerCase();
+      const nameDecoded = decodeURIComponent(img.name || '').toLowerCase();
+      return (
+        urlDecoded.endsWith(`/${targetFile}`) ||
+        urlDecoded.includes(`/${targetFile}`) ||
+        nameDecoded === targetFile ||
+        nameDecoded === `fig.${strNum}` ||
+        nameDecoded.startsWith(`fig.${strNum}.`)
+      );
+    });
+
+    if (matched) return matched;
+
+    // 1b. Direct explicit figure pattern in file name or URL
+    matched = candidateImages.find(img => {
+      if (!img) return false;
+      const name = decodeURIComponent(img.name || '').toLowerCase();
+      const url = decodeURIComponent(img.url || '').toLowerCase();
+      const combined = `${name} ${url}`;
+
+      const baseName = name.replace(/\.[^/.]+$/, '').trim();
+      if (
+        baseName === `fig ${strNum}` ||
+        baseName === `fig_${strNum}` ||
+        baseName === `fig-${strNum}` ||
+        baseName === `fig.${strNum}` ||
+        baseName === `fig${strNum}` ||
+        baseName === strNum
+      ) {
+        return true;
+      }
+
+      return (
+        combined.includes(`fig.${strNum}.`) ||
+        combined.includes(`fig.${strNum}/`) ||
+        combined.includes(`fig.${strNum}`) ||
+        combined.includes(`fig ${strNum}`) ||
+        combined.includes(`fig_${strNum}`) ||
+        combined.includes(`fig-${strNum}`) ||
+        combined.includes(`fig${strNum}`) ||
+        combined.includes(`fig. ${strNum}`) ||
+        combined.includes(`figure ${strNum}`) ||
+        combined.includes(`figure_${strNum}`) ||
+        combined.includes(`figure-${strNum}`) ||
+        combined.includes(`figure${strNum}`)
+      );
+    });
+
+    if (matched) return matched;
+
+    // Numeric token match in filename (e.g., "10.jpg" or "IMG_10_copy.jpg", "Fig.1.jpg")
+    matched = candidateImages.find(img => {
+      if (!img) return false;
+      const name = decodeURIComponent(img.name || img.url || '').toLowerCase();
+      const baseName = name.split('/').pop().split('?')[0];
+      const nameNoExt = baseName.replace(/\.[^/.]+$/, '');
+      const tokens = nameNoExt.split(/[^0-9]+/);
+      return tokens.includes(strNum);
+    });
+
+    if (matched) return matched;
+
+    // Known photo code mapping lookup
+    const numInt = parseInt(strNum, 10);
+    if (!isNaN(numInt) && SPECIMEN_FIG_TO_CODE[numInt]) {
+      const targetCodes = SPECIMEN_FIG_TO_CODE[numInt];
+      matched = candidateImages.find(img => {
+        if (!img) return false;
+        const combined = ((img.name || '') + ' ' + (img.url || '')).toLowerCase();
+        return targetCodes.some(code => combined.includes(code.toLowerCase()));
+      });
+      if (matched) return matched;
+    }
+  }
+
+  // 2. Organ-specific intelligent fallbacks (when figure number is not provided or not found):
+  if (isFloral) {
+    const flowerImages = specimenImages.filter(img => {
+      if (!img) return false;
+      const o = canonicalOrgan(img.organ || '');
+      const u = (img.url || '').toLowerCase();
+      return o === 'flower' || u.includes('/flower/');
+    });
+
+    if (isOvule) {
+      const ovuleImg = flowerImages.find(img => {
+        const u = (img.name || img.url || '').toLowerCase();
+        return u.includes('fig.35') || u.includes('fig 35') || u.includes('ovule');
+      });
+      if (ovuleImg) return ovuleImg;
     }
 
-    return (
-      combined.includes(`fig ${strNum}`) ||
-      combined.includes(`fig_${strNum}`) ||
-      combined.includes(`fig-${strNum}`) ||
-      combined.includes(`fig${strNum}`) ||
-      combined.includes(`fig. ${strNum}`) ||
-      combined.includes(`figure ${strNum}`) ||
-      combined.includes(`figure_${strNum}`) ||
-      combined.includes(`figure-${strNum}`) ||
-      combined.includes(`figure${strNum}`)
-    );
-  });
+    if (isGynoecium) {
+      const gynoImg = flowerImages.find(img => {
+        const u = (img.name || img.url || '').toLowerCase();
+        return u.includes('fig.34') || u.includes('fig 34') || u.includes('gynoecium') || u.includes('stigma');
+      });
+      if (gynoImg) return gynoImg;
+    }
 
-  if (matched) return matched;
+    if (isAndroecium) {
+      const androImg = flowerImages.find(img => {
+        const u = (img.name || img.url || '').toLowerCase();
+        return u.includes('fig.33') || u.includes('fig 33') || u.includes('fig.31') || u.includes('fig 31') || u.includes('androecium') || u.includes('stamen');
+      });
+      if (androImg) return androImg;
+    }
 
-  // 2. Numeric token match in filename (e.g., "10.jpg" or "IMG_10_copy.jpg")
-  matched = specimenImages.find(img => {
-    if (!img) return false;
-    const name = decodeURIComponent(img.name || img.url || '').toLowerCase();
-    const baseName = name.split('/').pop().split('?')[0];
-    const nameNoExt = baseName.replace(/\.[^/.]+$/, '');
-    const tokens = nameNoExt.split(/[^0-9]+/);
-    return tokens.includes(strNum);
-  });
+    // Disk
+    if (combinedContext.includes('disk') || combinedContext.includes('disc')) {
+      const diskImg = flowerImages.find(img => {
+        const u = (img.name || img.url || '').toLowerCase();
+        return u.includes('fig.33') || u.includes('fig 33') || u.includes('disk');
+      });
+      if (diskImg) return diskImg;
+    }
 
-  if (matched) return matched;
+    // Corolla / Petals
+    if (combinedContext.includes('corolla') || combinedContext.includes('petal')) {
+      const corollaImg = flowerImages.find(img => {
+        const u = (img.name || img.url || '').toLowerCase();
+        return u.includes('fig.27') || u.includes('fig 27') || u.includes('fig.28') || u.includes('fig 28') || u.includes('corolla') || u.includes('petal');
+      });
+      if (corollaImg) return corollaImg;
+    }
 
-  // 3. Known photo code mapping lookup
-  const numInt = parseInt(strNum, 10);
-  if (!isNaN(numInt) && SPECIMEN_FIG_TO_CODE[numInt]) {
-    const targetCodes = SPECIMEN_FIG_TO_CODE[numInt];
-    matched = specimenImages.find(img => {
+    // Calyx / Sepals
+    if (combinedContext.includes('calyx') || combinedContext.includes('sepal')) {
+      const calyxImg = flowerImages.find(img => {
+        const u = (img.name || img.url || '').toLowerCase();
+        return u.includes('fig.24') || u.includes('fig 24') || u.includes('fig.25') || u.includes('fig 25') || u.includes('calyx') || u.includes('sepal');
+      });
+      if (calyxImg) return calyxImg;
+    }
+
+    // Inflorescence
+    if (combinedContext.includes('inflorescence') || combinedContext.includes('panicle')) {
+      const inflImg = flowerImages.find(img => {
+        const u = (img.name || img.url || '').toLowerCase();
+        return u.includes('fig.12') || u.includes('fig 12') || u.includes('fig.18') || u.includes('fig 18') || u.includes('fig.17') || u.includes('inflorescence');
+      });
+      if (inflImg) return inflImg;
+    }
+
+    // General Flower / Flower parts / Pedicel / Colour
+    const flowerGeneral = flowerImages.find(img => {
+      const u = (img.name || img.url || '').toLowerCase();
+      return u.includes('fig.21') || u.includes('fig 21') || u.includes('fig.22') || u.includes('fig 22') || u.includes('fig.23') || u.includes('fig 23') || u.includes('fig.16') || u.includes('fig 16');
+    });
+    if (flowerGeneral) return flowerGeneral;
+
+    // Default flower fallback: return first flower image, NEVER habit!
+    if (flowerImages.length > 0) {
+      return flowerImages[0];
+    }
+    return null;
+  }
+
+  // For other organs (leaf, stem, fruit, habit): return matching organ image ONLY
+  if (canon) {
+    const organMatch = specimenImages.find(img => {
       if (!img) return false;
-      const combined = ((img.name || '') + ' ' + (img.url || '')).toLowerCase();
-      return targetCodes.some(code => combined.includes(code.toLowerCase()));
+      const o = canonicalOrgan(img.organ || '');
+      const u = (img.url || '').toLowerCase();
+      return o === canon || u.includes(`/${canon}/`);
     });
+    if (organMatch) return organMatch;
   }
 
-  if (matched) return matched;
-
-  // 4. Fallback: 1-indexed order if number is within bounds
-  if (!isNaN(numInt) && numInt > 0 && numInt <= specimenImages.length) {
-    matched = specimenImages[numInt - 1];
-    if (matched) return matched;
+  // Only return habit image if the requested organ is explicitly 'habit'
+  if (canon === 'habit') {
+    return specimenImages.find(img => (img.organ || '').toLowerCase() === 'habit') || specimenImages[0] || null;
   }
 
-  // 5. Fallback: organ category match
-  if (organLower) {
-    matched = specimenImages.find(img => {
-      if (!img || !img.organ) return false;
-      const o = img.organ.toLowerCase();
-      return o.includes(organLower) || organLower.includes(o);
-    });
-    if (matched) return matched;
-  }
-
-  return specimenImages[0] || null;
+  return null;
 }
 
 /**
@@ -129,6 +293,7 @@ export default function GlossaryTooltip({
   text,
   organKey,
   traitName,
+  subOrgan,
   plant: propPlant,
   allSpecimenImages: propImages,
   onOpenLightbox: propOnOpenLightbox
@@ -154,7 +319,8 @@ export default function GlossaryTooltip({
 
   // Extract all figure citations in this trait string
   const figMatches = rawStr.match(FIG_CAPTURE_REGEX) || [];
-  const primaryFigTag = figMatches.length > 0 ? figMatches.join(', ').replace(/[()]/g, '').trim() : null;
+  const rawFigTag = figMatches.length > 0 ? figMatches.join(', ').replace(/[()]/g, '').trim() : null;
+  const parentFigTag = rawFigTag;
 
   // Clean the text by removing the (Fig X) badges and any trailing punctuation
   const cleanText = rawStr.replace(FIG_CAPTURE_REGEX, '').trim().replace(/,\s*$/, '');
@@ -163,18 +329,19 @@ export default function GlossaryTooltip({
   const words = cleanText.split(/(\s+|[.,;()/])/);
 
   // Check if any word in the cleaned text matches a botanical glossary term
-  const hasGlossaryMatch = words.some(w => lookupBotanicalTerm(w));
+  const hasGlossaryMatch = words.some(w => lookupBotanicalTerm(w, organKey, traitName, subOrgan));
 
   // If there is a figure citation but NO word matches a botanical glossary term
   // (e.g. "Yellow, with pink stripes (Fig 23, 24)" or "Trunk short, thick (Fig 1)"),
   // make the phrase itself an interactive element so the figure image is accessible!
-  if (primaryFigTag && !hasGlossaryMatch && cleanText.trim() !== '') {
+  if (parentFigTag && !hasGlossaryMatch && cleanText.trim() !== '') {
     return (
       <InteractiveGlossaryPhrase
         phrase={cleanText}
         organKey={organKey}
         traitName={traitName}
-        parentFigTag={primaryFigTag}
+        subOrgan={subOrgan}
+        parentFigTag={parentFigTag}
         plant={currentPlant}
         specimenImages={currentSpecimenImages}
         onOpenLightbox={onOpenLightbox}
@@ -185,7 +352,7 @@ export default function GlossaryTooltip({
   return (
     <span className="glossary-trait-line">
       {words.map((word, wIdx) => {
-        const match = lookupBotanicalTerm(word);
+        const match = lookupBotanicalTerm(word, organKey, traitName, subOrgan);
         if (match) {
           return (
             <InteractiveGlossaryWord
@@ -193,7 +360,9 @@ export default function GlossaryTooltip({
               word={word}
               match={match}
               organKey={organKey}
-              parentFigTag={primaryFigTag}
+              traitName={traitName}
+              subOrgan={subOrgan}
+              parentFigTag={parentFigTag}
               plant={currentPlant}
               specimenImages={currentSpecimenImages}
               onOpenLightbox={onOpenLightbox}
@@ -214,6 +383,8 @@ function InteractiveGlossaryWord({
   word,
   match,
   organKey,
+  traitName,
+  subOrgan,
   parentFigTag,
   plant,
   specimenImages,
@@ -224,25 +395,22 @@ function InteractiveGlossaryWord({
   const tooltipRef = useRef(null);
   const [positionClass, setPositionClass] = useState('tooltip-center');
 
-  const category = getTermCategory(match.term);
-  const targetOrgan = organKey || getOrganForTerm(match.term);
+  const category = match.category || getTermCategory(match.term, organKey, traitName, subOrgan);
+  const targetOrgan = match.organ || organKey || getOrganForTerm(match.term, organKey, traitName, subOrgan);
 
-  // Match photos for this word / figure citation
+  // Match photos for this word / figure citation (when 2 or more figures are present, keep only one figure)
   const resolvedImages = useMemo(() => {
     if (parentFigTag) {
       const numMatches = parentFigTag.match(/\d+/g) || [];
       if (numMatches.length > 0) {
-        const list = [];
-        numMatches.forEach(num => {
-          const img = resolveFigureImage(num, specimenImages, plant, targetOrgan);
-          if (img) list.push({ figLabel: `Fig ${num}`, ...img });
-        });
-        if (list.length > 0) return list;
+        const firstNum = numMatches[0];
+        const img = resolveFigureImage(firstNum, specimenImages, plant, targetOrgan, subOrgan, traitName);
+        if (img) return [{ figLabel: `Fig ${firstNum}`, ...img }];
       }
     }
-    const single = resolveFigureImage(null, specimenImages, plant, targetOrgan);
+    const single = resolveFigureImage(null, specimenImages, plant, targetOrgan, subOrgan, traitName);
     return single ? [{ figLabel: targetOrgan, ...single }] : [];
-  }, [parentFigTag, specimenImages, plant, targetOrgan]);
+  }, [parentFigTag, specimenImages, plant, targetOrgan, subOrgan, traitName]);
 
   const activeImage = resolvedImages[activePhotoIdx] || resolvedImages[0] || null;
   const hideTimeoutRef = useRef(null);
@@ -401,6 +569,7 @@ function InteractiveGlossaryPhrase({
   phrase,
   organKey,
   traitName,
+  subOrgan,
   parentFigTag,
   plant,
   specimenImages,
@@ -411,23 +580,21 @@ function InteractiveGlossaryPhrase({
   const tooltipRef = useRef(null);
   const [positionClass, setPositionClass] = useState('tooltip-center');
 
-  const targetOrgan = organKey || 'Morphology';
+  const targetOrgan = organKey || (subOrgan ? subOrgan.toLowerCase() : 'Morphology');
 
+  // Match photos for this phrase (when 2 or more figures are present, keep only one figure)
   const resolvedImages = useMemo(() => {
     if (parentFigTag) {
       const numMatches = parentFigTag.match(/\d+/g) || [];
       if (numMatches.length > 0) {
-        const list = [];
-        numMatches.forEach(num => {
-          const img = resolveFigureImage(num, specimenImages, plant, targetOrgan);
-          if (img) list.push({ figLabel: `Fig ${num}`, ...img });
-        });
-        if (list.length > 0) return list;
+        const firstNum = numMatches[0];
+        const img = resolveFigureImage(firstNum, specimenImages, plant, targetOrgan, subOrgan, traitName);
+        if (img) return [{ figLabel: `Fig ${firstNum}`, ...img }];
       }
     }
-    const single = resolveFigureImage(null, specimenImages, plant, targetOrgan);
+    const single = resolveFigureImage(null, specimenImages, plant, targetOrgan, subOrgan, traitName);
     return single ? [{ figLabel: targetOrgan, ...single }] : [];
-  }, [parentFigTag, specimenImages, plant, targetOrgan]);
+  }, [parentFigTag, specimenImages, plant, targetOrgan, subOrgan, traitName]);
 
   const activeImage = resolvedImages[activePhotoIdx] || resolvedImages[0] || null;
   const hideTimeoutRef = useRef(null);

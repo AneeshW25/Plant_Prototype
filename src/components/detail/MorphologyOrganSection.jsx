@@ -79,7 +79,9 @@ export default function MorphologyOrganSection({
       name.includes('stigma') ||
       name.includes('floral') ||
       name.includes('pedicel') ||
-      name.includes('peduncle')
+      name.includes('peduncle') ||
+      name.includes('disk') ||
+      name.includes('disc')
     ) return 'flower';
     if (
       name.includes('fruit') || 
@@ -92,11 +94,7 @@ export default function MorphologyOrganSection({
     return 'other';
   };
 
-  // Check if any custom traits belong to 'other'
-  const hasOtherTraits = validOrgans.some(o => getOrganCategory(o.organ) === 'other');
-  const allCategories = hasOtherTraits
-    ? [...ORGAN_CATEGORIES, { key: 'other', title: 'Other Botanical Traits', icon: '🔍', color: '#6366f1' }]
-    : ORGAN_CATEGORIES;
+  const allCategories = ORGAN_CATEGORIES;
 
   const handleSelectPhoto = (catKey, index) => {
     setSelectedPhotoMap(prev => ({
@@ -341,6 +339,7 @@ export default function MorphologyOrganSection({
                                       text={val}
                                       organKey={cat.key}
                                       traitName={char}
+                                      subOrgan={organ}
                                       plant={plant}
                                       allSpecimenImages={allSpecimenImages}
                                       onOpenLightbox={handleOpenLightbox}

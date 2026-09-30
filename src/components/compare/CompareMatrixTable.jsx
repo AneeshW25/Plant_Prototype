@@ -142,7 +142,7 @@ export default function CompareMatrixTable({
                       <ul className="trait-list-bullets">
                         {Object.entries(organData).map(([k, v]) => (
                           <li key={k}>
-                            <strong>{k}:</strong> <GlossaryTooltip text={v} />
+                            <strong>{k}:</strong> <GlossaryTooltip text={v} organKey={organ.toLowerCase()} traitName={k} />
                           </li>
                         ))}
                       </ul>
