@@ -235,8 +235,8 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                   </td>
                   {selectedPlants.map(plant => (
                     <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)' }}>
-                      <div>🌸 <strong>Flowering:</strong> {plant.floweringSeason || 'N/A'}</div>
-                      <div>🍇 <strong>Fruiting:</strong> {plant.fruitingSeason || 'N/A'}</div>
+                      <div><strong>Flowering:</strong> {plant.floweringSeason || 'N/A'}</div>
+                      <div><strong>Fruiting:</strong> {plant.fruitingSeason || 'N/A'}</div>
                     </td>
                   ))}
                 </tr>

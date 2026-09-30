@@ -51,13 +51,13 @@ export default function PhenologyTimeline({ floweringSeason, fruitingSeason }) {
       <div className="phenology-box">
         {floweringSeason && (
           <div className="phenology-item">
-            <span className="phenology-label">🌸 Flowering Season:</span>
+            <span className="phenology-label">Flowering Season:</span>
             <span className="phenology-val">{floweringSeason}</span>
           </div>
         )}
         {fruitingSeason && (
           <div className="phenology-item">
-            <span className="phenology-label">🍇 Fruiting Season:</span>
+            <span className="phenology-label">Fruiting Season:</span>
             <span className="phenology-val">{fruitingSeason}</span>
           </div>
         )}

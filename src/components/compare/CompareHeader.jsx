@@ -1,35 +1,88 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, X, Layers } from 'lucide-react';
+import { ArrowLeft, X, Layers, Printer, Share2, Check } from 'lucide-react';
 
-export default function CompareHeader({ selectedCount = 0, onClear }) {
+export default function CompareHeader({
+  selectedCount = 0,
+  onClear,
+  onPrint,
+  onShare,
+  isCopied = false
+}) {
   return (
-    <div className="compare-header-block">
+    <header className="compare-hero-header">
+      {/* Top Utility Navigation Bar */}
       <div className="compare-top-nav">
-        <Link to="/" className="back-nav" style={{ marginBottom: 0 }}>
-          <ArrowLeft size={18} /> Return to Catalog
+        <Link to="/" className="compare-back-btn" aria-label="Return to Botanical Catalog">
+          <ArrowLeft size={16} />
+          <span>Return to Catalog</span>
         </Link>
 
-        {selectedCount > 0 && (
-          <button
-            onClick={onClear}
-            className="btn-clear-matrix"
-            aria-label="Clear selected plants from matrix"
-          >
-            <X size={16} /> Clear Selection
-          </button>
-        )}
+        {/* Action Controls Group */}
+        <div className="compare-top-actions">
+          {selectedCount >= 2 && (
+            <>
+              {/* Print / Export Report Button */}
+              <button
+                type="button"
+                className="btn-compare-action print-btn"
+                onClick={onPrint}
+                title="Print textual comparison matrix"
+                aria-label="Print comparison report"
+              >
+                <Printer size={15} />
+                <span className="action-btn-text">Print / PDF</span>
+              </button>
+
+              {/* Share / Copy Link Button */}
+              <button
+                type="button"
+                className={`btn-compare-action share-btn ${isCopied ? 'copied' : ''}`}
+                onClick={onShare}
+                title="Copy shareable link"
+                aria-label="Share comparison link"
+              >
+                {isCopied ? <Check size={15} /> : <Share2 size={15} />}
+                <span className="action-btn-text">{isCopied ? 'Link Copied!' : 'Share'}</span>
+              </button>
+            </>
+          )}
+
+          {/* Clear Selection Button */}
+          {selectedCount > 0 && (
+            <button
+              type="button"
+              onClick={onClear}
+              className="btn-compare-action clear-btn"
+              title="Clear comparison matrix"
+              aria-label="Clear selected plants"
+            >
+              <X size={15} />
+              <span>Clear ({selectedCount})</span>
+            </button>
+          )}
+        </div>
       </div>
 
-      <div className="compare-hero-title">
-        <div className="matrix-badge">
-          <Layers size={14} /> Side-by-Side Morphological Analysis
+      {/* Hero Headline */}
+      <div className="compare-hero-content">
+        <div className="compare-badge-row">
+          <span className="compare-category-badge">
+            <Layers size={14} />
+            <span>Botanical Trait Comparison</span>
+          </span>
+          {selectedCount >= 2 && (
+            <span className="compare-status-indicator">
+              Comparing <strong>{selectedCount}</strong> Species
+            </span>
+          )}
         </div>
-        <h1>Taxonomic Trait Comparison Matrix</h1>
-        <p>
-          Search and select at least 2 plant species by scientific name, Sanskrit name, or common name to compare their botanical characteristics side-by-side.
+
+        <h1 className="compare-main-title">Taxonomic Trait Comparison Matrix</h1>
+        <p className="compare-hero-description">
+          Side-by-side textual analysis of morphological traits, vegetative characters, reproductive organs, and phenology.
         </p>
       </div>
-    </div>
+    </header>
   );
 }

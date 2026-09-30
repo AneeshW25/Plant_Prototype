@@ -256,7 +256,7 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
   };
 
   const handleWhatsAppShare = () => {
-    const text = `🌿 *Botanical Taxonomy Record: ${plant.name}*\n• Common Name: ${plant.commonName || 'N/A'}\n• Sanskrit: ${plant.sanskritName || 'N/A'}\n• Family: ${plant.classification?.family || 'N/A'}\n\nView full profile: ${window.location.href}`;
+    const text = `*Botanical Taxonomy Record: ${plant.name}*\n• Common Name: ${plant.commonName || 'N/A'}\n• Sanskrit: ${plant.sanskritName || 'N/A'}\n• Family: ${plant.classification?.family || 'N/A'}\n\nView full profile: ${window.location.href}`;
     const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     window.open(waUrl, '_blank');
   };

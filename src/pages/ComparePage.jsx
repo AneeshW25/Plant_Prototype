@@ -1,7 +1,5 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import Fuse from 'fuse.js';
-import { ArrowLeft } from 'lucide-react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { fetchAllPlants } from '../services/plantService';
 
 // Modular Compare Sub-Components
@@ -11,11 +9,14 @@ import CompareEmptyState from '../components/compare/CompareEmptyState';
 import CompareMatrixTable from '../components/compare/CompareMatrixTable';
 
 export default function ComparePage({ comparedPlantIds = [], onToggleCompare, onClearCompare }) {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [allPlants, setAllPlants] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [rowFilter, setRowFilter] = useState('');
   const [selectedIds, setSelectedIds] = useState(comparedPlantIds);
+  const [isCopied, setIsCopied] = useState(false);
 
+  // 1. Initial Load of all plants
   useEffect(() => {
     async function loadData() {
       setLoading(true);
@@ -26,77 +27,91 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
     loadData();
   }, []);
 
+  // 2. Sync URL query parameter '?plants=id1,id2' with selectedIds
   useEffect(() => {
+    const plantsParam = searchParams.get('plants');
+    if (plantsParam) {
+      const idsFromUrl = plantsParam.split(',').map(s => s.trim()).filter(Boolean);
+      if (idsFromUrl.length > 0) {
+        setSelectedIds(idsFromUrl);
+        return;
+      }
+    }
+
     if (comparedPlantIds && comparedPlantIds.length > 0) {
       setSelectedIds(comparedPlantIds);
     }
-  }, [comparedPlantIds]);
+  }, [comparedPlantIds, searchParams]);
 
+  // Update URL whenever selectedIds changes
+  const updateUrlParams = useCallback((newIds) => {
+    if (newIds && newIds.length > 0) {
+      setSearchParams({ plants: newIds.join(',') }, { replace: true });
+    } else {
+      setSearchParams({}, { replace: true });
+    }
+  }, [setSearchParams]);
+
+  // Derived plant lists
   const selectedPlants = useMemo(() => {
-    return allPlants.filter(p => selectedIds.includes(p.id));
+    return selectedIds
+      .map(id => allPlants.find(p => p.id === id || p.slug === id))
+      .filter(Boolean);
   }, [allPlants, selectedIds]);
 
   const availablePlants = useMemo(() => {
-    return allPlants.filter(p => !selectedIds.includes(p.id));
-  }, [allPlants, selectedIds]);
+    const currentIdSet = new Set(selectedPlants.map(p => p.id));
+    return allPlants.filter(p => !currentIdSet.has(p.id));
+  }, [allPlants, selectedPlants]);
 
-  const fuse = useMemo(() => {
-    return new Fuse(allPlants, {
-      keys: [
-        { name: 'name', weight: 0.35 },
-        { name: 'sanskritName', weight: 0.25 },
-        { name: 'commonName', weight: 0.2 },
-        { name: 'classification.genus', weight: 0.1 },
-        { name: 'classification.species', weight: 0.1 }
-      ],
-      threshold: 0.35
-    });
-  }, [allPlants]);
-
-  const searchedPlants = useMemo(() => {
-    if (!searchQuery.trim()) return [];
-    return fuse.search(searchQuery).map(res => res.item);
-  }, [fuse, searchQuery]);
-
+  // Handler: Add or Swap a plant
   const handleSelectPlant = (plantId, replaceIndex = null) => {
     if (!plantId) return;
+    const targetPlant = allPlants.find(p => p.id === plantId || p.slug === plantId);
+    if (!targetPlant) return;
+
+    let updated;
     if (replaceIndex !== null && replaceIndex >= 0 && replaceIndex < selectedIds.length) {
-      const updated = [...selectedIds];
-      updated[replaceIndex] = plantId;
-      setSelectedIds(updated);
-      const plantToToggle = allPlants.find(p => p.id === plantId);
-      if (plantToToggle && onToggleCompare) {
-        onToggleCompare(plantToToggle);
-      }
+      updated = [...selectedIds];
+      updated[replaceIndex] = targetPlant.id;
     } else {
-      if (!selectedIds.includes(plantId)) {
-        const updated = [...selectedIds, plantId];
-        setSelectedIds(updated);
-        const plantToToggle = allPlants.find(p => p.id === plantId);
-        if (plantToToggle && onToggleCompare) {
-          onToggleCompare(plantToToggle);
-        }
+      if (!selectedIds.includes(targetPlant.id)) {
+        updated = [...selectedIds, targetPlant.id];
+      } else {
+        updated = selectedIds;
       }
+    }
+
+    setSelectedIds(updated);
+    updateUrlParams(updated);
+    if (onToggleCompare) {
+      onToggleCompare(targetPlant);
     }
   };
 
+  // Handler: Remove a plant
   const handleRemovePlant = (plantId) => {
     const updated = selectedIds.filter(id => id !== plantId);
     setSelectedIds(updated);
+    updateUrlParams(updated);
     if (onToggleCompare) {
       onToggleCompare({ id: plantId });
     }
   };
 
+  // Handler: Clear all selections
   const handleClear = () => {
     setSelectedIds([]);
+    updateUrlParams([]);
     if (onClearCompare) {
       onClearCompare();
     }
   };
 
+  // Handler: Apply preset comparison pair
   const handleApplyPreset = (pairIds = []) => {
     setSelectedIds(pairIds);
+    updateUrlParams(pairIds);
     if (onToggleCompare) {
       allPlants.forEach(p => {
         if (pairIds.includes(p.id) && !comparedPlantIds.includes(p.id)) {
@@ -106,6 +121,33 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
     }
   };
 
+  // Handler: Print textual comparison
+  const handlePrint = () => {
+    window.print();
+  };
+
+  // Handler: Share link
+  const handleShare = async () => {
+    try {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const tempInput = document.createElement('input');
+        tempInput.value = url;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2500);
+    } catch {
+      alert(`Shareable Link: ${window.location.href}`);
+    }
+  };
+
+  // All unique morphological trait sections
   const allTraitSections = useMemo(() => {
     const sections = new Set();
     selectedPlants.forEach(plant => {
@@ -118,36 +160,40 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
 
   if (loading) {
     return (
-      <main className="page-container">
-        <Link to="/" className="back-nav">
-          <ArrowLeft size={18} /> Back to Botanical Catalog
-        </Link>
-        <div style={{ padding: '4rem 1rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-          <h2>Loading Botanical Comparison Engine...</h2>
+      <main className="compare-page-layout loading-state">
+        <div className="compare-loading-card">
+          <div className="compare-loading-spinner" />
+          <h2>Loading Botanical Comparison...</h2>
+          <p>Assembling textual taxonomic descriptors and diagnostic traits.</p>
         </div>
       </main>
     );
   }
 
   return (
-    <main className="page-container">
-      {/* Compare Page Header */}
+    <main className="compare-page-layout">
+      {/* 1. Header with back link, title, and actions */}
       <CompareHeader
         selectedCount={selectedPlants.length}
         onClear={handleClear}
+        onPrint={handlePrint}
+        onShare={handleShare}
+        isCopied={isCopied}
       />
 
-      {/* Plant Search & Selection Control Panel */}
-      <CompareSearchPanel
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        searchedPlants={searchedPlants}
-        selectedIds={selectedIds}
-        onSelectPlant={handleSelectPlant}
-        onRemovePlant={handleRemovePlant}
-      />
+      {/* 2. Compact Plant Management Bar & Trait Filter */}
+      {selectedPlants.length > 0 && (
+        <CompareSearchPanel
+          selectedPlants={selectedPlants}
+          availablePlants={availablePlants}
+          rowFilter={rowFilter}
+          setRowFilter={setRowFilter}
+          onSelectPlant={handleSelectPlant}
+          onRemovePlant={handleRemovePlant}
+        />
+      )}
 
-      {/* Empty State Validation when < 2 plants selected */}
+      {/* 3. Empty & Low-Selection State (< 2 species) */}
       {selectedPlants.length < 2 && (
         <CompareEmptyState
           allPlants={allPlants}
@@ -158,12 +204,13 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
         />
       )}
 
-      {/* Comparison Matrix Table when >= 2 plants selected */}
+      {/* 4. Pure Textual Comparison Matrix Table (>= 2 species) */}
       {selectedPlants.length >= 2 && (
         <CompareMatrixTable
           selectedPlants={selectedPlants}
           availablePlants={availablePlants}
           allTraitSections={allTraitSections}
+          rowFilter={rowFilter}
           onSelectPlant={handleSelectPlant}
           onRemovePlant={handleRemovePlant}
         />

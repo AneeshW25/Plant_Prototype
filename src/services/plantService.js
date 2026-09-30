@@ -125,7 +125,7 @@ export async function fetchAllPlants() {
         dbPlants = data.map(mapDbRecordToPlant);
       }
     } catch (err) {
-      console.error('⚠️ Error querying Supabase DB:', err);
+      console.error('Error querying Supabase DB:', err);
     }
   }
 
@@ -170,7 +170,7 @@ export async function fetchPlantBySlug(slug) {
         return plant;
       }
     } catch (err) {
-      console.error('⚠️ Error querying Supabase DB by slug:', err);
+      console.error('Error querying Supabase DB by slug:', err);
     }
   }
 

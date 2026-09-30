@@ -126,10 +126,10 @@ export default function TaxonomySidebar({
 
   const habitOptions = [
     { label: 'All Habits', value: null },
-    { label: '🌳 Trees', value: 'tree' },
-    { label: '🌿 Shrubs', value: 'shrub' },
-    { label: '🌱 Herbs', value: 'herb' },
-    { label: '🪴 Climbers', value: 'climber' }
+    { label: 'Trees', value: 'tree' },
+    { label: 'Shrubs', value: 'shrub' },
+    { label: 'Herbs', value: 'herb' },
+    { label: 'Climbers', value: 'climber' }
   ];
 
   const hasActiveFilters = Boolean(selectedFamily || selectedGenus || selectedHabit || searchTerm);

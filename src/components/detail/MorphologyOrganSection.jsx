@@ -4,11 +4,11 @@ import { handleImageError } from '../../services/plantService';
 import GlossaryTooltip from './GlossaryTooltip';
 
 const ORGAN_CATEGORIES = [
-  { key: 'habit', title: 'Habit & Growth Form', icon: '🌳', color: 'var(--accent-teal)' },
-  { key: 'stem', title: 'Stem & Bark', icon: '🪵', color: '#f59e0b' },
-  { key: 'leaf', title: 'Foliage & Leaf', icon: '🍃', color: '#10b981' },
-  { key: 'flower', title: 'Flower & Inflorescence', icon: '🌸', color: '#ec4899' },
-  { key: 'fruit', title: 'Fruit & Seed', icon: '🍒', color: '#8b5cf6' }
+  { key: 'habit', title: 'Habit & Growth Form', color: 'var(--accent-teal)' },
+  { key: 'stem', title: 'Stem & Bark', color: '#f59e0b' },
+  { key: 'leaf', title: 'Foliage & Leaf', color: '#10b981' },
+  { key: 'flower', title: 'Flower & Inflorescence', color: '#ec4899' },
+  { key: 'fruit', title: 'Fruit & Seed', color: '#8b5cf6' }
 ];
 
 export default function MorphologyOrganSection({
@@ -166,9 +166,9 @@ export default function MorphologyOrganSection({
               className={`pill ${activeOrganTab === cat.key ? 'active' : ''}`}
               onClick={() => setActiveOrganTab(cat.key)}
             >
-              <span>{cat.icon}</span> {cat.title}
+              {cat.title}
               {organImgs.length > 0 && (
-                <span className="pill-count-sub">({organImgs.length} 📷)</span>
+                <span className="pill-count-sub">({organImgs.length})</span>
               )}
             </button>
           );

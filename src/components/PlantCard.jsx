@@ -115,7 +115,7 @@ function PlantCard({ plant, isCompared = false, onToggleCompare, searchQuery = '
               <div className="card-quick-traits">
                 {habitTrait && (
                   <span className="quick-trait-chip" title="Growth Habit">
-                    🌳 {habitTrait.split('(')[0].trim()}
+                    <Leaf size={11} /> {habitTrait.split('(')[0].trim()}
                   </span>
                 )}
                 {plant.floweringSeason && (

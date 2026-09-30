@@ -10,7 +10,8 @@ import {
   Filter, 
   Grid3X3, 
   List,
-  ArrowUpDown
+  ArrowUpDown,
+  Leaf
 } from 'lucide-react';
 import { fetchAllPlants, extractAllPlantImages } from '../services/plantService';
 import { cleanTaxonName } from '../utils/taxonomy';
@@ -220,14 +221,14 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
               className={`chip-btn ${selectedHabit === 'tree' ? 'active' : ''}`}
               onClick={() => setSelectedHabit(selectedHabit === 'tree' ? null : 'tree')}
             >
-              🌳 Trees
+              Trees
             </button>
             <button
               type="button"
               className={`chip-btn ${selectedHabit === 'shrub' ? 'active' : ''}`}
               onClick={() => setSelectedHabit(selectedHabit === 'shrub' ? null : 'shrub')}
             >
-              🌿 Shrubs
+              Shrubs
             </button>
             <button
               type="button"
@@ -483,7 +484,7 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
                     {thumb ? (
                       <img src={thumb} alt={plant.name} />
                     ) : (
-                      <div className="dock-mini-placeholder">🌿</div>
+                      <div className="dock-mini-placeholder"><Leaf size={14} color="var(--primary-light)" /></div>
                     )}
                     <button
                       type="button"
