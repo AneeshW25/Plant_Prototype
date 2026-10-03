@@ -3176,25 +3176,6 @@ select option {
   color: var(--text-dim);
 }
 
-.link-family-profile {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--primary-light);
-  text-decoration: none;
-  padding: 0.35rem 0.5rem;
-  border-radius: 4px;
-  margin-top: 0.25rem;
-  transition: all 0.15s ease;
-}
-
-.link-family-profile:hover {
-  background: rgba(16, 185, 129, 0.12);
-  text-decoration: underline;
-}
-
 .sidebar-empty-search {
   padding: 1.5rem 1rem;
   text-align: center;
@@ -5532,6 +5513,541 @@ select option {
     color: #000000 !important;
   }
 }
+
+/* ==========================================================================
+   FAMILY SPOTLIGHT & BOTANICAL FAMILY DESCRIPTION STYLES
+   ========================================================================== */
+
+.family-spotlight-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  overflow: hidden;
+  animation: familyFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes familyFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.family-spotlight-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.family-spotlight-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.family-spotlight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #042f2e;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.family-common-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--primary-light);
+  border: 1px solid var(--border-glass);
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.family-spotlight-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-family-spotlight-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-family-spotlight-close:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.family-spotlight-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.family-spotlight-title {
+  font-family: var(--font-heading);
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.family-spotlight-authority {
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-left: 0.35rem;
+}
+
+.family-spotlight-counts {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.count-pill {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--table-border);
+  border-radius: 6px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.count-pill strong {
+  color: var(--primary-light);
+  font-weight: 700;
+}
+
+.family-spotlight-desc-box {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-glass);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.desc-box-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--primary-light);
+  margin-bottom: 0.6rem;
+}
+
+.family-spotlight-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  text-align: justify;
+}
+
+.family-spotlight-traits {
+  margin-bottom: 1.1rem;
+}
+
+.traits-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.traits-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.diagnostic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid var(--border-glass);
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-main);
+}
+
+.diagnostic-check {
+  color: var(--primary-light);
+  flex-shrink: 0;
+}
+
+.family-genus-subfilter-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: rgba(20, 184, 166, 0.12);
+  border: 1px solid rgba(20, 184, 166, 0.25);
+  border-radius: 6px;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.84rem;
+  margin-top: 1rem;
+  color: var(--text-main);
+  flex-wrap: wrap;
+}
+
+.btn-clear-genus-subfilter {
+  background: none;
+  border: none;
+  color: var(--primary-light);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-clear-genus-subfilter:hover {
+  color: var(--accent);
+}
+
+/* FamilyDetailPage Enhancements */
+.family-hero-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.family-hero-common-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--primary-light);
+  border: 1px solid var(--border-glass);
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.family-page-desc-box {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-glass);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 1.4rem 1.6rem;
+  margin: 1.5rem 0;
+}
+
+.family-page-traits-box {
+  margin-bottom: 1.5rem;
+}
+
+/* Plant Detail Header Family Tag Link */
+/* Light Theme Overrides */
+[data-theme="light"] .family-spotlight-card {
+  background: #ffffff;
+  border-color: rgba(16, 185, 129, 0.2);
+  box-shadow: 0 10px 30px -8px rgba(0, 50, 25, 0.08);
+}
+
+[data-theme="light"] .family-spotlight-desc-box,
+[data-theme="light"] .family-page-desc-box {
+  background: #f8fafc;
+  border-color: rgba(16, 185, 129, 0.25);
+  border-left-color: var(--primary);
+}
+
+[data-theme="light"] .family-spotlight-desc {
+  color: #1e293b;
+}
+
+[data-theme="light"] .count-pill {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+[data-theme="light"] .diagnostic-chip {
+  background: rgba(5, 150, 105, 0.08);
+  border-color: rgba(5, 150, 105, 0.2);
+  color: #0f172a;
+}
+
+[data-theme="light"] .btn-family-spotlight-close {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #64748b;
+}
+
+[data-theme="light"] .family-genus-subfilter-indicator {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #14532d;
+}
+
+/* ==========================================================================
+   GENUS SPOTLIGHT & BOTANICAL GENUS DESCRIPTION STYLES
+   ========================================================================== */
+
+.genus-spotlight-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  overflow: hidden;
+  animation: genusFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes genusFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.genus-spotlight-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.genus-spotlight-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.genus-spotlight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, var(--accent-teal), #2dd4bf);
+  color: #042f2e;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.genus-family-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--primary-light);
+  border: 1px solid var(--border-glass);
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.genus-family-chip:hover {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: var(--primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.genus-common-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(20, 184, 166, 0.12);
+  color: #5eead4;
+  border: 1px solid rgba(20, 184, 166, 0.25);
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.genus-spotlight-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-genus-spotlight-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-genus-spotlight-close:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.genus-spotlight-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.genus-spotlight-title {
+  font-family: var(--font-heading);
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.genus-spotlight-title em {
+  font-style: italic;
+  color: var(--text-main);
+}
+
+.genus-spotlight-authority {
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-left: 0.35rem;
+}
+
+.genus-spotlight-counts {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.genus-spotlight-desc-box {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-glass);
+  border-left: 4px solid var(--accent-teal);
+  border-radius: 8px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.genus-spotlight-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  text-align: justify;
+}
+
+.genus-spotlight-traits {
+  margin-bottom: 0.5rem;
+}
+
+/* Light Theme Overrides for Genus */
+[data-theme="light"] .genus-spotlight-card {
+  background: #ffffff;
+  border-color: rgba(20, 184, 166, 0.25);
+  box-shadow: 0 10px 30px -8px rgba(0, 50, 40, 0.08);
+}
+
+[data-theme="light"] .genus-spotlight-desc-box {
+  background: #f8fafc;
+  border-color: rgba(20, 184, 166, 0.25);
+  border-left-color: var(--accent-teal);
+}
+
+[data-theme="light"] .genus-spotlight-desc {
+  color: #1e293b;
+}
+
+[data-theme="light"] .genus-family-chip {
+  background: rgba(5, 150, 105, 0.1);
+  border-color: rgba(5, 150, 105, 0.25);
+  color: #047857;
+}
+
+[data-theme="light"] .genus-family-chip:hover {
+  background: rgba(5, 150, 105, 0.2);
+  color: #065f46;
+}
+
+[data-theme="light"] .genus-common-badge {
+  background: rgba(15, 118, 110, 0.08);
+  border-color: rgba(15, 118, 110, 0.2);
+  color: #0f766e;
+}
+
+[data-theme="light"] .btn-genus-spotlight-close {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #64748b;
+}
+
+
+
+
 
 
 

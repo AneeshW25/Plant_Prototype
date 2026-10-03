@@ -19,6 +19,8 @@ import PlantCard from '../components/PlantCard';
 import PlantCardSkeleton from '../components/PlantCardSkeleton';
 import TaxonomySidebar from '../components/TaxonomySidebar';
 import TraitComparer from '../components/TraitComparer';
+import FamilyBanner from '../components/FamilyBanner';
+import GenusBanner from '../components/GenusBanner';
 
 export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, onClearCompare }) {
   const [plants, setPlants] = useState([]);
@@ -407,6 +409,31 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
               </button>
             </div>
           )}
+
+          {/* Genus Spotlight when a genus is clicked/selected */}
+          {selectedGenus ? (
+            <GenusBanner
+              genusName={selectedGenus}
+              plants={plants}
+              onClearGenus={() => setSelectedGenus(null)}
+              onSelectFamily={(fam) => {
+                setSelectedFamily(fam);
+                setSelectedGenus(null);
+              }}
+            />
+          ) : selectedFamily ? (
+            /* Family Spotlight when a family is clicked/selected */
+            <FamilyBanner
+              familyName={selectedFamily}
+              plants={plants}
+              onClearFamily={() => {
+                setSelectedFamily(null);
+                setSelectedGenus(null);
+              }}
+              selectedGenus={selectedGenus}
+              onSelectGenus={setSelectedGenus}
+            />
+          ) : null}
 
           {/* Species Cards Grid / Compact List */}
           {loading ? (

@@ -1,13 +1,11 @@
 import React, { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import { 
   FolderTree, 
   Search, 
   X, 
   ChevronRight, 
   ChevronDown, 
-  RotateCcw,
-  ExternalLink
+  RotateCcw
 } from 'lucide-react';
 import { cleanTaxonName } from '../utils/taxonomy';
 
@@ -298,16 +296,6 @@ export default function TaxonomySidebar({
                             </button>
                           );
                         })}
-
-                        {/* Dedicated Family Detail Link */}
-                        <Link 
-                          to={`/family/${encodeURIComponent(fam.cleanName)}`} 
-                          className="link-family-profile"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <span>Full {fam.cleanName} Profile</span>
-                          <ExternalLink size={11} />
-                        </Link>
                       </div>
                     )}
                   </div>
