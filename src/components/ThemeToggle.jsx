@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import { Sun, Moon } from 'lucide-react';
 
-export default function ThemeToggle() {
+function ThemeToggle() {
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('botany_theme') || 'dark';
   });
@@ -17,36 +17,24 @@ export default function ThemeToggle() {
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="theme-toggle-btn"
-      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      aria-label="Toggle dark/light theme"
-      style={{
-        background: 'rgba(255, 255, 255, 0.08)',
-        border: '1px solid var(--border-glass)',
-        color: 'var(--primary-light)',
-        padding: '0.5rem 0.85rem',
-        borderRadius: '20px',
-        cursor: 'pointer',
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '0.4rem',
-        fontSize: '0.85rem',
-        fontWeight: 600,
-        transition: 'all 0.2s ease'
-      }}
+      className="site-theme-toggle-btn"
+      title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
+      aria-label={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
     >
-      {theme === 'dark' ? (
-        <>
-          <Sun size={16} color="var(--accent)" />
-          <span>Light Mode</span>
-        </>
-      ) : (
-        <>
-          <Moon size={16} color="var(--primary)" />
-          <span>Dark Mode</span>
-        </>
-      )}
+      <div className="theme-toggle-thumb">
+        {theme === 'dark' ? (
+          <Sun size={15} className="theme-sun-icon" />
+        ) : (
+          <Moon size={15} className="theme-moon-icon" />
+        )}
+      </div>
+      <span className="theme-toggle-label">
+        {theme === 'dark' ? 'Light' : 'Dark'}
+      </span>
     </button>
   );
 }
+
+export default memo(ThemeToggle);

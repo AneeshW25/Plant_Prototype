@@ -2,6 +2,16 @@ import React from 'react';
 import { X, ArrowRight, Layers } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+function stripFigCitation(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/\s*\((?:Fig|Figure)\.?\s*[0-9]+(?:[,\s]+and\s+[0-9]+|[,\s]+[0-9]+|[–-][0-9]+)*\)/gi, '')
+    .replace(/\b(?:Fig|Figure)\.?\s*[0-9]+(?:[,\s]+and\s+[0-9]+|[,\s]+[0-9]+|[–-][0-9]+)*\b/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+    .replace(/,\s*$/, '');
+}
+
 export default function TraitComparer({ selectedPlants = [], onRemovePlant, onClearAll, onClose, isOpen }) {
   if (!isOpen) return null;
 
@@ -235,8 +245,8 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                   </td>
                   {selectedPlants.map(plant => (
                     <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)' }}>
-                      <div>🌸 <strong>Flowering:</strong> {plant.floweringSeason || 'N/A'}</div>
-                      <div>🍇 <strong>Fruiting:</strong> {plant.fruitingSeason || 'N/A'}</div>
+                      <div><strong>Flowering:</strong> {plant.floweringSeason || 'N/A'}</div>
+                      <div><strong>Fruiting:</strong> {plant.fruitingSeason || 'N/A'}</div>
                     </td>
                   ))}
                 </tr>
@@ -261,7 +271,7 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                           <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-muted)' }}>
                             {Object.entries(organData).map(([k, v]) => (
                               <li key={k} style={{ marginBottom: '0.3rem' }}>
-                                <strong style={{ color: 'var(--text-main)' }}>{k}:</strong> {v}
+                                <strong style={{ color: 'var(--text-main)' }}>{k}:</strong> {stripFigCitation(v)}
                               </li>
                             ))}
                           </ul>

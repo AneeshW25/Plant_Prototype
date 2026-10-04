@@ -1,9 +1,12 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, BookOpen, Layers, Filter, Sparkles, FolderTree, Leaf, CheckSquare, Square } from 'lucide-react';
+import { ArrowLeft, FolderTree, Sparkles } from 'lucide-react';
 import { fetchAllPlants } from '../services/plantService';
 import { cleanTaxonName, getAuthority } from '../utils/taxonomy';
+import { getFamilyInfo } from '../data/familyData';
 import PlantCard from '../components/PlantCard';
+import GenusBanner from '../components/GenusBanner';
+import FamilyDiagnosticFeatures from '../components/FamilyDiagnosticFeatures';
 
 export default function FamilyDetailPage({ comparedPlantIds = [], onToggleCompare }) {
   const { familyName } = useParams();
@@ -38,6 +41,10 @@ export default function FamilyDetailPage({ comparedPlantIds = [], onToggleCompar
   const cleanFamTarget = useMemo(() => {
     return cleanTaxonName(decodedFamily).toLowerCase();
   }, [decodedFamily]);
+
+  const familyInfo = useMemo(() => {
+    return getFamilyInfo(decodedFamily, allPlants) || {};
+  }, [decodedFamily, allPlants]);
 
   // Plants belonging to this family
   const familyPlants = useMemo(() => {
@@ -109,26 +116,51 @@ export default function FamilyDetailPage({ comparedPlantIds = [], onToggleCompar
 
       {/* Hero Header Card */}
       <section className="family-hero-card">
-        <div className="family-hero-badge">
-          <FolderTree size={18} color="var(--icon-brand-color)" />
-          <span>Botanical Family Overview</span>
+        <div className="family-hero-badge-row">
+          <div className="family-hero-badge">
+            <FolderTree size={16} />
+            <span>Botanical Family Overview</span>
+          </div>
+          {familyInfo.commonName && (
+            <span className="family-hero-common-tag">
+              <Sparkles size={13} /> {familyInfo.commonName}
+            </span>
+          )}
         </div>
+
         <h1 className="family-hero-title">
-          {cleanTitle} <span className="family-authority">{familyAuthority}</span>
+          {cleanTitle} <span className="family-authority">{familyAuthority || familyInfo.authority}</span>
         </h1>
-        <p className="family-hero-desc">
-          Taxonomic family classification comprising {generaList.length} distinct gen{generaList.length > 1 ? 'era' : 'us'} and {familyPlants.length} cataloged species in this specimen database.
-        </p>
+
+        {/* Botanical Description Section */}
+        <div className="family-page-desc-box">
+          <div className="desc-box-label">
+            <span>Botanical Morphological Description</span>
+          </div>
+          <p className="family-hero-desc">
+            {familyInfo.description}
+          </p>
+        </div>
+
+        {/* Diagnostic Morphological Features with Specimen Photos & Interactive Botanical Glossary */}
+        {((familyInfo.diagnosticFeaturesWithMedia && familyInfo.diagnosticFeaturesWithMedia.length > 0) ||
+          (familyInfo.diagnosticTraits && familyInfo.diagnosticTraits.length > 0)) && (
+          <FamilyDiagnosticFeatures
+            diagnosticTraits={familyInfo.diagnosticTraits}
+            diagnosticFeaturesWithMedia={familyInfo.diagnosticFeaturesWithMedia}
+            familyName={cleanTitle}
+          />
+        )}
 
         {/* Quick Stats Grid */}
         <div className="family-stats-grid">
           <div className="stat-card">
             <span className="stat-value">{generaList.length}</span>
-            <span className="stat-label">Genera</span>
+            <span className="stat-label">Genera in DB</span>
           </div>
           <div className="stat-card">
             <span className="stat-value">{familyPlants.length}</span>
-            <span className="stat-label">Species</span>
+            <span className="stat-label">Species Cataloged</span>
           </div>
           <div className="stat-card">
             <span className="stat-value">
@@ -170,6 +202,18 @@ export default function FamilyDetailPage({ comparedPlantIds = [], onToggleCompar
           ))}
         </div>
       </section>
+
+      {/* Genus Spotlight when a genus is clicked/filtered */}
+      {selectedGenusFilter !== 'ALL' && (
+        <GenusBanner
+          genusName={selectedGenusFilter}
+          plants={familyPlants}
+          onClearGenus={() => {
+            setSelectedGenusFilter('ALL');
+            setSearchParams({});
+          }}
+        />
+      )}
 
       {/* Species Catalog Grid */}
       <section className="family-species-section">

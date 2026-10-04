@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Sparkles, Layers, Tag, FileText, CheckSquare, Square, Share2, Printer, Leaf, Calendar, Info, Check, Download, Copy, X, MessageSquare, Smartphone, Search, Maximize2, BookOpen } from 'lucide-react';
-import { fetchPlantBySlug, extractAllPlantImages, getFolderCandidates, handleImageError, resolveImageUrl } from '../services/plantService';
+import { ArrowLeft, Sparkles, Layers, Tag, CheckSquare, Square, Share2, Printer, Calendar, Check, Download, Copy, X, MessageSquare, Smartphone, Mail, Leaf } from 'lucide-react';
+import { fetchPlantBySlug, extractAllPlantImages, getFolderCandidates, resolveImageUrl } from '../services/plantService';
 import { supabase } from '../services/supabaseClient';
+import { PlantProvider } from '../context/PlantContext';
 import ImageLightboxModal from '../components/ImageLightboxModal';
-import { BOTANICAL_GLOSSARY } from '../utils/botanicalGlossary';
+import TaxonomicDescriptionSection from '../components/detail/TaxonomicDescriptionSection';
+import MorphologyOrganSection from '../components/detail/MorphologyOrganSection';
 
 export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare }) {
   const { slug } = useParams();
@@ -16,12 +18,6 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
   // Interactive Specimen Lightbox Modal state
   const [lightboxImage, setLightboxImage] = useState(null);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-
-  // Trait Search & Active Organ Navigation state
-  const [traitSearchQuery, setTraitSearchQuery] = useState('');
-  const [activeOrganTab, setActiveOrganTab] = useState('ALL');
-  const [activeGalleryOrgan, setActiveGalleryOrgan] = useState('ALL');
-  const [activeGlossaryTerm, setActiveGlossaryTerm] = useState(null);
 
   const [storageImages, setStorageImages] = useState([]);
 
@@ -44,7 +40,7 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
 
     try {
       const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('Storage query timeout')), 2000)
+        setTimeout(() => reject(new Error('Storage query timeout')), 2500)
       );
 
       const queryTask = (async () => {
@@ -54,7 +50,24 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
             .list(folderCandidate);
 
           if (!listErr && subfolders && subfolders.length > 0) {
-            const organFolders = subfolders.filter(sub => sub.name && !sub.name.startsWith('.'));
+            // Also collect direct image files inside the plant root directory
+            subfolders.forEach(item => {
+              if (item.name && !item.name.startsWith('.') && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(item.name)) {
+                const { data: publicData } = supabase.storage
+                  .from(bucketName)
+                  .getPublicUrl(`${folderCandidate}/${item.name}`);
+
+                if (publicData?.publicUrl) {
+                  fetchedImages.push({
+                    organ: 'general',
+                    url: resolveImageUrl(publicData.publicUrl),
+                    name: item.name
+                  });
+                }
+              }
+            });
+
+            const organFolders = subfolders.filter(sub => sub.name && !sub.name.startsWith('.') && !/\.(jpg|jpeg|png|webp|gif|svg)$/i.test(sub.name));
             const targetFolders = organFolders.length > 0
               ? organFolders
               : ['habit', 'stem', 'leaf', 'flower', 'fruit'].map(name => ({ name }));
@@ -184,7 +197,8 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
       Object.entries(plant.traits).forEach(([organ, props]) => {
         content += `\n[ ${organ} ]\n`;
         Object.entries(props || {}).forEach(([k, v]) => {
-          content += `  * ${k}: ${v}\n`;
+          const cleanVal = String(v).replace(/\s*\((?:Fig|Figure)\.?\s*[0-9]+[^)]*\)/gi, '').trim();
+          content += `  * ${k}: ${cleanVal}\n`;
         });
       });
       content += `\n`;
@@ -243,7 +257,7 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
   };
 
   const handleWhatsAppShare = () => {
-    const text = `🌿 *Botanical Taxonomy Record: ${plant.name}*\n• Common Name: ${plant.commonName || 'N/A'}\n• Sanskrit: ${plant.sanskritName || 'N/A'}\n• Family: ${plant.classification?.family || 'N/A'}\n\nView full profile: ${window.location.href}`;
+    const text = `*Botanical Taxonomy Record: ${plant.name}*\n• Common Name: ${plant.commonName || 'N/A'}\n• Sanskrit: ${plant.sanskritName || 'N/A'}\n• Family: ${plant.classification?.family || 'N/A'}\n\nView full profile: ${window.location.href}`;
     const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     window.open(waUrl, '_blank');
   };
@@ -277,98 +291,10 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
     }
   };
 
-  // Process Trait Cards & Trait Filter
-  const validOrgans = plant.traits ? Object.entries(plant.traits)
-    .map(([organ, rawProps]) => {
-      let validPairs = Object.entries(rawProps || {}).filter(
-        ([, v]) => v !== null && v !== undefined && String(v).trim() !== ''
-      );
-
-      // Trait search filter
-      if (traitSearchQuery.trim() !== '') {
-        const query = traitSearchQuery.toLowerCase();
-        validPairs = validPairs.filter(([k, v]) => 
-          k.toLowerCase().includes(query) || String(v).toLowerCase().includes(query) || organ.toLowerCase().includes(query)
-        );
-      }
-
-      return { organ, pairs: validPairs };
-    })
-    .filter(item => item.pairs.length > 0) : [];
-
-  const filteredOrganCards = activeOrganTab === 'ALL'
-    ? validOrgans
-    : validOrgans.filter(item => item.organ.toLowerCase().includes(activeOrganTab.toLowerCase()));
-
-  const getOrganCategory = (organName) => {
-    if (!organName) return 'ALL';
-    const name = organName.toLowerCase();
-    if (name.includes('habit')) return 'habit';
-    if (name.includes('stem') || name.includes('bark')) return 'stem';
-    if (name.includes('leaf') || name.includes('foliage')) return 'leaf';
-    if (name.includes('fruit') || name.includes('seed')) return 'fruit';
-    if (
-      name.includes('flower') || 
-      name.includes('inflorescence') || 
-      name.includes('calyx') || 
-      name.includes('corolla') || 
-      name.includes('androecium') || 
-      name.includes('gynoecium')
-    ) return 'flower';
-    return 'ALL';
-  };
-
-  const handleOrganCardClick = (organName) => {
-    const organKey = getOrganCategory(organName);
-    setActiveGalleryOrgan(organKey);
-
-    setTimeout(() => {
-      const sectionEl = document.getElementById(`organ-section-${organKey}`) || document.getElementById('specimen-gallery-section');
-      if (sectionEl) {
-        const yOffset = -90;
-        const y = sectionEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-    }, 100);
-  };
-
-  // Render text value with interactive Botanical Term Tooltip highlighting
-  const renderInteractiveTraitValue = (val) => {
-    const text = String(val);
-    const words = text.split(/(\s+|[.,;()])/);
-
-    return (
-      <span>
-        {words.map((word, i) => {
-          const cleanWord = word.toLowerCase().replace(/[^a-z]/g, '');
-          if (BOTANICAL_GLOSSARY[cleanWord]) {
-            const definition = BOTANICAL_GLOSSARY[cleanWord];
-            return (
-              <span
-                key={i}
-                style={{
-                  textDecoration: 'underline dotted var(--accent-teal)',
-                  color: 'var(--accent-teal)',
-                  cursor: 'help',
-                  fontWeight: 500,
-                  position: 'relative'
-                }}
-                onClick={() => setActiveGlossaryTerm(activeGlossaryTerm === cleanWord ? null : cleanWord)}
-                title={`Botanical Term: ${cleanWord.toUpperCase()} — ${definition}`}
-              >
-                {word}
-              </span>
-            );
-          }
-          return word;
-        })}
-      </span>
-    );
-  };
-
   return (
-    <main className="page-container">
-      {/* Action & Nav Header */}
+    <PlantProvider plant={plant} allSpecimenImages={allSpecimenImages} onOpenLightbox={handleOpenLightbox}>
+      <main className="page-container">
+        {/* Action & Nav Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <Link to="/" className="back-nav" style={{ marginBottom: 0 }}>
           <ArrowLeft size={18} /> Back to Botanical Catalog
@@ -547,236 +473,15 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
           </div>
         )}
 
-        {/* 5. Interactive Morphological Characteristics & Trait Search */}
-        {validOrgans.length > 0 && (
-          <div className="detail-section" id="organ-characteristics-section" style={{ marginTop: '2.5rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
-              <h3 className="section-title" style={{ margin: 0 }}>
-                <Info size={20} color="var(--accent-teal)" /> Morphological Characteristics Explorer
-              </h3>
+        {/* 5. Taxonomic Overview & Description (Undivided Narrative Paragraphs) */}
+        <TaxonomicDescriptionSection plant={plant} />
 
-              {/* Trait Live Search Input */}
-              <div style={{ position: 'relative', width: '100%', maxWidth: '340px' }}>
-                <Search style={{ position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-dim)' }} size={16} />
-                <input
-                  type="text"
-                  placeholder="Filter traits (e.g. calyx, corolla, opposite)..."
-                  value={traitSearchQuery}
-                  onChange={(e) => setTraitSearchQuery(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '0.45rem 2rem 0.45rem 2.4rem',
-                    background: 'var(--modal-bg)',
-                    border: '1px solid var(--border-glass)',
-                    borderRadius: 'var(--radius-md)',
-                    color: 'var(--text-main)',
-                    fontSize: '0.85rem',
-                    outline: 'none'
-                  }}
-                />
-                {traitSearchQuery && (
-                  <button
-                    onClick={() => setTraitSearchQuery('')}
-                    style={{ position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
-                  >
-                    <X size={14} />
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* Interactive Organ Navigation Bar Pills */}
-            <div className="filter-pills" style={{ justifyContent: 'flex-start', marginBottom: '1.25rem' }}>
-              <button
-                className={`pill ${activeOrganTab === 'ALL' ? 'active' : ''}`}
-                onClick={() => setActiveOrganTab('ALL')}
-              >
-                All Organs ({validOrgans.length})
-              </button>
-              {validOrgans.map(({ organ, pairs }) => (
-                <button
-                  key={organ}
-                  className={`pill ${activeOrganTab === organ ? 'active' : ''}`}
-                  onClick={() => setActiveOrganTab(organ)}
-                >
-                  {organ} ({pairs.length})
-                </button>
-              ))}
-            </div>
-
-            {/* Botanical Terms Glossary Active Info Banner */}
-            {activeGlossaryTerm && (
-              <div style={{ background: 'rgba(20, 184, 166, 0.12)', border: '1px solid var(--accent-teal)', padding: '0.85rem 1.1rem', borderRadius: 'var(--radius-md)', marginBottom: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                  <BookOpen size={18} color="var(--accent-teal)" />
-                  <div>
-                    <strong style={{ color: 'var(--accent-teal)', textTransform: 'uppercase', fontSize: '0.85rem' }}>
-                      Botanical Glossary: {activeGlossaryTerm}
-                    </strong>
-                    <div style={{ fontSize: '0.88rem', color: 'var(--text-main)', marginTop: '2px' }}>
-                      {BOTANICAL_GLOSSARY[activeGlossaryTerm]}
-                    </div>
-                  </div>
-                </div>
-                <button onClick={() => setActiveGlossaryTerm(null)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
-                  <X size={16} />
-                </button>
-              </div>
-            )}
-
-            {/* Organ Trait Cards Grid */}
-            {filteredOrganCards.length > 0 ? (
-              <div className="organ-traits-grid">
-                {filteredOrganCards.map(({ organ, pairs }) => {
-                  return (
-                    <div 
-                      key={organ} 
-                      className="organ-card"
-                      onClick={() => handleOrganCardClick(organ)}
-                      style={{ cursor: 'pointer' }}
-                      title={`Click to view ${organ} photos`}
-                    >
-                      <div className="organ-card-header">
-                        <div>
-                          <h4>{organ}</h4>
-                          <span className="organ-trait-count">
-                            {pairs.length} {pairs.length === 1 ? 'trait' : 'traits'}
-                          </span>
-                        </div>
-                      </div>
-
-                      <table className="traits-table">
-                        <tbody>
-                          {pairs.map(([char, val], i) => (
-                            <tr key={char} className={i % 2 === 0 ? 'even-row' : 'odd-row'}>
-                              <td className="trait-key-cell">{char}</td>
-                              <td className="trait-val-cell">
-                                {renderInteractiveTraitValue(val)}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)', background: 'var(--table-row-even)', borderRadius: 'var(--radius-md)' }}>
-                No traits found matching keyword "{traitSearchQuery}".
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* 6. Description */}
-        {plant.description && (
-          <div className="detail-section" style={{ marginTop: '2rem' }}>
-            <h3 className="section-title">
-              <FileText size={20} color="var(--accent-teal)" /> Taxonomic Overview & Description
-            </h3>
-            <div className={`description-card-box ${plant.description.length > 250 ? 'long-desc' : 'short-desc'}`}>
-              <p className="description-text">{plant.description}</p>
-            </div>
-          </div>
-        )}
-
-        {/* 7. Interactive Botanical Specimen Gallery & Lightbox Trigger */}
-        {allSpecimenImages.length > 0 && (
-          <div className="detail-section" id="specimen-gallery-section" style={{ marginTop: '2.5rem', scrollMarginTop: '90px' }}>
-            <div style={{ marginBottom: '1.25rem' }}>
-              <h3 className="section-title" style={{ margin: 0 }}>
-                <Leaf size={20} color="var(--accent-teal)" /> Botanical Specimen Gallery ({allSpecimenImages.length} Photos)
-              </h3>
-              <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-                Photos organized by anatomical type (Habit, Stem, Leaf, Flower, Fruit)
-              </p>
-            </div>
-
-            {/* Organ Type Filter Pills */}
-            <div className="filter-pills" style={{ justifyContent: 'flex-start', marginBottom: '1.25rem' }}>
-              <button
-                className={`pill ${activeGalleryOrgan === 'ALL' ? 'active' : ''}`}
-                onClick={() => setActiveGalleryOrgan('ALL')}
-              >
-                All Photos ({allSpecimenImages.length})
-              </button>
-              {['habit', 'stem', 'leaf', 'flower', 'fruit'].map(organ => {
-                const count = allSpecimenImages.filter(img => (img.organ || '').toLowerCase() === organ).length;
-                if (count === 0) return null;
-                return (
-                  <button
-                    key={organ}
-                    className={`pill ${activeGalleryOrgan === organ ? 'active' : ''}`}
-                    onClick={() => setActiveGalleryOrgan(organ)}
-                    style={{ textTransform: 'capitalize' }}
-                  >
-                    {organ} ({count})
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Gallery Organized by Organ Title Sections */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-              {[
-                { key: 'habit', title: 'Habit' },
-                { key: 'stem', title: 'Stem' },
-                { key: 'leaf', title: 'Leaf' },
-                { key: 'flower', title: 'Flower' },
-                { key: 'fruit', title: 'Fruit' }
-              ]
-              .filter(sec => activeGalleryOrgan === 'ALL' || activeGalleryOrgan === sec.key)
-              .map(sec => {
-                const secImages = allSpecimenImages.filter(img => (img.organ || '').toLowerCase() === sec.key);
-                if (secImages.length === 0) return null;
-
-                return (
-                  <div 
-                    key={sec.key} 
-                    id={`organ-section-${sec.key}`} 
-                    className="organ-photo-section" 
-                    style={{ 
-                      background: 'rgba(15, 23, 42, 0.4)', 
-                      border: '1px solid var(--border-glass)', 
-                      borderRadius: 'var(--radius-lg)', 
-                      padding: '1.25rem',
-                      scrollMarginTop: '90px'
-                    }}
-                  >
-                    <div style={{ marginBottom: '1rem', borderBottom: '1px solid var(--border-glass)', paddingBottom: '0.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <h4 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--accent-teal)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <Sparkles size={16} /> {sec.title}
-                      </h4>
-                      {activeGalleryOrgan !== 'ALL' && (
-                        <button
-                          onClick={() => setActiveGalleryOrgan('ALL')}
-                          style={{ background: 'none', border: 'none', color: 'var(--accent-teal)', fontSize: '0.8rem', cursor: 'pointer', textDecoration: 'underline' }}
-                        >
-                          Show All Photos ➔
-                        </button>
-                      )}
-                    </div>
-
-                    <div className="gallery-grid">
-                      {secImages.map((img, idx) => (
-                        <div 
-                          key={idx} 
-                          className="gallery-item" 
-                          onClick={() => handleOpenLightbox(img)}
-                          style={{ cursor: 'pointer', position: 'relative', overflow: 'hidden' }}
-                          title={`Click to view full-screen ${img.organ} photo`}
-                        >
-                          <img src={img.url} alt={`${plant.name} ${img.organ}`} loading="lazy" decoding="async" onError={handleImageError} />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        {/* 6. Side-by-Side Morphological Characteristics & Specimen Photos */}
+        <MorphologyOrganSection
+          plant={plant}
+          allSpecimenImages={allSpecimenImages}
+          handleOpenLightbox={handleOpenLightbox}
+        />
       </article>
 
       {/* Full-Screen Specimen Lightbox Modal */}
@@ -889,6 +594,32 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
               </button>
 
               <button
+                onClick={handleEmailShare}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.75rem',
+                  padding: '0.85rem 1.1rem',
+                  background: 'var(--table-row-even)',
+                  border: '1px solid var(--border-glass)',
+                  borderRadius: 'var(--radius-md)',
+                  color: 'var(--text-main)',
+                  cursor: 'pointer',
+                  fontSize: '0.92rem',
+                  fontWeight: 600,
+                  textAlign: 'left'
+                }}
+              >
+                <Mail size={20} color="var(--accent-teal)" />
+                <div>
+                  <div style={{ fontSize: '0.95rem' }}>Share via Email</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-dim)' }}>
+                    Send full taxonomy record via email client
+                  </div>
+                </div>
+              </button>
+
+              <button
                 onClick={handleCopyLink}
                 style={{
                   display: 'flex',
@@ -938,5 +669,6 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
         </div>
       )}
     </main>
+  </PlantProvider>
   );
 }

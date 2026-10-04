@@ -1,78 +1,90 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Leaf, Layers } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Leaf, Layers, BookOpen, Search } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
-export default function Header({ compareCount = 0, onOpenCompare }) {
+export default function Header({ compareCount = 0 }) {
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleQuickSearchClick = () => {
+    if (location.pathname === '/') {
+      const input = document.querySelector('.hero-search-input');
+      if (input) {
+        input.focus();
+        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } else {
+      navigate('/?focus=search');
+    }
+  };
 
   return (
-    <header>
+    <header className="site-header">
       <div className="nav-container">
-        <Link to="/" className="brand">
-          <div className="brand-icon">
-            <Leaf size={22} color="var(--icon-brand-color)" />
+        {/* Brand Group */}
+        <Link to="/" className="brand-link" aria-label="FloraIndex Botanical Portal Home">
+          <div className="brand-icon-emblem">
+            <Leaf size={20} className="brand-leaf-svg" />
+            <div className="emblem-glow" />
           </div>
-          <div>
-            <span>FloraIndex</span>
-            <span style={{ display: 'block', fontSize: '0.7rem', color: 'var(--primary-light)', fontWeight: 400, letterSpacing: '0.5px' }}>
-              Botanical Taxonomy Portal
+
+          <div className="brand-text-block">
+            <div className="brand-title-row">
+              <span className="brand-title">FloraIndex</span>
+
+            </div>
+            <span className="brand-subtitle">
+              Taxonomy & Morphology Library
             </span>
           </div>
         </Link>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-          <nav style={{ display: 'flex', gap: '1.25rem', alignItems: 'center' }}>
+        {/* Center / Search Quick Trigger (Desktop) */}
+        <div className="nav-center-search">
+          <button
+            type="button"
+            className="nav-quick-search-btn"
+            onClick={handleQuickSearchClick}
+            aria-label="Search botanical species"
+          >
+            <Search size={14} className="search-quick-icon" />
+            <span className="search-quick-placeholder">Search flora, Sanskrit, family...</span>
+            <kbd className="nav-search-kbd">/</kbd>
+          </button>
+        </div>
+
+        {/* Navigation & Controls on Right */}
+        <div className="nav-right-group">
+          <nav className="site-nav" aria-label="Primary navigation">
             <Link
               to="/"
-              style={{
-                color: location.pathname === '/' ? 'var(--primary-light)' : 'var(--text-muted)',
-                textDecoration: 'none',
-                fontWeight: 600,
-                fontSize: '0.9rem',
-                transition: 'color 0.2s ease'
-              }}
+              className={`nav-tab-link ${location.pathname === '/' ? 'active' : ''}`}
+              aria-current={location.pathname === '/' ? 'page' : undefined}
             >
-              Catalog
+              <BookOpen size={16} className="nav-tab-icon" />
+              <span>Catalog</span>
             </Link>
 
             <Link
               to="/compare"
-              style={{
-                color: location.pathname === '/compare' ? 'var(--accent-teal)' : 'var(--text-muted)',
-                textDecoration: 'none',
-                fontWeight: 600,
-                fontSize: '0.9rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                padding: '0.35rem 0.75rem',
-                borderRadius: '20px',
-                background: location.pathname === '/compare' || compareCount > 0 ? 'rgba(20, 184, 166, 0.12)' : 'transparent',
-                border: compareCount > 0 ? '1px solid rgba(20, 184, 166, 0.35)' : '1px solid transparent',
-                transition: 'all 0.2s ease'
-              }}
+              className={`nav-tab-link nav-compare-tab ${location.pathname === '/compare' ? 'active' : ''} ${compareCount > 0 ? 'has-items' : ''}`}
+              aria-current={location.pathname === '/compare' ? 'page' : undefined}
+              aria-label={`Compare plants matrix (${compareCount} selected)`}
             >
-              <Layers size={16} color={location.pathname === '/compare' || compareCount > 0 ? 'var(--accent-teal)' : 'currentColor'} />
+              <Layers size={16} className="nav-tab-icon" />
               <span>Compare</span>
               {compareCount > 0 && (
-                <span 
-                  style={{
-                    background: 'var(--accent-teal)',
-                    color: 'var(--bg-dark)',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    borderRadius: '10px',
-                    padding: '0.1rem 0.45rem',
-                    marginLeft: '0.2rem'
-                  }}
-                >
+                <span className="nav-compare-pill">
                   {compareCount}
                 </span>
               )}
             </Link>
           </nav>
 
+          <div className="nav-divider" />
+
+          {/* Theme Switcher */}
           <ThemeToggle />
         </div>
       </div>

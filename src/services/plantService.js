@@ -41,8 +41,12 @@ export function getFolderCandidates(plant, fallbackSlug = '') {
   const candidates = new Set();
   
   if (plant) {
+    // 1. Exact full botanical name with author citation as updated in Supabase Storage
+    if (plant.name) candidates.add(plant.name);
+    if (plant.classification?.species) candidates.add(plant.classification.species);
+
+    // 2. Clean name without author citations in parentheses
     if (plant.name) {
-      // Strips author citations in parentheses, e.g. "Brugmansia arborea (L.) Sweet" -> "Brugmansia arborea"
       const cleanName = plant.name.replace(/\([^\)]*\)/g, '').trim();
       if (cleanName) candidates.add(cleanName);
     }
@@ -50,9 +54,10 @@ export function getFolderCandidates(plant, fallbackSlug = '') {
       const cleanSpecies = plant.classification.species.replace(/\([^\)]*\)/g, '').trim();
       if (cleanSpecies) candidates.add(cleanSpecies);
     }
+
+    // 3. Slugs and IDs
     if (plant.slug) candidates.add(plant.slug);
     if (plant.id) candidates.add(plant.id);
-    if (plant.name) candidates.add(plant.name);
   }
   
   if (fallbackSlug) candidates.add(fallbackSlug);
@@ -120,7 +125,7 @@ export async function fetchAllPlants() {
         dbPlants = data.map(mapDbRecordToPlant);
       }
     } catch (err) {
-      console.error('⚠️ Error querying Supabase DB:', err);
+      console.error('Error querying Supabase DB:', err);
     }
   }
 
@@ -165,7 +170,7 @@ export async function fetchPlantBySlug(slug) {
         return plant;
       }
     } catch (err) {
-      console.error('⚠️ Error querying Supabase DB by slug:', err);
+      console.error('Error querying Supabase DB by slug:', err);
     }
   }
 
@@ -186,7 +191,7 @@ export function extractAllPlantImages(plant, storageImages = []) {
   const allImages = [];
   const addedUrls = new Set();
 
-  const addImage = (organ, url) => {
+  const addImage = (organ, url, name = '') => {
     if (!url || typeof url !== 'string') return;
     const resolvedUrl = resolveImageUrl(url);
     if (!resolvedUrl) return;
@@ -210,9 +215,11 @@ export function extractAllPlantImages(plant, storageImages = []) {
     ) return;
     
     addedUrls.add(dedupKey);
+    const fileName = name || decodeURIComponent((resolvedUrl.split('/').pop() || '').split('?')[0]);
     allImages.push({
       organ: organ.toLowerCase(),
-      url: resolvedUrl
+      url: resolvedUrl,
+      name: fileName
     });
   };
 
@@ -250,7 +257,7 @@ export function extractAllPlantImages(plant, storageImages = []) {
   if (Array.isArray(storageImages) && storageImages.length > 0) {
     storageImages.forEach(img => {
       if (img && img.organ && img.url) {
-        addImage(img.organ, img.url);
+        addImage(img.organ, img.url, img.name);
       }
     });
 

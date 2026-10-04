@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
-import TaxonomySidebar from './components/TaxonomySidebar';
 import CatalogPage from './pages/CatalogPage';
 import PlantDetailPage from './pages/PlantDetailPage';
 import PlantImagePage from './pages/PlantImagePage';
@@ -37,9 +36,6 @@ export default function App() {
         compareCount={comparedPlantIds.length} 
         onOpenCompare={() => setIsCompareModalOpen(true)}
       />
-
-      {/* PERMANENT STANDING TAXONOMY SIDEBAR */}
-      <TaxonomySidebar />
 
       <Routes>
         <Route 

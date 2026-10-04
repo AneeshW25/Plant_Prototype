@@ -1,30 +1,74 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Fuse from 'fuse.js';
-import { Search, Layers, X, ArrowRight } from 'lucide-react';
-import { fetchAllPlants } from '../services/plantService';
+import { 
+  Search, 
+  Layers, 
+  X, 
+  ArrowRight, 
+  RotateCcw, 
+  Filter, 
+  Grid3X3, 
+  List,
+  ArrowUpDown,
+  Leaf
+} from 'lucide-react';
+import { fetchAllPlants, extractAllPlantImages } from '../services/plantService';
+import { cleanTaxonName } from '../utils/taxonomy';
 import PlantCard from '../components/PlantCard';
+import PlantCardSkeleton from '../components/PlantCardSkeleton';
+import TaxonomySidebar from '../components/TaxonomySidebar';
 import TraitComparer from '../components/TraitComparer';
+import FamilyBanner from '../components/FamilyBanner';
+import GenusBanner from '../components/GenusBanner';
 
 export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, onClearCompare }) {
   const [plants, setPlants] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isCompareOpen, setIsCompareOpen] = useState(false);
 
+  // Filters & Controls State
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedFamily, setSelectedFamily] = useState(null);
+  const [selectedGenus, setSelectedGenus] = useState(null);
+  const [selectedHabit, setSelectedHabit] = useState(null);
+  const [sortBy, setSortBy] = useState('name-asc');
+  const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'compact'
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
+
+  const searchInputRef = useRef(null);
+
+  // Keyboard shortcut '/' to focus search input & handle quick search from header
+  useEffect(() => {
+    if (window.location.search.includes('focus=search')) {
+      setTimeout(() => {
+        searchInputRef.current?.focus();
+        searchInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    }
+
+    function handleKeyDown(e) {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Fetch catalog data
   useEffect(() => {
     async function loadCatalogData() {
       setLoading(true);
       const data = await fetchAllPlants();
-      // Ensure sorted in alphabetical order by name
-      const sortedData = [...data].sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-      setPlants(sortedData);
+      setPlants(data);
       setLoading(false);
     }
     loadCatalogData();
   }, []);
 
-  // Fuse search instance
+  // Fuse search configuration
   const fuse = useMemo(() => {
     return new Fuse(plants, {
       keys: [
@@ -32,207 +76,471 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
         { name: 'sanskritName', weight: 0.25 },
         { name: 'commonName', weight: 0.2 },
         { name: 'classification.genus', weight: 0.1 },
-        { name: 'description', weight: 0.1 },
-        { name: 'etymology', weight: 0.05 }
+        { name: 'classification.family', weight: 0.1 },
+        { name: 'description', weight: 0.08 }
       ],
-      threshold: 0.35
+      threshold: 0.35,
+      ignoreLocation: true
     });
   }, [plants]);
 
-  // Filter pipeline: sort alphabetically
-  const filteredPlants = useMemo(() => {
+  // Unified Filter & Sort Pipeline
+  const filteredAndSortedPlants = useMemo(() => {
+    // 1. Text Search filtering
+    let result = plants;
     if (searchQuery.trim() !== '') {
-      return fuse.search(searchQuery).map(res => res.item);
+      result = fuse.search(searchQuery).map(res => res.item);
     }
-    return [...plants].sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-  }, [plants, searchQuery, fuse]);
 
+    // 2. Family filter
+    if (selectedFamily) {
+      const targetFam = selectedFamily.toLowerCase();
+      result = result.filter(p => {
+        const pFam = p.classification?.family || '';
+        return cleanTaxonName(pFam).toLowerCase() === targetFam || pFam.toLowerCase().includes(targetFam);
+      });
+    }
+
+    // 3. Genus filter
+    if (selectedGenus) {
+      const targetGen = selectedGenus.toLowerCase();
+      result = result.filter(p => {
+        const pGen = p.classification?.genus || '';
+        return cleanTaxonName(pGen).toLowerCase() === targetGen || pGen.toLowerCase().includes(targetGen);
+      });
+    }
+
+    // 4. Habit filter
+    if (selectedHabit) {
+      const hTarget = selectedHabit.toLowerCase();
+      result = result.filter(p => {
+        const hText = (
+          (p.traits?.['Plant Habit']?.['Habit'] || '') + ' ' +
+          (p.traits?.['Stem & Bark']?.['Habit'] || '') + ' ' +
+          (p.habit || '')
+        ).toLowerCase();
+        return hText.includes(hTarget);
+      });
+    }
+
+    // 5. Sorting
+    const sorted = [...result];
+    switch (sortBy) {
+      case 'name-desc':
+        sorted.sort((a, b) => (b.name || '').localeCompare(a.name || ''));
+        break;
+      case 'family-asc':
+        sorted.sort((a, b) => {
+          const famA = cleanTaxonName(a.classification?.family || '');
+          const famB = cleanTaxonName(b.classification?.family || '');
+          return famA.localeCompare(famB) || (a.name || '').localeCompare(b.name || '');
+        });
+        break;
+      case 'photos-desc':
+        sorted.sort((a, b) => {
+          const countA = extractAllPlantImages(a).length;
+          const countB = extractAllPlantImages(b).length;
+          return countB - countA;
+        });
+        break;
+      case 'name-asc':
+      default:
+        sorted.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+        break;
+    }
+
+    return sorted;
+  }, [plants, searchQuery, fuse, selectedFamily, selectedGenus, selectedHabit, sortBy]);
+
+  // Quick reset for all filters
+  const resetAllFilters = () => {
+    setSearchQuery('');
+    setSelectedFamily(null);
+    setSelectedGenus(null);
+    setSelectedHabit(null);
+  };
+
+  const activeFiltersCount = (searchQuery ? 1 : 0) +
+    (selectedFamily ? 1 : 0) +
+    (selectedGenus ? 1 : 0) +
+    (selectedHabit ? 1 : 0);
+
+  // Selected plants for comparison banner & drawer
   const selectedPlants = useMemo(() => {
     return plants.filter(p => comparedPlantIds.includes(p.id));
   }, [plants, comparedPlantIds]);
 
-  const activeFilterCount = searchQuery ? 1 : 0;
-
-  const resetAllFilters = () => {
-    setSearchQuery('');
-  };
-
   return (
-    <main className="catalog-page-layout sidebar-aligned">
-      <section className="hero" style={{ marginBottom: '2.5rem' }}>
-        <h1>Botanical Taxonomy Library</h1>
-        <p>
-          Interactive botanical database featuring structured taxonomy, Sanskrit nomenclature, phenology timelines, and morphological organ traits.
-        </p>
+    <main className="catalog-master-container">
+      {/* Botanical Hero & Search Header */}
+      <section className="catalog-hero-box">
+        <div className="hero-content-wrap">
+          <h1 className="hero-main-title">Botanical Taxonomy Library</h1>
+          <p className="hero-subtitle">
+            Explore curated morphological organ records, verified Sanskrit nomenclature,
+            phenology calendars, and high-resolution herbarium specimens.
+          </p>
 
-        {/* Search Bar */}
-        <div className="search-wrapper">
-          <Search className="search-icon" size={20} />
-          <input
-            type="text"
-            className="search-input-box"
-            placeholder="Search by scientific name, Sanskrit name, or common name..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-          {searchQuery && (
+          {/* Search Input Bar with Shortcut Indicator */}
+          <div className="hero-search-wrapper">
+            <Search className="hero-search-icon" size={20} />
+            <input
+              ref={searchInputRef}
+              type="text"
+              className="hero-search-input"
+              placeholder="Search botanical species, Sanskrit name (संस्कृत), family, or genus..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search botanical species library"
+            />
+            {searchQuery ? (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="hero-search-clear"
+                aria-label="Clear search input"
+                title="Clear search"
+              >
+                <X size={16} />
+              </button>
+            ) : (
+              <kbd className="hero-search-shortcut" title="Press / on your keyboard to search">/</kbd>
+            )}
+          </div>
+
+          {/* Quick Category Chips */}
+          <div className="hero-quick-chips">
+            <span className="chips-label">Quick Suggestions:</span>
             <button
-              onClick={() => setSearchQuery('')}
-              style={{
-                position: 'absolute',
-                right: '1.25rem',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                background: 'none',
-                border: 'none',
-                color: 'var(--text-muted)',
-                cursor: 'pointer'
-              }}
+              type="button"
+              className={`chip-btn ${!selectedFamily && !selectedHabit ? 'active' : ''}`}
+              onClick={resetAllFilters}
             >
-              <X size={18} />
+              All Species ({plants.length})
             </button>
-          )}
+            <button
+              type="button"
+              className={`chip-btn ${selectedHabit === 'tree' ? 'active' : ''}`}
+              onClick={() => setSelectedHabit(selectedHabit === 'tree' ? null : 'tree')}
+            >
+              Trees
+            </button>
+            <button
+              type="button"
+              className={`chip-btn ${selectedHabit === 'shrub' ? 'active' : ''}`}
+              onClick={() => setSelectedHabit(selectedHabit === 'shrub' ? null : 'shrub')}
+            >
+              Shrubs
+            </button>
+            <button
+              type="button"
+              className={`chip-btn ${selectedFamily === 'Solanaceae' ? 'active' : ''}`}
+              onClick={() => setSelectedFamily(selectedFamily === 'Solanaceae' ? null : 'Solanaceae')}
+            >
+              Solanaceae
+            </button>
+            <button
+              type="button"
+              className={`chip-btn ${selectedFamily === 'Anacardiaceae' ? 'active' : ''}`}
+              onClick={() => setSelectedFamily(selectedFamily === 'Anacardiaceae' ? null : 'Anacardiaceae')}
+            >
+              Anacardiaceae
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* Control Bar: Stats Counter */}
-      <div 
-        style={{
-          display: 'flex',
-          justify: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '1rem',
-          marginBottom: '1.75rem',
-          padding: '0.85rem 1.25rem',
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border-glass)',
-          borderRadius: 'var(--radius-md)',
-          backdropFilter: 'blur(8px)'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-            Showing <strong style={{ color: 'var(--primary-light)' }}>{filteredPlants.length}</strong> of {plants.length} botanical species
-          </span>
-          {activeFilterCount > 0 && (
-            <span style={{ fontSize: '0.8rem', background: 'rgba(20, 184, 166, 0.15)', border: '1px solid rgba(20, 184, 166, 0.3)', color: 'var(--accent-teal)', padding: '0.2rem 0.6rem', borderRadius: '12px' }}>
-              {activeFilterCount} Filter{activeFilterCount > 1 ? 's' : ''} Active
-            </span>
+      {/* Main Two-Column Master Layout */}
+      <div className="catalog-master-layout">
+        {/* Left Column: Interactive Taxonomy Filter Sidebar */}
+        <div className="catalog-sidebar-col">
+          <TaxonomySidebar
+            plants={plants}
+            selectedFamily={selectedFamily}
+            onSelectFamily={(fam) => {
+              setSelectedFamily(fam);
+              setSelectedGenus(null);
+            }}
+            selectedGenus={selectedGenus}
+            onSelectGenus={setSelectedGenus}
+            selectedHabit={selectedHabit}
+            onSelectHabit={setSelectedHabit}
+            onResetAll={resetAllFilters}
+            isMobileOpen={isMobileFilterOpen}
+            onCloseMobile={() => setIsMobileFilterOpen(false)}
+          />
+        </div>
+
+        {/* Right Column: Species Grid & Dynamic Controls */}
+        <div className="catalog-main-col">
+          {/* Main Control Toolbar */}
+          <div className="catalog-control-bar">
+            {/* Left side: Results Count & Active Filter Pills */}
+            <div className="control-left-group">
+              {/* Mobile Filter Toggle Button */}
+              <button
+                type="button"
+                className="btn-mobile-filter-toggle"
+                onClick={() => setIsMobileFilterOpen(true)}
+                aria-label="Open taxonomy filters"
+              >
+                <Filter size={16} />
+                <span>Filters</span>
+                {activeFiltersCount > 0 && (
+                  <span className="mobile-filter-badge">{activeFiltersCount}</span>
+                )}
+              </button>
+
+              <div className="control-counter-wrap">
+                <span className="control-counter-text">
+                  Showing <strong>{filteredAndSortedPlants.length}</strong> of {plants.length} botanical species
+                </span>
+              </div>
+            </div>
+
+            {/* Right side: Sort by & View Mode Toggle */}
+            <div className="control-right-group">
+              {/* Sort Selector */}
+              <div className="sort-selector-wrap">
+                <ArrowUpDown size={14} className="sort-icon" />
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="sort-dropdown"
+                  aria-label="Sort botanical species"
+                >
+                  <option value="name-asc">Botanical Name (A → Z)</option>
+                  <option value="name-desc">Botanical Name (Z → A)</option>
+                  <option value="family-asc">Family Name (A → Z)</option>
+                  <option value="photos-desc">Most Specimen Photos</option>
+                </select>
+              </div>
+
+              {/* View Mode Toggle (Grid vs Compact) */}
+              <div className="view-mode-toggle-group">
+                <button
+                  type="button"
+                  className={`view-mode-btn ${viewMode === 'grid' ? 'active' : ''}`}
+                  onClick={() => setViewMode('grid')}
+                  title="Grid visual view"
+                  aria-label="Visual grid card view"
+                >
+                  <Grid3X3 size={16} />
+                </button>
+                <button
+                  type="button"
+                  className={`view-mode-btn ${viewMode === 'compact' ? 'active' : ''}`}
+                  onClick={() => setViewMode('compact')}
+                  title="Compact list view"
+                  aria-label="Compact list view"
+                >
+                  <List size={16} />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Active Filter Badges Ribbon */}
+          {activeFiltersCount > 0 && (
+            <div className="active-filters-ribbon">
+              <span className="active-ribbon-label">Active Filters:</span>
+
+              {searchQuery && (
+                <div className="filter-pill-tag">
+                  <span>Query: "{searchQuery}"</span>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Remove search filter"
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
+              )}
+
+              {selectedFamily && (
+                <div className="filter-pill-tag">
+                  <span>Family: {selectedFamily}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedFamily(null);
+                      setSelectedGenus(null);
+                    }}
+                    aria-label="Remove family filter"
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
+              )}
+
+              {selectedGenus && (
+                <div className="filter-pill-tag">
+                  <span>Genus: <em>{selectedGenus}</em></span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedGenus(null)}
+                    aria-label="Remove genus filter"
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
+              )}
+
+              {selectedHabit && (
+                <div className="filter-pill-tag">
+                  <span>Habit: {selectedHabit}</span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedHabit(null)}
+                    aria-label="Remove habit filter"
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
+              )}
+
+              <button
+                type="button"
+                className="btn-clear-all-pill"
+                onClick={resetAllFilters}
+              >
+                <RotateCcw size={11} /> Clear All
+              </button>
+            </div>
+          )}
+
+          {/* Genus Spotlight when a genus is clicked/selected */}
+          {selectedGenus ? (
+            <GenusBanner
+              genusName={selectedGenus}
+              plants={plants}
+              onClearGenus={() => setSelectedGenus(null)}
+              onSelectFamily={(fam) => {
+                setSelectedFamily(fam);
+                setSelectedGenus(null);
+              }}
+            />
+          ) : selectedFamily ? (
+            /* Family Spotlight when a family is clicked/selected */
+            <FamilyBanner
+              familyName={selectedFamily}
+              plants={plants}
+              onClearFamily={() => {
+                setSelectedFamily(null);
+                setSelectedGenus(null);
+              }}
+              selectedGenus={selectedGenus}
+              onSelectGenus={setSelectedGenus}
+            />
+          ) : null}
+
+          {/* Species Cards Grid / Compact List */}
+          {loading ? (
+            <div className={`catalog-species-grid ${viewMode === 'compact' ? 'compact-layout' : ''}`}>
+              {Array.from({ length: 6 }).map((_, i) => (
+                <PlantCardSkeleton key={i} />
+              ))}
+            </div>
+          ) : filteredAndSortedPlants.length > 0 ? (
+            <div className={`catalog-species-grid ${viewMode === 'compact' ? 'compact-layout' : ''}`}>
+              {filteredAndSortedPlants.map((plant) => (
+                <PlantCard
+                  key={plant.id || plant.slug}
+                  plant={plant}
+                  isCompared={comparedPlantIds.includes(plant.id)}
+                  onToggleCompare={onToggleCompare}
+                  searchQuery={searchQuery}
+                  viewMode={viewMode}
+                />
+              ))}
+            </div>
+          ) : (
+            /* Empty State */
+            <div className="catalog-empty-card">
+              <div className="empty-icon-halo">
+                <Search size={32} />
+              </div>
+              <h3 className="empty-title">No botanical species found</h3>
+              <p className="empty-description">
+                No plant records matched your current combination of filters
+                {searchQuery ? ` and search query "${searchQuery}"` : ''}.
+              </p>
+              <div className="empty-actions">
+                <button
+                  type="button"
+                  className="btn-empty-reset"
+                  onClick={resetAllFilters}
+                >
+                  <RotateCcw size={15} /> Reset All Filters
+                </button>
+              </div>
+            </div>
           )}
         </div>
       </div>
 
-      {/* Comparison Sticky Banner */}
+      {/* Floating Comparison Dock Bar */}
       {comparedPlantIds.length > 0 && (
-        <div
-          style={{
-            position: 'sticky',
-            top: '75px',
-            zIndex: 80,
-            background: 'var(--bg-card)',
-            border: '1px solid var(--accent-teal)',
-            backdropFilter: 'blur(12px)',
-            borderRadius: 'var(--radius-md)',
-            padding: '0.85rem 1.5rem',
-            marginBottom: '2rem',
-            display: 'flex',
-            justify: 'space-between',
-            alignItems: 'center',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
-            animation: 'fadeIn 0.2s ease',
-            flexWrap: 'wrap',
-            gap: '1rem'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <Layers color="var(--accent-teal)" size={22} />
-            <div>
-              <span style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-main)', display: 'block' }}>
-                {comparedPlantIds.length} plant{comparedPlantIds.length > 1 ? 's' : ''} selected for trait comparison
-              </span>
-              {comparedPlantIds.length < 2 && (
-                <span style={{ fontSize: '0.8rem', color: 'var(--accent)' }}>
-                  (Select at least 1 more plant to compare side-by-side)
-                </span>
-              )}
+        <div className="compare-floating-dock" role="region" aria-label="Selected plants comparison dock">
+          <div className="dock-content-wrap">
+            <div className="dock-left">
+              <div className="dock-icon-box">
+                <Layers size={20} />
+              </div>
+              <div className="dock-info">
+                <div className="dock-title">
+                  <strong>{comparedPlantIds.length}</strong> Species Selected for Trait Comparison
+                </div>
+                <div className="dock-subtitle">
+                  {comparedPlantIds.length < 2 
+                    ? 'Select at least 1 more plant to compare morphological traits'
+                    : 'Compare organ morphology, phenology timelines & Sanskrit names side-by-side'
+                  }
+                </div>
+              </div>
+            </div>
+
+            {/* Selected Thumbnails Carousel */}
+            <div className="dock-thumbnails-row">
+              {selectedPlants.map(plant => {
+                const images = extractAllPlantImages(plant);
+                const thumb = images.find(img => (img.organ || '').toLowerCase() === 'habit')?.url || images[0]?.url;
+                return (
+                  <div key={plant.id} className="dock-mini-thumb" title={plant.name}>
+                    {thumb ? (
+                      <img src={thumb} alt={plant.name} />
+                    ) : (
+                      <div className="dock-mini-placeholder"><Leaf size={14} color="var(--primary-light)" /></div>
+                    )}
+                    <button
+                      type="button"
+                      className="dock-thumb-remove"
+                      onClick={() => onToggleCompare && onToggleCompare(plant)}
+                      aria-label={`Remove ${plant.name} from comparison`}
+                    >
+                      <X size={10} />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="dock-right-actions">
+              <Link to="/compare" className="btn-dock-open-matrix">
+                <span>Open Matrix</span>
+                <ArrowRight size={15} />
+              </Link>
+              <button 
+                type="button" 
+                onClick={onClearCompare} 
+                className="btn-dock-clear"
+                title="Deselect all"
+              >
+                Clear
+              </button>
             </div>
           </div>
-
-          <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-            <Link
-              to="/compare"
-              style={{
-                background: 'linear-gradient(135deg, var(--primary), var(--accent-teal))',
-                color: 'var(--button-text-dark)',
-                border: 'none',
-                padding: '0.55rem 1.25rem',
-                borderRadius: 'var(--radius-md)',
-                fontWeight: 700,
-                fontSize: '0.88rem',
-                cursor: 'pointer',
-                boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem'
-              }}
-            >
-              Open Comparison Matrix <ArrowRight size={16} />
-            </Link>
-            <button
-              onClick={onClearCompare}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--text-muted)',
-                fontSize: '0.85rem',
-                cursor: 'pointer',
-                textDecoration: 'underline'
-              }}
-            >
-              Clear
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Catalog Render (Grid Cards) */}
-      {loading ? (
-        <div style={{ textAlign: 'center', padding: '5rem 1rem', color: 'var(--text-muted)' }}>
-          <div style={{ width: '40px', height: '40px', border: '3px solid rgba(20,184,166,0.2)', borderTopColor: 'var(--accent-teal)', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 1rem auto' }} />
-          <h3>Loading Botanical Catalog...</h3>
-        </div>
-      ) : filteredPlants.length > 0 ? (
-        <section className="catalog-grid">
-          {filteredPlants.map((plant) => (
-            <PlantCard 
-              key={plant.id} 
-              plant={plant}
-              isCompared={comparedPlantIds.includes(plant.id)}
-              onToggleCompare={onToggleCompare}
-            />
-          ))}
-        </section>
-      ) : (
-        <div style={{ textAlign: 'center', padding: '5rem 1rem', background: 'var(--bg-card)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-lg)' }}>
-          <h3 style={{ color: 'var(--text-main)', marginBottom: '0.5rem' }}>No botanical species found matching your criteria.</h3>
-          <p style={{ color: 'var(--text-muted)', marginBottom: '1.25rem' }}>Try clearing your active filters or changing your search terms.</p>
-          <button
-            onClick={resetAllFilters}
-            style={{
-              background: 'linear-gradient(135deg, var(--primary), var(--accent-teal))',
-              color: '#042f2e',
-              border: 'none',
-              padding: '0.6rem 1.25rem',
-              borderRadius: 'var(--radius-md)',
-              fontWeight: 700,
-              fontSize: '0.9rem',
-              cursor: 'pointer'
-            }}
-          >
-            Reset All Filters
-          </button>
         </div>
       )}
 
@@ -241,8 +549,8 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
         selectedPlants={selectedPlants}
         onRemovePlant={(id) => onToggleCompare({ id })}
         onClearAll={onClearCompare}
-        onClose={() => setIsCompareOpen(false)}
-        isOpen={isCompareOpen}
+        onClose={() => setIsCompareModalOpen(false)}
+        isOpen={isCompareModalOpen}
       />
     </main>
   );
