@@ -197,7 +197,8 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
       Object.entries(plant.traits).forEach(([organ, props]) => {
         content += `\n[ ${organ} ]\n`;
         Object.entries(props || {}).forEach(([k, v]) => {
-          content += `  * ${k}: ${v}\n`;
+          const cleanVal = String(v).replace(/\s*\((?:Fig|Figure)\.?\s*[0-9]+[^)]*\)/gi, '').trim();
+          content += `  * ${k}: ${cleanVal}\n`;
         });
       });
       content += `\n`;

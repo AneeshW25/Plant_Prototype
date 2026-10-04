@@ -1,6 +1,7 @@
 import React from 'react';
-import { FolderTree, Sparkles, X, CheckCircle2, BookOpen } from 'lucide-react';
+import { FolderTree, Sparkles, X, BookOpen } from 'lucide-react';
 import { getFamilyInfo } from '../data/familyData';
+import FamilyDiagnosticFeatures from './FamilyDiagnosticFeatures';
 
 export default function FamilyBanner({
   familyName,
@@ -65,19 +66,14 @@ export default function FamilyBanner({
         </p>
       </div>
 
-      {/* Key Diagnostic Morphological Traits */}
-      {info.diagnosticTraits && info.diagnosticTraits.length > 0 && (
-        <div className="family-spotlight-traits">
-          <span className="traits-label">Key Diagnostic Features:</span>
-          <div className="traits-chips-wrap">
-            {info.diagnosticTraits.map((trait, idx) => (
-              <span key={idx} className="diagnostic-chip">
-                <CheckCircle2 size={12} className="diagnostic-check" />
-                <span>{trait}</span>
-              </span>
-            ))}
-          </div>
-        </div>
+      {/* Key Diagnostic Morphological Traits with Specimen Media and Interactive Glossary */}
+      {((info.diagnosticFeaturesWithMedia && info.diagnosticFeaturesWithMedia.length > 0) ||
+        (info.diagnosticTraits && info.diagnosticTraits.length > 0)) && (
+        <FamilyDiagnosticFeatures
+          diagnosticTraits={info.diagnosticTraits}
+          diagnosticFeaturesWithMedia={info.diagnosticFeaturesWithMedia}
+          familyName={info.cleanName}
+        />
       )}
 
       {/* If genus filter is currently active inside family */}

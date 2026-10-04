@@ -6,6 +6,7 @@ import { cleanTaxonName, getAuthority } from '../utils/taxonomy';
 import { getFamilyInfo } from '../data/familyData';
 import PlantCard from '../components/PlantCard';
 import GenusBanner from '../components/GenusBanner';
+import FamilyDiagnosticFeatures from '../components/FamilyDiagnosticFeatures';
 
 export default function FamilyDetailPage({ comparedPlantIds = [], onToggleCompare }) {
   const { familyName } = useParams();
@@ -141,18 +142,14 @@ export default function FamilyDetailPage({ comparedPlantIds = [], onToggleCompar
           </p>
         </div>
 
-        {/* Diagnostic Morphological Features */}
-        {familyInfo.diagnosticTraits && familyInfo.diagnosticTraits.length > 0 && (
-          <div className="family-page-traits-box">
-            <span className="traits-label">Key Diagnostic Characteristics:</span>
-            <div className="traits-chips-wrap">
-              {familyInfo.diagnosticTraits.map((trait, idx) => (
-                <span key={idx} className="diagnostic-chip">
-                  <span>• {trait}</span>
-                </span>
-              ))}
-            </div>
-          </div>
+        {/* Diagnostic Morphological Features with Specimen Photos & Interactive Botanical Glossary */}
+        {((familyInfo.diagnosticFeaturesWithMedia && familyInfo.diagnosticFeaturesWithMedia.length > 0) ||
+          (familyInfo.diagnosticTraits && familyInfo.diagnosticTraits.length > 0)) && (
+          <FamilyDiagnosticFeatures
+            diagnosticTraits={familyInfo.diagnosticTraits}
+            diagnosticFeaturesWithMedia={familyInfo.diagnosticFeaturesWithMedia}
+            familyName={cleanTitle}
+          />
         )}
 
         {/* Quick Stats Grid */}

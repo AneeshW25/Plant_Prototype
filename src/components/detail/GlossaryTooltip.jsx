@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { lookupBotanicalTerm, getTermCategory, getOrganForTerm } from '../../utils/botanicalGlossary';
 import { usePlantContext } from '../../context/PlantContext';
 import { extractAllPlantImages, handleImageError } from '../../services/plantService';
@@ -315,7 +316,7 @@ export default function GlossaryTooltip({
   const rawStr = String(text);
 
   // Regex to detect figure citations like "(Fig 10)", "(Fig 21)", "(Fig 23, 24)", etc.
-  const FIG_CAPTURE_REGEX = /\((?:Fig|Figure)\.?\s*[0-9]+(?:[,\s]+and\s+[0-9]+|[,\s]+[0-9]+)*\)|\b(?:Fig|Figure)\.?\s*[0-9]+(?:[,\s]+and\s+[0-9]+|[,\s]+[0-9]+)*\b/gi;
+  const FIG_CAPTURE_REGEX = /\((?:Fig|Figure)\.?\s*[0-9]+(?:[,\s]+and\s+[0-9]+|[,\s]+[0-9]+|[–-][0-9]+)*\)|\b(?:Fig|Figure)\.?\s*[0-9]+(?:[,\s]+and\s+[0-9]+|[,\s]+[0-9]+|[–-][0-9]+)*\b/gi;
 
   // Extract all figure citations in this trait string
   const figMatches = rawStr.match(FIG_CAPTURE_REGEX) || [];
@@ -323,7 +324,7 @@ export default function GlossaryTooltip({
   const parentFigTag = rawFigTag;
 
   // Clean the text by removing the (Fig X) badges and any trailing punctuation
-  const cleanText = rawStr.replace(FIG_CAPTURE_REGEX, '').trim().replace(/,\s*$/, '');
+  const cleanText = rawStr.replace(FIG_CAPTURE_REGEX, '').replace(/\s{2,}/g, ' ').trim().replace(/,\s*$/, '');
 
   // Split cleaned text into words and delimiters
   const words = cleanText.split(/(\s+|[.,;()/])/);
@@ -378,6 +379,7 @@ export default function GlossaryTooltip({
 /**
  * Interactive Botanical Word Tooltip:
  * Displays botanical definition alongside the exact specimen photo from Supabase storage.
+ * Rendered via createPortal to float freely over all cards and parent containers without clipping.
  */
 function InteractiveGlossaryWord({
   word,
@@ -392,20 +394,21 @@ function InteractiveGlossaryWord({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
+  const triggerRef = useRef(null);
   const tooltipRef = useRef(null);
-  const [positionClass, setPositionClass] = useState('tooltip-center');
+  const [coords, setCoords] = useState({ top: 0, left: 0, placement: 'top' });
 
   const category = match.category || getTermCategory(match.term, organKey, traitName, subOrgan);
   const targetOrgan = match.organ || organKey || getOrganForTerm(match.term, organKey, traitName, subOrgan);
 
-  // Match photos for this word / figure citation (when 2 or more figures are present, keep only one figure)
+  // Match photos for this word / figure citation
   const resolvedImages = useMemo(() => {
     if (parentFigTag) {
       const numMatches = parentFigTag.match(/\d+/g) || [];
       if (numMatches.length > 0) {
         const firstNum = numMatches[0];
         const img = resolveFigureImage(firstNum, specimenImages, plant, targetOrgan, subOrgan, traitName);
-        if (img) return [{ figLabel: `Fig ${firstNum}`, ...img }];
+        if (img) return [{ figLabel: 'Photo', ...img }];
       }
     }
     const single = resolveFigureImage(null, specimenImages, plant, targetOrgan, subOrgan, traitName);
@@ -462,18 +465,51 @@ function InteractiveGlossaryWord({
   };
 
   useEffect(() => {
-    if (isOpen && tooltipRef.current) {
-      const rect = tooltipRef.current.getBoundingClientRect();
+    if (!isOpen) return;
+
+    const updatePosition = () => {
+      if (!triggerRef.current) return;
+      const rect = triggerRef.current.getBoundingClientRect();
+      const cardWidth = 350;
+      const cardHeight = tooltipRef.current ? tooltipRef.current.offsetHeight : 190;
       const viewportWidth = window.innerWidth;
-      if (rect.right > viewportWidth - 20) {
-        setPositionClass('tooltip-left');
-      } else if (rect.left < 20) {
-        setPositionClass('tooltip-right');
+      const viewportHeight = window.innerHeight;
+
+      let top;
+      let placement = 'top';
+      if (rect.top >= cardHeight + 14) {
+        top = rect.top - cardHeight - 8;
+        placement = 'top';
+      } else if (viewportHeight - rect.bottom >= cardHeight + 14) {
+        top = rect.bottom + 8;
+        placement = 'bottom';
       } else {
-        setPositionClass('tooltip-center');
+        top = Math.max(10, Math.min(viewportHeight - cardHeight - 10, rect.top - cardHeight - 8));
+        placement = rect.top >= viewportHeight / 2 ? 'top' : 'bottom';
       }
-    }
-  }, [isOpen]);
+
+      const wordCenter = rect.left + rect.width / 2;
+      let left = wordCenter - cardWidth / 2;
+      const margin = 12;
+      if (left < margin) {
+        left = margin;
+      } else if (left + cardWidth > viewportWidth - margin) {
+        left = viewportWidth - cardWidth - margin;
+      }
+
+      setCoords({ top, left, placement });
+    };
+
+    updatePosition();
+    const rafId = requestAnimationFrame(updatePosition);
+    window.addEventListener('scroll', updatePosition, true);
+    window.addEventListener('resize', updatePosition);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', updatePosition, true);
+      window.removeEventListener('resize', updatePosition);
+    };
+  }, [isOpen, activeImage]);
 
   useEffect(() => {
     const handleOutside = () => setIsOpen(false);
@@ -484,51 +520,65 @@ function InteractiveGlossaryWord({
   }, [isOpen]);
 
   return (
-    <span
-      className={`glossary-hover-word ${isOpen ? 'is-active-tap' : ''}`}
-      tabIndex={0}
-      role="button"
-      aria-expanded={isOpen}
-      aria-label={`Botanical definition for ${match.term}`}
-      onClick={toggle}
-      onKeyDown={handleKeyDown}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
-      {word}
-      {isOpen && (
-        <span
+    <>
+      <span
+        ref={triggerRef}
+        className={`glossary-hover-word ${isOpen ? 'is-active-tap' : ''}`}
+        tabIndex={0}
+        role="button"
+        aria-expanded={isOpen}
+        aria-label={`Botanical definition for ${match.term}`}
+        onClick={toggle}
+        onKeyDown={handleKeyDown}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        {word}
+      </span>
+      {isOpen && typeof document !== 'undefined' && createPortal(
+        <div
           ref={tooltipRef}
-          className={`glossary-tooltip-card ${positionClass}`}
+          className={`glossary-tooltip-card glossary-tooltip-portal placement-${coords.placement}`}
+          style={{
+            position: 'fixed',
+            top: `${coords.top}px`,
+            left: `${coords.left}px`,
+            zIndex: 999999
+          }}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
           {/* Header with Term & Category Badge */}
-          <span className="tooltip-card-header">
+          <div className="tooltip-card-header">
             <strong className="tooltip-term-title">{match.term}</strong>
             <span className="tooltip-cat-badge">{category}</span>
-          </span>
+          </div>
 
           {/* Body with Plant Organ Image + Definition Box */}
-          <span className={`tooltip-body-grid ${activeImage ? 'has-image' : ''}`}>
+          <div className={`tooltip-body-grid ${activeImage ? 'has-image' : ''}`}>
             {activeImage && (
-              <span className="tooltip-image-column">
-                <span
+              <div className="tooltip-image-column">
+                <div
                   className="tooltip-image-wrapper"
                   onClick={handleImageClick}
                   title={onOpenLightbox ? "Click to view fullscreen specimen photo" : `${plant?.name || 'Plant'} photo`}
                 >
                   <img
                     src={activeImage.url}
-                    alt={`${plant?.name || 'Plant'} ${parentFigTag || targetOrgan}`}
+                    alt={`${plant?.name || 'Plant'} ${targetOrgan}`}
                     loading="lazy"
                     onError={handleImageError}
                   />
-                </span>
+                  {activeImage.organ && (
+                    <span className="tooltip-organ-badge">
+                      {activeImage.organ}
+                    </span>
+                  )}
+                </div>
 
-                {/* Multiple figure thumbnail selector (e.g. Fig 23 & 24) */}
+                {/* Multiple photo thumbnail selector */}
                 {resolvedImages.length > 1 && (
-                  <span className="tooltip-multi-tabs">
+                  <div className="tooltip-multi-tabs">
                     {resolvedImages.map((img, idx) => (
                       <button
                         key={idx}
@@ -538,25 +588,31 @@ function InteractiveGlossaryWord({
                           e.stopPropagation();
                           setActivePhotoIdx(idx);
                         }}
-                        title={`View ${img.figLabel}`}
+                        title={`View Photo ${idx + 1}`}
                       >
-                        {img.figLabel}
+                        Photo {idx + 1}
                       </button>
                     ))}
-                  </span>
+                  </div>
                 )}
-              </span>
+              </div>
             )}
 
-            <span className="tooltip-text-wrapper">
+            <div className="tooltip-text-wrapper">
               <span className="tooltip-definition-text">
                 {match.definition}
               </span>
-            </span>
-          </span>
-        </span>
+              {plant?.name && (
+                <span className="tooltip-plant-subtitle">
+                  Specimen: <em>{plant.name}</em>
+                </span>
+              )}
+            </div>
+          </div>
+        </div>,
+        document.body
       )}
-    </span>
+    </>
   );
 }
 
@@ -564,6 +620,7 @@ function InteractiveGlossaryWord({
  * Interactive Phrase Component:
  * Used when a trait has a figure citation but no single word matches a glossary term
  * (e.g. "Yellow, with pink stripes (Fig 23, 24)").
+ * Portaled to document.body so it floats unconstrained over all containers.
  */
 function InteractiveGlossaryPhrase({
   phrase,
@@ -577,19 +634,20 @@ function InteractiveGlossaryPhrase({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
+  const triggerRef = useRef(null);
   const tooltipRef = useRef(null);
-  const [positionClass, setPositionClass] = useState('tooltip-center');
+  const [coords, setCoords] = useState({ top: 0, left: 0, placement: 'top' });
 
   const targetOrgan = organKey || (subOrgan ? subOrgan.toLowerCase() : 'Morphology');
 
-  // Match photos for this phrase (when 2 or more figures are present, keep only one figure)
+  // Match photos for this phrase
   const resolvedImages = useMemo(() => {
     if (parentFigTag) {
       const numMatches = parentFigTag.match(/\d+/g) || [];
       if (numMatches.length > 0) {
         const firstNum = numMatches[0];
         const img = resolveFigureImage(firstNum, specimenImages, plant, targetOrgan, subOrgan, traitName);
-        if (img) return [{ figLabel: `Fig ${firstNum}`, ...img }];
+        if (img) return [{ figLabel: 'Photo', ...img }];
       }
     }
     const single = resolveFigureImage(null, specimenImages, plant, targetOrgan, subOrgan, traitName);
@@ -646,18 +704,51 @@ function InteractiveGlossaryPhrase({
   };
 
   useEffect(() => {
-    if (isOpen && tooltipRef.current) {
-      const rect = tooltipRef.current.getBoundingClientRect();
+    if (!isOpen) return;
+
+    const updatePosition = () => {
+      if (!triggerRef.current) return;
+      const rect = triggerRef.current.getBoundingClientRect();
+      const cardWidth = 350;
+      const cardHeight = tooltipRef.current ? tooltipRef.current.offsetHeight : 190;
       const viewportWidth = window.innerWidth;
-      if (rect.right > viewportWidth - 20) {
-        setPositionClass('tooltip-left');
-      } else if (rect.left < 20) {
-        setPositionClass('tooltip-right');
+      const viewportHeight = window.innerHeight;
+
+      let top;
+      let placement = 'top';
+      if (rect.top >= cardHeight + 14) {
+        top = rect.top - cardHeight - 8;
+        placement = 'top';
+      } else if (viewportHeight - rect.bottom >= cardHeight + 14) {
+        top = rect.bottom + 8;
+        placement = 'bottom';
       } else {
-        setPositionClass('tooltip-center');
+        top = Math.max(10, Math.min(viewportHeight - cardHeight - 10, rect.top - cardHeight - 8));
+        placement = rect.top >= viewportHeight / 2 ? 'top' : 'bottom';
       }
-    }
-  }, [isOpen]);
+
+      const wordCenter = rect.left + rect.width / 2;
+      let left = wordCenter - cardWidth / 2;
+      const margin = 12;
+      if (left < margin) {
+        left = margin;
+      } else if (left + cardWidth > viewportWidth - margin) {
+        left = viewportWidth - cardWidth - margin;
+      }
+
+      setCoords({ top, left, placement });
+    };
+
+    updatePosition();
+    const rafId = requestAnimationFrame(updatePosition);
+    window.addEventListener('scroll', updatePosition, true);
+    window.addEventListener('resize', updatePosition);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', updatePosition, true);
+      window.removeEventListener('resize', updatePosition);
+    };
+  }, [isOpen, activeImage]);
 
   useEffect(() => {
     const handleOutside = () => setIsOpen(false);
@@ -668,51 +759,65 @@ function InteractiveGlossaryPhrase({
   }, [isOpen]);
 
   return (
-    <span
-      className={`glossary-hover-word ${isOpen ? 'is-active-tap' : ''}`}
-      tabIndex={0}
-      role="button"
-      aria-expanded={isOpen}
-      aria-label={`Morphological characteristic: ${phrase}`}
-      onClick={toggle}
-      onKeyDown={handleKeyDown}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
-      {phrase}
-      {isOpen && (
-        <span
+    <>
+      <span
+        ref={triggerRef}
+        className={`glossary-hover-word ${isOpen ? 'is-active-tap' : ''}`}
+        tabIndex={0}
+        role="button"
+        aria-expanded={isOpen}
+        aria-label={`Morphological characteristic: ${phrase}`}
+        onClick={toggle}
+        onKeyDown={handleKeyDown}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        {phrase}
+      </span>
+      {isOpen && typeof document !== 'undefined' && createPortal(
+        <div
           ref={tooltipRef}
-          className={`glossary-tooltip-card ${positionClass}`}
+          className={`glossary-tooltip-card glossary-tooltip-portal placement-${coords.placement}`}
+          style={{
+            position: 'fixed',
+            top: `${coords.top}px`,
+            left: `${coords.left}px`,
+            zIndex: 999999
+          }}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
           {/* Header */}
-          <span className="tooltip-card-header">
+          <div className="tooltip-card-header">
             <strong className="tooltip-term-title">{traitName || targetOrgan}</strong>
             <span className="tooltip-cat-badge">{targetOrgan}</span>
-          </span>
+          </div>
 
           {/* Body */}
-          <span className={`tooltip-body-grid ${activeImage ? 'has-image' : ''}`}>
+          <div className={`tooltip-body-grid ${activeImage ? 'has-image' : ''}`}>
             {activeImage && (
-              <span className="tooltip-image-column">
-                <span
+              <div className="tooltip-image-column">
+                <div
                   className="tooltip-image-wrapper"
                   onClick={handleImageClick}
                   title={onOpenLightbox ? "Click to view fullscreen specimen photo" : `${plant?.name || 'Plant'} photo`}
                 >
                   <img
                     src={activeImage.url}
-                    alt={`${plant?.name || 'Plant'} ${parentFigTag || targetOrgan}`}
+                    alt={`${plant?.name || 'Plant'} ${targetOrgan}`}
                     loading="lazy"
                     onError={handleImageError}
                   />
-                </span>
+                  {activeImage.organ && (
+                    <span className="tooltip-organ-badge">
+                      {activeImage.organ}
+                    </span>
+                  )}
+                </div>
 
-                {/* Multiple figure thumbnail selector */}
+                {/* Multiple photo thumbnail selector */}
                 {resolvedImages.length > 1 && (
-                  <span className="tooltip-multi-tabs">
+                  <div className="tooltip-multi-tabs">
                     {resolvedImages.map((img, idx) => (
                       <button
                         key={idx}
@@ -722,24 +827,25 @@ function InteractiveGlossaryPhrase({
                           e.stopPropagation();
                           setActivePhotoIdx(idx);
                         }}
-                        title={`View ${img.figLabel}`}
+                        title={`View Photo ${idx + 1}`}
                       >
-                        {img.figLabel}
+                        Photo {idx + 1}
                       </button>
                     ))}
-                  </span>
+                  </div>
                 )}
-              </span>
+              </div>
             )}
 
-            <span className="tooltip-text-wrapper">
+            <div className="tooltip-text-wrapper">
               <span className="tooltip-definition-text">
                 {phrase}
               </span>
-            </span>
-          </span>
-        </span>
+            </div>
+          </div>
+        </div>,
+        document.body
       )}
-    </span>
+    </>
   );
 }

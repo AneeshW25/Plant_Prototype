@@ -618,103 +618,103 @@ export const staticPlantCatalog = [
     },
     "figures": [
       {
-        "figure": "Fig. 1",
+        "figure": "Plate 1",
         "title": "Anacardium occidentale L. - Vegetative Morphology",
         "parts": "a. Habit, b. Stem, c. Phyllotaxy, d. Dorsal and ventral surface of leaf, e. Close-up of leaf apex and leaf base."
       },
       {
-        "figure": "Fig. 2",
+        "figure": "Plate 2",
         "title": "Anacardium occidentale L. - Floral & Reproductive Structure",
         "parts": "a. Flowering on habit, b. Flowering twig, c. Inflorescence, f. Branch of inflorescence, e. to g. Flower, h. & i. Sepals, j. & k. Bracts (Stages of maturation), l. Petals, m. Reproductive organs, n. Androecium, o. Gynoecium."
       },
       {
-        "figure": "Fig. 3",
+        "figure": "Plate 3",
         "title": "Anacardium occidentale L. - Fruit & Seed Development",
         "parts": "a. Initial fruiting on habit, b. Initial stage of fruit, c. Mature fruiting, d. Receptacle with nuts, e. & f. Nut, g. & h. Dissected nut."
       }
     ],
     "traits": {
       "Plant Habit": {
-        "Habit": "Trees, small, 4 m tall, Evergreen (Fig 10)"
+        "Habit": "Trees, small, 4 m tall, Evergreen"
       },
       "Stem & Bark": {
-        "Habit": "Woody (Fig 1)",
-        "Type of Stem": "Aerial, erect (Fig 10)",
-        "External Shape": "Trunk short, thick (Fig 1)",
+        "Habit": "Woody",
+        "Type of Stem": "Aerial, erect",
+        "External Shape": "Trunk short, thick",
         "Branching": "Terete, glabrous",
-        "Surface": "Bark crooked (Fig 1)",
-        "Colour of Stem": "Brown (Fig 1)"
+        "Surface": "Bark crooked",
+        "Colour of Stem": "Brown"
       },
       "Foliage & Leaf": {
-        "Phyllotaxy": "Alternate (Fig 11)",
+        "Phyllotaxy": "Alternate",
         "Stipules and their types": "Ex-Stipulate",
-        "Types of Leaves": "Simple (Fig 9)",
-        "Leaf attachment": "Petiolate, petiole 0.5–1.5 cm (Fig 9)",
-        "Leaf shape": "Obovate or elliptic, or obovate-oblong (Fig 9)",
-        "Leaf Size": "4–11 x 2.5–7.0 cm (Fig 9)",
-        "Leaf margins": "Entire (Fig 9)",
-        "Leaf Apices": "Obtuse retuse or rounded (Fig 21)",
-        "Leaf base": "Cuneate (Fig 22)",
-        "Leaf Surfaces/Lamina": "Glabrous (Fig 9)",
-        "Venation": "Finely reticulately veined, nerves about 10 pair, nearly horizontal prominent beneath (Fig 9)",
+        "Types of Leaves": "Simple",
+        "Leaf attachment": "Petiolate, petiole 0.5–1.5 cm",
+        "Leaf shape": "Obovate or elliptic, or obovate-oblong",
+        "Leaf Size": "4–11 x 2.5–7.0 cm",
+        "Leaf margins": "Entire",
+        "Leaf Apices": "Obtuse retuse or rounded",
+        "Leaf base": "Cuneate",
+        "Leaf Surfaces/Lamina": "Glabrous",
+        "Venation": "Finely reticulately veined, nerves about 10 pair, nearly horizontal prominent beneath",
         "Texture": "Hard or coriaceous"
       },
       "Inflorescence & Position": {
-        "Position": "Terminal (Fig 2)",
-        "Type": "Panicles, cymose (Fig 15)",
-        "Size": "15–25 cm long (Fig 15)",
-        "Peduncle": "Branches long naked to the tips where the flowers are collected (Fig 15)"
+        "Position": "Terminal",
+        "Type": "Panicles, cymose",
+        "Size": "15–25 cm long",
+        "Peduncle": "Branches long naked to the tips where the flowers are collected"
       },
       "Flower": {
-        "Bracts and Bracteoles": "Bracts, gibbous, hoary, 0.5–1 cm long, lanceolate/ovate, very acute, nerved puberulous outside (Fig 20)",
-        "Attachment of Flower": "Pedunculate (Fig 19)",
+        "Bracts and Bracteoles": "Bracts, gibbous, hoary, 0.5–1 cm long, lanceolate/ovate, very acute, nerved puberulous outside",
+        "Attachment of Flower": "Pedunculate",
         "Presence of Floral Whorls": "Incomplete",
-        "Symmetry": "Actinomorphic (Fig 19)",
+        "Symmetry": "Actinomorphic",
         "Presence of Reproductive Organs": "Unisexual",
         "Number of Floral parts": "Pentamerous",
         "Arrangement of Floral organs": "Cyclic",
-        "Colour": "Yellow, with pink stripes (Fig 23)",
-        "Size of Flower": "0.8–1 cm in diam. (Fig 19)",
+        "Colour": "Yellow, with pink stripes",
+        "Size of Flower": "0.8–1 cm in diam.",
         "Other Special Characters": "Polygamous"
       },
       "Calyx": {
         "Number of sepals": "5",
         "Cohesion": "Gamosepalous",
-        "Duration of calyx": "Deciduous (Fig 25)",
-        "Shape of Sepal": "Lanceolate (Fig 18)",
-        "Sepal Surface": "Puberulous (Fig 18)",
-        "Size": "0.40 cm long (Fig 18)",
-        "Apex of sepal": "Acute (Fig 18)"
+        "Duration of calyx": "Deciduous",
+        "Shape of Sepal": "Lanceolate",
+        "Sepal Surface": "Puberulous",
+        "Size": "0.40 cm long",
+        "Apex of sepal": "Acute"
       },
       "Corolla": {
         "Number of Petals": "5",
         "Cohesion": "Polypetalous",
-        "Shape of Corolla": "Linear-lanceolate, deflexed from the middle (Fig 17)",
-        "Colour of Corolla": "Yellow, with pink stripes (Fig 23)",
-        "Size of corolla/petals": "0.8–1.2 cm long (Fig 17)",
-        "Petals surface": "Minutely puberulous outside (Fig 17)"
+        "Shape of Corolla": "Linear-lanceolate, deflexed from the middle",
+        "Colour of Corolla": "Yellow, with pink stripes",
+        "Size of corolla/petals": "0.8–1.2 cm long",
+        "Petals surface": "Minutely puberulous outside"
       },
       "Androecium": {
-        "Number of stamens": "9 (Fig 28)",
-        "Cohesion of stamens": "Polypetalous (Fig 28)",
-        "Adhesion of stamens": "Polyandrous (Fig 28)",
-        "Length of filament": "One larger than the rest (Fig 28)",
+        "Number of stamens": "9",
+        "Cohesion of stamens": "Polypetalous",
+        "Adhesion of stamens": "Polyandrous",
+        "Length of filament": "One larger than the rest",
         "Attachment of filament to anther": "Basifixed",
         "Types of connectives": "Discrete",
         "Other Special Characters": "All fertile, the longer one exserted beyond the recurved petals"
       },
       "Gynoecium": {
-        "Ovary": "0.4 cm long, glabrescent, attenuated into a subulate style (Fig 29)",
-        "Style": "0.4 cm long (Fig 29)"
+        "Ovary": "0.4 cm long, glabrescent, attenuated into a subulate style",
+        "Style": "0.4 cm long"
       },
       "Fruit & Seed": {
-        "Type of Fruits": "Nuts (Fig 3)",
-        "Colour and surface": "Greenish-yellow (Fig 8)",
-        "Shape": "Reniform (Fig 3)",
-        "Size": "2.5 cm long (Fig 3)",
-        "Receptacle / Other": "On pyriform juicy receptacle, 5-6 cm long (Fig 8)",
+        "Type of Fruits": "Nuts",
+        "Colour and surface": "Greenish-yellow",
+        "Shape": "Reniform",
+        "Size": "2.5 cm long",
+        "Receptacle / Other": "On pyriform juicy receptacle, 5-6 cm long",
         "Seed Attachment": "Stalked",
-        "Seed Shape": "Reniform (Fig 7)"
+        "Seed Shape": "Reniform"
       }
     },
     "description": "Small evergreen trees, c. 4–8 m tall with a short, thick, crooked trunk and terete glabrous branches. Leaves coriaceous, 4–11 x 2.5–7.0 cm, obovate or elliptic to obovate-oblong, alternate, dorsal and ventral surface glabrous, apex rounded or obtuse-retuse, base cuneate. Flowers yellow with pink stripes, polygamous, pentamerous, borne in terminal compound panicles 15–25 cm long, with sepals, bracts, petals, androecium, and gynoecium. Fruit a kidney-shaped (reniform) nut ca. 2.5 cm long attached to a large, fleshy, pyriform dark-colored/yellow receptacle (cashew apple) 5–6 cm long with stalked reniform seeds.",
@@ -834,98 +834,98 @@ export const staticPlantCatalog = [
     },
     "traits": {
       "Plant Habit": {
-        "Habit": "Tall, ever-green, dense crown; young parts pubescent. (Fig 1)",
+        "Habit": "Tall, ever-green, dense crown; young parts pubescent.",
         "Flowering and fruiting seasons": "January–June."
       },
       "Stem & Bark": {
-        "Habit": "Woody (Fig 3)",
-        "Type of Stem": "Aerial, erect, deliquescent (Fig 1)",
-        "External Shape": "Cylindrical (Fig 3)",
-        "Branching": "Branched, branches spreading (Fig 2)",
-        "Surface": "Smooth, and fissured (Fig 3)",
-        "Colour of Stem": "Brown (Fig 3)"
+        "Habit": "Woody",
+        "Type of Stem": "Aerial, erect, deliquescent",
+        "External Shape": "Cylindrical",
+        "Branching": "Branched, branches spreading",
+        "Surface": "Smooth, and fissured",
+        "Colour of Stem": "Brown"
       },
       "Foliage & Leaf": {
-        "Phyllotaxy": "Alternate, Crowded at apex of Branches (Fig 4)",
-        "Stipules and their types": "Ex-stipulate (Fig 4)",
-        "Types of Leaves": "Simple (Fig 5)",
-        "Leaf attachment": "Petiolate, petioles 1.5-5 cm long, swollen at the base. (Fig 5)",
-        "Leaf shape": "Oblong-lanceolate (Fig 5)",
-        "Leaf size": "8-20 X 4-6 cm (Fig 5)",
-        "Leaf margins": "Entire, often undulate (Fig 5)",
-        "Leaf apices": "Acute or acuminate (Fig 9)",
-        "Leaf base": "Rounded or narrowed (Fig 8)",
-        "Leaf Surfaces": "Glabrous, shining (Fig 10)",
-        "Leaf Colour": "Purplish green when young, dark green above and paler beneath when old (Fig 5)",
-        "Venation": "Nerved, unicostate reticulate venation (Fig 5)",
+        "Phyllotaxy": "Alternate, Crowded at apex of Branches",
+        "Stipules and their types": "Ex-stipulate",
+        "Types of Leaves": "Simple",
+        "Leaf attachment": "Petiolate, petioles 1.5-5 cm long, swollen at the base.",
+        "Leaf shape": "Oblong-lanceolate",
+        "Leaf size": "8-20 X 4-6 cm",
+        "Leaf margins": "Entire, often undulate",
+        "Leaf apices": "Acute or acuminate",
+        "Leaf base": "Rounded or narrowed",
+        "Leaf Surfaces": "Glabrous, shining",
+        "Leaf Colour": "Purplish green when young, dark green above and paler beneath when old",
+        "Venation": "Nerved, unicostate reticulate venation",
         "Texture": "Coriaceous"
       },
       "Inflorescence & Position": {
-        "Position": "Terminal (Fig 12)",
-        "Type": "Panicles (Fig 18)",
-        "Other": "Large, pubescent (Fig 17)"
+        "Position": "Terminal",
+        "Type": "Panicles",
+        "Other": "Large, pubescent"
       },
       "Flower": {
-        "Bracts and Bracteoles": "Bracts ovate, small, concave (Fig 17)",
-        "Attachment of Flower": "Pedicels short, subsessile, rarely pedicelled (Fig 21)",
-        "Presence of Floral Whorls": "Incomplete (Fig 16)",
-        "Symmetry": "Actinomorphic (Fig 22)",
-        "Presence of Reproductive Organs": "Polygamous, male and female On the same panicle. (Fig 16)",
-        "Number of Floral parts": "Pentamerous (Fig 23)",
-        "Colour": "Off-white (Fig 21)",
-        "Size of Flower": "0.5 cm across (Fig 22)",
-        "Other": "Odorous (Fig 21)"
+        "Bracts and Bracteoles": "Bracts ovate, small, concave",
+        "Attachment of Flower": "Pedicels short, subsessile, rarely pedicelled",
+        "Presence of Floral Whorls": "Incomplete",
+        "Symmetry": "Actinomorphic",
+        "Presence of Reproductive Organs": "Polygamous, male and female On the same panicle.",
+        "Number of Floral parts": "Pentamerous",
+        "Colour": "Off-white",
+        "Size of Flower": "0.5 cm across",
+        "Other": "Odorous"
       },
       "Calyx": {
-        "Number of sepals": "5 (Fig 24)",
-        "Cohesion": "Polysepalous (Fig 24)",
-        "Duration of calyx": "Deciduous (Fig 24)",
-        "Shape of Sepal": "Ovate, oblong, concave (Fig 25)",
-        "Sepal Surface": "Pubescent outside (Fig 25)",
-        "Size": "0.2-0.3 cm across (Fig 25)",
-        "Apex of sepal": "Acute (Fig 25)",
-        "Other": "Deeply lobed (Fig 24)"
+        "Number of sepals": "5",
+        "Cohesion": "Polysepalous",
+        "Duration of calyx": "Deciduous",
+        "Shape of Sepal": "Ovate, oblong, concave",
+        "Sepal Surface": "Pubescent outside",
+        "Size": "0.2-0.3 cm across",
+        "Apex of sepal": "Acute",
+        "Other": "Deeply lobed"
       },
       "Corolla": {
-        "Number of Petals": "5 (Fig 27)",
-        "Cohesion": "Polypetalous (Fig 27)",
-        "Shape of Corolla": "Oblong, subacute (Fig 28)",
-        "Colour of Corolla": "Dull white, with 3 strong orange-coloured ridges on the inner face (Fig 28)",
-        "Size of corolla/petals": "4-5 mm long (Fig 28)",
-        "Petals surface": "Glabrous, with 3 strong orange-colored Ridges on the inner face (Fig 28)",
-        "Other": "Deflexed, when fresh, pure white with a yellow spot near the base on the inner side, in old ones the spot turns brown. (Fig 28)"
+        "Number of Petals": "5",
+        "Cohesion": "Polypetalous",
+        "Shape of Corolla": "Oblong, subacute",
+        "Colour of Corolla": "Dull white, with 3 strong orange-coloured ridges on the inner face",
+        "Size of corolla/petals": "4-5 mm long",
+        "Petals surface": "Glabrous, with 3 strong orange-colored Ridges on the inner face",
+        "Other": "Deflexed, when fresh, pure white with a yellow spot near the base on the inner side, in old ones the spot turns brown."
       },
       "Disk": {
-        "Disk": "Fleshy, 5-lobed. (Fig 33)"
+        "Disk": "Fleshy, 5-lobed."
       },
       "Androecium": {
-        "Number of stamens": "5 (Fig 33)",
-        "Cohesion of stamens": "Polyandrous (Fig 33)",
-        "Adhesion of stamens": "Free (Fig 33)",
-        "Stamens": "1 fertile inserted upon the disk and 4 reduced to short capitate subulate filaments (Fig 33)",
-        "Anther": "Purple (Fig 31)",
-        "Types of connectives": "Discrete (Fig 33)",
-        "Other": "Solitary (Fig 33)"
+        "Number of stamens": "5",
+        "Cohesion of stamens": "Polyandrous",
+        "Adhesion of stamens": "Free",
+        "Stamens": "1 fertile inserted upon the disk and 4 reduced to short capitate subulate filaments",
+        "Anther": "Purple",
+        "Types of connectives": "Discrete",
+        "Other": "Solitary"
       },
       "Gynoecium": {
-        "Number of Carpels": "Monocarpellary (Fig 34)",
-        "Cohesion of Carpels": "Syncarpous (Fig 34)",
-        "Ovary": "Glabrous. Superior, unilocular (Fig 34)",
-        "Style": "Sub-terminal (Fig 34)",
-        "Stigma": "Simple (Fig 34)",
-        "Ovule": "Anatropous and pendulous. (Fig 35)"
+        "Number of Carpels": "Monocarpellary",
+        "Cohesion of Carpels": "Syncarpous",
+        "Ovary": "Glabrous. Superior, unilocular",
+        "Style": "Sub-terminal",
+        "Stigma": "Simple",
+        "Ovule": "Anatropous and pendulous."
       },
       "Fruit": {
-        "Type of Fruits": "Drupes (Fig 36)",
-        "Colour and surface": "Green when raw and yellow when ripe (Fig 37)",
-        "Shape": "Obliquely pyriform, or obovoid (Fig 38)",
-        "Size": "6-20 cm long (Fig 38)",
-        "Stone": "Compressed, fibrous, hard (Fig 42)"
+        "Type of Fruits": "Drupes",
+        "Colour and surface": "Green when raw and yellow when ripe",
+        "Shape": "Obliquely pyriform, or obovoid",
+        "Size": "6-20 cm long",
+        "Stone": "Compressed, fibrous, hard"
       },
       "Seed": {
-        "Colour and surface": "Off-white, villose (Fig 44)",
-        "Shape": "Oblong (Fig 45)",
-        "Size": "4-7 x 3-4 x 1 (Fig 45)",
+        "Colour and surface": "Off-white, villose",
+        "Shape": "Oblong",
+        "Size": "4-7 x 3-4 x 1",
         "Other": "Hard"
       }
     },
@@ -1044,19 +1044,19 @@ export const staticPlantCatalog = [
     ],
     "figures": [
       {
-        "figure": "Fig. 1",
+        "figure": "Plate 1",
         "title": "Mangifera indica L. - Vegetative Morphology & Habit",
-        "parts": "Habit tree (Fig 1), Aerial erect trunk & branching (Fig 1–3), Foliage & Leaf phyllotaxy, margins, apices, and venation (Fig 4–11)."
+        "parts": "Habit tree, Aerial erect trunk & branching, Foliage & Leaf phyllotaxy, margins, apices, and venation."
       },
       {
-        "figure": "Fig. 2",
+        "figure": "Plate 2",
         "title": "Mangifera indica L. - Floral & Inflorescence Structure",
-        "parts": "Panicles & Bracts (Fig 12–19), Pentamerous flowers & pedicels (Fig 20–23), Calyx sepals (Fig 24–26), Corolla petals with orange ridges (Fig 27–29), Fleshy 5-lobed disk & stamens (Fig 30–35)."
+        "parts": "Panicles & Bracts, Pentamerous flowers & pedicels, Calyx sepals, Corolla petals with orange ridges, Fleshy 5-lobed disk & stamens."
       },
       {
-        "figure": "Fig. 3",
+        "figure": "Plate 3",
         "title": "Mangifera indica L. - Fruit & Seed Morphology",
-        "parts": "Obliquely pyriform drupes (Fig 36–38), Compressed fibrous stone and seed (Fig 39–45)."
+        "parts": "Obliquely pyriform drupes, Compressed fibrous stone and seed."
       }
     ]
   },
