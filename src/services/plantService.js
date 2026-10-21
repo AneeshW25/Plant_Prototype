@@ -253,11 +253,16 @@ export function extractAllPlantImages(plant, storageImages = []) {
     }
   };
 
-  // 1. Live Storage images passed in - take ONLY storage images when uploaded files exist
+  // 1. Live Storage images passed in - strictly for this specific plant
   if (Array.isArray(storageImages) && storageImages.length > 0) {
+    const candidates = getFolderCandidates(plant);
     storageImages.forEach(img => {
       if (img && img.organ && img.url) {
-        addImage(img.organ, img.url, img.name);
+        const decodedUrl = decodeURIComponent(img.url).toLowerCase();
+        const matchesThisPlant = candidates.length === 0 || candidates.some(cand => decodedUrl.includes(cand.toLowerCase()));
+        if (matchesThisPlant) {
+          addImage(img.organ, img.url, img.name);
+        }
       }
     });
 

@@ -2,35 +2,57 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { lookupBotanicalTerm, getTermCategory, getOrganForTerm } from '../../utils/botanicalGlossary';
 import { usePlantContext } from '../../context/PlantContext';
-import { extractAllPlantImages, handleImageError } from '../../services/plantService';
+import { extractAllPlantImages, handleImageError, getFolderCandidates } from '../../services/plantService';
 
 /**
  * Known Botanical Figure-to-Photo mapping for specimen photo sets (e.g., Anacardium)
  */
 const SPECIMEN_FIG_TO_CODE = {
-  1: ['2139', '2148'],
-  2: ['2148', '9133', '9137'],
-  3: ['6260'],
-  4: ['6264'],
-  7: ['6276'],
-  8: ['6281'],
-  9: ['9131', '8734'],
-  10: ['9140'],
-  11: ['9142', '8734'],
-  15: ['9145'],
-  17: ['9149'],
-  18: ['9151'],
-  19: ['9152'],
-  20: ['9154'],
-  21: ['9159'],
-  22: ['9163'],
-  23: ['9167'],
-  24: ['9170'],
-  25: ['8259'],
-  28: ['8285'],
-  29: ['8290']
+  1: ['fig.1', 'habit', 'stem'],
+  2: ['fig.2', 'branching', 'inflorescence'],
+  3: ['fig.3', 'stem', 'bark', 'fruit'],
+  4: ['fig.4', 'leaf', 'phyllotaxy', 'fruit'],
+  5: ['fig.5', 'leaf', 'fruit', 'receptacle'],
+  7: ['fig.7', 'leaf', 'nut', 'fruit'],
+  8: ['fig.8', 'leaf', 'seed', 'fruit'],
+  9: ['fig.9', 'leaf', 'phyllotaxy', 'apex'],
+  10: ['fig.10', 'leaf', 'habit'],
+  11: ['fig.11', 'leaf', 'venation'],
+  12: ['fig.12', 'inflorescence', 'flower'],
+  13: ['fig.13', 'inflorescence', 'flower'],
+  14: ['fig.14', 'inflorescence', 'flower'],
+  15: ['fig.15', 'bract', 'flower'],
+  16: ['fig.16', 'flower', 'polygamous'],
+  17: ['fig.17', 'flower', 'bract', 'inflorescence'],
+  18: ['fig.18', 'inflorescence', 'panicle', 'flower'],
+  19: ['fig.19', 'flower', 'bract', 'sepal', 'calyx'],
+  20: ['fig.20', 'flower', 'sepal', 'calyx'],
+  21: ['fig.21', 'flower', 'pedicel', 'leaf'],
+  22: ['fig.22', 'flower', 'actinomorphic', 'leaf'],
+  23: ['fig.23', 'flower', 'pentamerous', 'petal', 'corolla'],
+  24: ['fig.24', 'calyx', 'sepal', 'petal', 'corolla'],
+  25: ['fig.25', 'calyx', 'sepal', 'petal', 'corolla'],
+  26: ['fig.26', 'calyx', 'sepal', 'androecium'],
+  27: ['fig.27', 'corolla', 'petal', 'stamen', 'androecium'],
+  28: ['fig.28', 'corolla', 'petal', 'stamen', 'androecium'],
+  29: ['fig.29', 'corolla', 'petal', 'gynoecium', 'ovary', 'style'],
+  30: ['fig.30', 'flower'],
+  31: ['fig.31', 'anther', 'stamen', 'flower'],
+  32: ['fig.32', 'anther', 'stamen', 'flower'],
+  33: ['fig.33', 'disk', 'stamen', 'androecium', 'filament'],
+  34: ['fig.34', 'gynoecium', 'carpel', 'ovary', 'style', 'stigma'],
+  35: ['fig.35', 'ovule', 'anatropous', 'pendulous'],
+  36: ['fig.36', 'fruit', 'drupe'],
+  37: ['fig.37', 'fruit'],
+  38: ['fig.38', 'fruit', 'pyriform', 'obovoid'],
+  39: ['fig.39', 'fruit'],
+  40: ['fig.40', 'fruit'],
+  41: ['fig.41', 'fruit'],
+  42: ['fig.42', 'stone', 'fruit'],
+  43: ['fig.43', 'stone', 'fruit'],
+  44: ['fig.44', 'seed', 'villose'],
+  45: ['fig.45', 'seed', 'oblong']
 };
-
 /**
  * Maps any anatomical organ or sub-organ name to its canonical category:
  * 'flower', 'leaf', 'stem', 'fruit', or 'habit'.
@@ -39,12 +61,12 @@ export function canonicalOrgan(raw) {
   if (!raw) return '';
   const s = String(raw).toLowerCase().trim();
   if (
-    s.includes('flower') || s.includes('inflorescence') || s.includes('androecium') || 
-    s.includes('gynoecium') || s.includes('stamen') || s.includes('anther') || 
-    s.includes('filament') || s.includes('pistil') || s.includes('carpel') || 
-    s.includes('ovary') || s.includes('style') || s.includes('stigma') || 
-    s.includes('ovule') || s.includes('calyx') || s.includes('sepal') || 
-    s.includes('corolla') || s.includes('petal') || s.includes('disk') || 
+    s.includes('flower') || s.includes('inflorescence') || s.includes('androecium') ||
+    s.includes('gynoecium') || s.includes('stamen') || s.includes('anther') ||
+    s.includes('filament') || s.includes('pistil') || s.includes('carpel') ||
+    s.includes('ovary') || s.includes('style') || s.includes('stigma') ||
+    s.includes('ovule') || s.includes('calyx') || s.includes('sepal') ||
+    s.includes('corolla') || s.includes('petal') || s.includes('disk') ||
     s.includes('disc') || s.includes('floral')
   ) {
     return 'flower';
@@ -81,23 +103,33 @@ function resolveFigureImage(figNum, specimenImages = [], plant = null, targetOrg
   const isGynoecium = combinedContext.includes('gynoecium') || combinedContext.includes('carpel') || combinedContext.includes('ovary') || combinedContext.includes('style') || combinedContext.includes('stigma') || combinedContext.includes('ovule');
   const isOvule = combinedContext.includes('ovule');
 
+  // Ensure images are strictly from this specific plant
+  const plantCandidates = plant ? getFolderCandidates(plant, plant?.slug || '') : [];
+  const plantSpecimenImages = plantCandidates.length > 0
+    ? specimenImages.filter(img => {
+        if (!img || !img.url) return false;
+        const decoded = decodeURIComponent(img.url).toLowerCase();
+        return plantCandidates.some(cand => decoded.includes(cand.toLowerCase()));
+      })
+    : specimenImages;
+
   // Candidate images: prioritize images matching this organ category (or folder path)
   const candidateImages = canon
     ? [
-        ...specimenImages.filter(img => {
-          if (!img) return false;
-          const o = canonicalOrgan(img.organ || '');
-          const u = (img.url || '').toLowerCase();
-          return o === canon || u.includes(`/${canon}/`);
-        }),
-        ...specimenImages.filter(img => {
-          if (!img) return false;
-          const o = canonicalOrgan(img.organ || '');
-          const u = (img.url || '').toLowerCase();
-          return o !== canon && !u.includes(`/${canon}/`);
-        })
-      ]
-    : specimenImages;
+      ...plantSpecimenImages.filter(img => {
+        if (!img) return false;
+        const o = canonicalOrgan(img.organ || '');
+        const u = (img.url || '').toLowerCase();
+        return o === canon || u.includes(`/${canon}/`);
+      }),
+      ...plantSpecimenImages.filter(img => {
+        if (!img) return false;
+        const o = canonicalOrgan(img.organ || '');
+        const u = (img.url || '').toLowerCase();
+        return o !== canon && !u.includes(`/${canon}/`);
+      })
+    ]
+    : plantSpecimenImages;
 
   // 1. If a specific figure number is given, search candidate images
   if (figNum) {
@@ -329,27 +361,6 @@ export default function GlossaryTooltip({
   // Split cleaned text into words and delimiters
   const words = cleanText.split(/(\s+|[.,;()/])/);
 
-  // Check if any word in the cleaned text matches a botanical glossary term
-  const hasGlossaryMatch = words.some(w => lookupBotanicalTerm(w, organKey, traitName, subOrgan));
-
-  // If there is a figure citation but NO word matches a botanical glossary term
-  // (e.g. "Yellow, with pink stripes (Fig 23, 24)" or "Trunk short, thick (Fig 1)"),
-  // make the phrase itself an interactive element so the figure image is accessible!
-  if (parentFigTag && !hasGlossaryMatch && cleanText.trim() !== '') {
-    return (
-      <InteractiveGlossaryPhrase
-        phrase={cleanText}
-        organKey={organKey}
-        traitName={traitName}
-        subOrgan={subOrgan}
-        parentFigTag={parentFigTag}
-        plant={currentPlant}
-        specimenImages={currentSpecimenImages}
-        onOpenLightbox={onOpenLightbox}
-      />
-    );
-  }
-
   return (
     <span className="glossary-trait-line">
       {words.map((word, wIdx) => {
@@ -403,17 +414,44 @@ function InteractiveGlossaryWord({
 
   // Match photos for this word / figure citation
   const resolvedImages = useMemo(() => {
+    const list = [];
+    const seenUrls = new Set();
+
+    // 1. Figures cited directly on this trait for this specific tree (HIGHEST PRIORITY)
     if (parentFigTag) {
       const numMatches = parentFigTag.match(/\d+/g) || [];
       if (numMatches.length > 0) {
-        const firstNum = numMatches[0];
-        const img = resolveFigureImage(firstNum, specimenImages, plant, targetOrgan, subOrgan, traitName);
-        if (img) return [{ figLabel: 'Photo', ...img }];
+        numMatches.forEach((num) => {
+          const img = resolveFigureImage(num, specimenImages, plant, targetOrgan, subOrgan, traitName);
+          if (img && !seenUrls.has(img.url)) {
+            seenUrls.add(img.url);
+            list.push({ figLabel: `Fig. ${num}`, ...img });
+          }
+        });
+        if (list.length > 0) return list;
       }
     }
+
+    // 2. Organ-specific photo from this specific tree
     const single = resolveFigureImage(null, specimenImages, plant, targetOrgan, subOrgan, traitName);
-    return single ? [{ figLabel: targetOrgan, ...single }] : [];
-  }, [parentFigTag, specimenImages, plant, targetOrgan, subOrgan, traitName]);
+    if (single && !seenUrls.has(single.url)) {
+      seenUrls.add(single.url);
+      list.push({ figLabel: targetOrgan, ...single });
+    }
+
+    // 3. Fallback diagram only if this plant has no specimen photos for this organ
+    if (list.length === 0 && match?.image) {
+      list.push({
+        figLabel: 'Diagram',
+        url: match.image,
+        organ: targetOrgan || match.term,
+        name: `${match.term} diagram`,
+        isGlossaryDiagram: true
+      });
+    }
+
+    return list;
+  }, [match?.image, match?.term, parentFigTag, specimenImages, plant, targetOrgan, subOrgan, traitName]);
 
   const activeImage = resolvedImages[activePhotoIdx] || resolvedImages[0] || null;
   const hideTimeoutRef = useRef(null);
@@ -571,7 +609,7 @@ function InteractiveGlossaryWord({
                   />
                   {activeImage.organ && (
                     <span className="tooltip-organ-badge">
-                      {activeImage.organ}
+                      {activeImage.isGlossaryDiagram ? 'Diagram' : activeImage.organ}
                     </span>
                   )}
                 </div>
@@ -588,9 +626,9 @@ function InteractiveGlossaryWord({
                           e.stopPropagation();
                           setActivePhotoIdx(idx);
                         }}
-                        title={`View Photo ${idx + 1}`}
+                        title={`View ${img.figLabel || `Photo ${idx + 1}`}`}
                       >
-                        Photo {idx + 1}
+                        {img.figLabel || `Photo ${idx + 1}`}
                       </button>
                     ))}
                   </div>
@@ -616,236 +654,3 @@ function InteractiveGlossaryWord({
   );
 }
 
-/**
- * Interactive Phrase Component:
- * Used when a trait has a figure citation but no single word matches a glossary term
- * (e.g. "Yellow, with pink stripes (Fig 23, 24)").
- * Portaled to document.body so it floats unconstrained over all containers.
- */
-function InteractiveGlossaryPhrase({
-  phrase,
-  organKey,
-  traitName,
-  subOrgan,
-  parentFigTag,
-  plant,
-  specimenImages,
-  onOpenLightbox
-}) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
-  const triggerRef = useRef(null);
-  const tooltipRef = useRef(null);
-  const [coords, setCoords] = useState({ top: 0, left: 0, placement: 'top' });
-
-  const targetOrgan = organKey || (subOrgan ? subOrgan.toLowerCase() : 'Morphology');
-
-  // Match photos for this phrase
-  const resolvedImages = useMemo(() => {
-    if (parentFigTag) {
-      const numMatches = parentFigTag.match(/\d+/g) || [];
-      if (numMatches.length > 0) {
-        const firstNum = numMatches[0];
-        const img = resolveFigureImage(firstNum, specimenImages, plant, targetOrgan, subOrgan, traitName);
-        if (img) return [{ figLabel: 'Photo', ...img }];
-      }
-    }
-    const single = resolveFigureImage(null, specimenImages, plant, targetOrgan, subOrgan, traitName);
-    return single ? [{ figLabel: targetOrgan, ...single }] : [];
-  }, [parentFigTag, specimenImages, plant, targetOrgan, subOrgan, traitName]);
-
-  const activeImage = resolvedImages[activePhotoIdx] || resolvedImages[0] || null;
-  const hideTimeoutRef = useRef(null);
-
-  const handleMouseEnter = () => {
-    if (hideTimeoutRef.current) {
-      clearTimeout(hideTimeoutRef.current);
-      hideTimeoutRef.current = null;
-    }
-    setIsOpen(true);
-  };
-
-  const handleMouseLeave = () => {
-    if (hideTimeoutRef.current) {
-      clearTimeout(hideTimeoutRef.current);
-    }
-    hideTimeoutRef.current = setTimeout(() => {
-      setIsOpen(false);
-    }, 250);
-  };
-
-  useEffect(() => {
-    return () => {
-      if (hideTimeoutRef.current) {
-        clearTimeout(hideTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  const toggle = (e) => {
-    e.stopPropagation();
-    setIsOpen(!isOpen);
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      setIsOpen(!isOpen);
-    } else if (e.key === 'Escape') {
-      setIsOpen(false);
-    }
-  };
-
-  const handleImageClick = (e) => {
-    e.stopPropagation();
-    if (activeImage && onOpenLightbox) {
-      onOpenLightbox(activeImage);
-    }
-  };
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const updatePosition = () => {
-      if (!triggerRef.current) return;
-      const rect = triggerRef.current.getBoundingClientRect();
-      const cardWidth = 350;
-      const cardHeight = tooltipRef.current ? tooltipRef.current.offsetHeight : 190;
-      const viewportWidth = window.innerWidth;
-      const viewportHeight = window.innerHeight;
-
-      let top;
-      let placement = 'top';
-      if (rect.top >= cardHeight + 14) {
-        top = rect.top - cardHeight - 8;
-        placement = 'top';
-      } else if (viewportHeight - rect.bottom >= cardHeight + 14) {
-        top = rect.bottom + 8;
-        placement = 'bottom';
-      } else {
-        top = Math.max(10, Math.min(viewportHeight - cardHeight - 10, rect.top - cardHeight - 8));
-        placement = rect.top >= viewportHeight / 2 ? 'top' : 'bottom';
-      }
-
-      const wordCenter = rect.left + rect.width / 2;
-      let left = wordCenter - cardWidth / 2;
-      const margin = 12;
-      if (left < margin) {
-        left = margin;
-      } else if (left + cardWidth > viewportWidth - margin) {
-        left = viewportWidth - cardWidth - margin;
-      }
-
-      setCoords({ top, left, placement });
-    };
-
-    updatePosition();
-    const rafId = requestAnimationFrame(updatePosition);
-    window.addEventListener('scroll', updatePosition, true);
-    window.addEventListener('resize', updatePosition);
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', updatePosition, true);
-      window.removeEventListener('resize', updatePosition);
-    };
-  }, [isOpen, activeImage]);
-
-  useEffect(() => {
-    const handleOutside = () => setIsOpen(false);
-    if (isOpen) {
-      window.addEventListener('click', handleOutside);
-    }
-    return () => window.removeEventListener('click', handleOutside);
-  }, [isOpen]);
-
-  return (
-    <>
-      <span
-        ref={triggerRef}
-        className={`glossary-hover-word ${isOpen ? 'is-active-tap' : ''}`}
-        tabIndex={0}
-        role="button"
-        aria-expanded={isOpen}
-        aria-label={`Morphological characteristic: ${phrase}`}
-        onClick={toggle}
-        onKeyDown={handleKeyDown}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-      >
-        {phrase}
-      </span>
-      {isOpen && typeof document !== 'undefined' && createPortal(
-        <div
-          ref={tooltipRef}
-          className={`glossary-tooltip-card glossary-tooltip-portal placement-${coords.placement}`}
-          style={{
-            position: 'fixed',
-            top: `${coords.top}px`,
-            left: `${coords.left}px`,
-            zIndex: 999999
-          }}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-        >
-          {/* Header */}
-          <div className="tooltip-card-header">
-            <strong className="tooltip-term-title">{traitName || targetOrgan}</strong>
-            <span className="tooltip-cat-badge">{targetOrgan}</span>
-          </div>
-
-          {/* Body */}
-          <div className={`tooltip-body-grid ${activeImage ? 'has-image' : ''}`}>
-            {activeImage && (
-              <div className="tooltip-image-column">
-                <div
-                  className="tooltip-image-wrapper"
-                  onClick={handleImageClick}
-                  title={onOpenLightbox ? "Click to view fullscreen specimen photo" : `${plant?.name || 'Plant'} photo`}
-                >
-                  <img
-                    src={activeImage.url}
-                    alt={`${plant?.name || 'Plant'} ${targetOrgan}`}
-                    loading="lazy"
-                    onError={handleImageError}
-                  />
-                  {activeImage.organ && (
-                    <span className="tooltip-organ-badge">
-                      {activeImage.organ}
-                    </span>
-                  )}
-                </div>
-
-                {/* Multiple photo thumbnail selector */}
-                {resolvedImages.length > 1 && (
-                  <div className="tooltip-multi-tabs">
-                    {resolvedImages.map((img, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        className={`tooltip-sub-thumb ${idx === activePhotoIdx ? 'active' : ''}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setActivePhotoIdx(idx);
-                        }}
-                        title={`View Photo ${idx + 1}`}
-                      >
-                        Photo {idx + 1}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            <div className="tooltip-text-wrapper">
-              <span className="tooltip-definition-text">
-                {phrase}
-              </span>
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
-    </>
-  );
-}
