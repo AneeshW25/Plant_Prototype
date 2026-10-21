@@ -163,31 +163,20 @@ export const BOTANICAL_GLOSSARY = {
   rhachis: 'The main central axis of a compound leaf or flower cluster.',
   rachis: 'The main central axis of a compound leaf or flower cluster.',
   fistular: 'Stem structure that is hollow inside like a tube.',
-  solid: 'Stem structure that is completely filled inside (not hollow).',
   quadrangular: 'Four-sided or square in cross-section.',
   terete: 'Smoothly cylindrical in cross-section.',
   suffruticose: 'Semi-shrubby; woody at the base with herbaceous upper shoots.',
   caducous: 'Falling off very early (e.g. sepals dropping as flower opens).',
-  deciduous: 'Shedding leaves or parts annually or after fulfilling function.',
+  deciduous: 'Shedding leaves or floral parts annually or after fulfilling function.',
   persistent: 'Remaining attached long after flowering/fruiting (not falling off).',
-  evergreen: 'Bearing foliage that persists and remains green throughout all seasons, rather than shedding annually.',
-  woody: 'Forming hard, lignified tissue (wood) characteristic of trees and shrubs.',
-  aerial: 'Growing above the ground or in the open air, rather than subterranean or aquatic.',
-  erect: 'Standing upright, perpendicular or nearly perpendicular to the ground.',
   gibbous: 'Swollen or pouch-like on one side; protuberant near the base.',
-  subulate: 'Awl-shaped; slender and tapering gradually to a sharp point.',
-  attenuated: 'Gradually tapering or narrowing down toward the base or apex.',
+  subulate: 'Awl-shaped; slender and tapering gradually from a broad base to a fine sharp point.',
   reticulate: 'Net-veined; veins branched and interconnected in a mesh-like pattern.',
   polyandrous: 'Having an indefinite or large number of stamens that are distinct and free from one another.',
   pentamerous: 'Having floral parts arranged in multiples of five (5 petals, 5 sepals, 5 stamens).',
   cymose: 'Arranged in a cyme-type inflorescence where central terminal flowers open first.',
-  nut: 'A hard, dry, indehiscent, one-seeded fruit with a woody pericarp.',
-  nuts: 'Hard, dry, indehiscent, one-seeded fruits with a woody pericarp.',
   hoary: 'Covered with a grayish-white, very short and fine pubescence.',
   pedunculate: 'Borne upon or supported by a distinct flower stalk or peduncle.',
-  trunk: 'The main woody stem of a tree that supports the branching crown.',
-  bark: 'The outermost protective covering of the stem, branches, and roots of woody plants.',
-  crooked: 'Growing irregularly, bent, or twisted rather than forming a straight axis.',
   receptacle: 'The thickened or expanded tip of a floral stalk that supports the flower parts or fruits.',
   glabrescent: 'Becoming nearly or completely glabrous (smooth and hairless) as the plant matures.',
 
@@ -208,63 +197,25 @@ export const BOTANICAL_GLOSSARY = {
   fusiform: 'Spindle-shaped; widest near the middle and tapering symmetrically to both ends.',
   coherent: 'Floral parts of the same kind that are in close contact or slightly adhering together without complete organic fusion.',
   'dumb-bell': 'Having two rounded lobes connected by a narrower middle bridge (dumbbell-shaped).',
-  sticky: 'Viscous, adhesive surface that catches and holds pollen grains firmly.',
-  fertile: 'Functional reproductive organ capable of producing viable pollen or ovules.',
-  inserted: 'Attached to or arising upon a specific floral part (e.g. stamens inserted upon a receptacle disk or corolla).',
   disk: 'A fleshy, gland-bearing or nectar-secreting ring or pad developed from the floral receptacle beneath or around the ovary.',
   disc: 'A fleshy, gland-bearing or nectar-secreting ring or pad developed from the floral receptacle beneath or around the ovary.',
-  free: 'Floral parts that are completely separate from one another and not fused to adjacent organs.',
-  compressed: 'Flattened laterally or pressed together firmly from both sides.',
-  fibrous: 'Composed of or containing tough, stringy, thread-like plant fibers.',
   villose: 'Covered with long, soft, shaggy hairs that are not matted.',
   undulate: 'Having a wavy margin rising and falling in shallow ripples.',
-  habit: 'The general growth form, stature, architecture, and overall appearance of a plant (e.g. tree, shrub, herb, climber).',
   deliquescent: 'Tree branching pattern where the main trunk divides repeatedly into spreading branches without a single dominant central leader.',
   exstipulate: 'Lacking stipules (small leaf-like appendages) at the base of the leaf stalk.',
   'ex-stipulate': 'Lacking stipules (small leaf-like appendages) at the base of the leaf stalk.',
+  estipulate: 'Lacking stipules at the base of the leaf petiole (exstipulate).',
+  stipules: 'Small paired leaf-like or scale-like appendages borne on either side of the petiole base.',
+  stipule: 'A small leaf-like or scale-like appendage borne at the base of the petiole.',
   unicostate: 'Having a single prominent primary central midrib or main vein running the length of the leaf.',
   obovoid: 'Inversely egg-shaped three-dimensional body (narrower at the base and wider near the apex).',
-  discrete: 'Separate, distinct, and completely free from adjacent parts.',
-  solitary: 'Borne individually and singly, not grouped into a cluster or bundle.',
-  concave: 'Curving inward or hollowed out like the interior of a bowl or saucer.',
-  deflexed: 'Bent or curved abruptly downward or backward.',
-  incomplete: 'A flower lacking one or more of the four primary floral whorls (sepals, petals, stamens, or carpels).',
-  odorous: 'Having a distinct fragrant, sweet, or characteristic floral scent that attracts insect pollinators.',
-
-  // --- TAXONOMY & PHENOLOGY ---
-  phenology: 'The study of periodic plant life cycle events (timing of leafing, flowering, fruiting).',
-  etymology: 'The historical origin and meaning of a botanical scientific name.',
-  synonyms: 'Alternative historical scientific names previously used for the same plant species.',
-  genus: 'A taxonomic rank grouping closely related species sharing fundamental structural traits.',
-  family: 'A group of related plant genera sharing major evolutionary and structural traits.',
-
-  // --- HABIT, SECRETIONS & MORPHOLOGY TERMS ---
-  tree: 'A perennial woody plant with a single, self-supporting main stem or trunk.',
-  trees: 'Perennial woody plants with a distinct, self-supporting main stem or trunk.',
-  shrub: 'A woody perennial plant smaller than a tree, with multiple stems arising near or at ground level.',
-  shrubs: 'Woody perennial plants with multiple stems arising at or near ground level.',
-  climber: 'A plant that ascends other vegetation or structures using twining stems, tendrils, or aerial rootlets.',
-  climbers: 'Plants that climb on other vegetation or structures using twining stems, tendrils, or aerial rootlets.',
-  liana: 'A woody climbing vine characteristic of tropical forests.',
-  resin: 'A viscous organic hydrocarbon fluid secreted by specialized plant ducts that hardens or turns dark on exposure to air.',
-  resinous: 'Producing or containing natural resin—a sticky fluid that frequently oxidizes and turns dark upon air contact.',
-  gum: 'A water-soluble or gel-forming polysaccharide fluid that exudes from wounded plant tissues.',
-  gummy: 'Producing or coated with thick, viscous gum secretions.',
-  exudate: 'Any fluid (such as resin, gum, sap, or latex) discharged from plant tissues through ducts, pores, or surface wounds.',
-  stipules: 'Small paired leaf-like or scale-like appendages borne on either side of the petiole base; absent (exstipulate) in Anacardiaceae.',
-  stipule: 'A small leaf-like or scale-like appendage borne at the base of the petiole.',
-  estipulate: 'Lacking stipules at the base of the leaf petiole (exstipulate).',
-  leaves: 'The primary lateral photosynthetic organs attached to stem nodes.',
-  leaf: 'The primary lateral photosynthetic organ attached to a stem node.',
-  flowers: 'The reproductive organs of flowering plants (angiosperms) composed of sepals, petals, stamens, and carpels.',
-  flower: 'The reproductive structure of flowering plants (angiosperms) composed of sepals, petals, stamens, and carpels.',
-  sepals: 'The individual segments of the floral calyx, typically green and protective of the developing flower bud.',
-  petals: 'The individual units of the floral corolla, often brightly colored to attract pollinators.',
-  stamens: 'The male pollen-producing reproductive units of a flower, consisting of an anther and filament.',
-  fruit: 'The ripened ovary containing seeds together with any associated floral structures.',
-  fruits: 'The ripened ovaries of flowers containing seeds.',
+  'oblong-lanceolate': 'Between oblong and lanceolate; elongated shape with parallel sides near the center, tapering toward a pointed apex.',
+  'ovate-oblong': 'Between ovate and oblong in shape; broader near the base and elongated.',
+  'obovate-oblong': 'Between obovate and oblong in shape; broader toward the apex and elongated.',
+  'linear-lanceolate': 'Narrow and elongated like a ribbon, tapering toward a sharp spearhead point.',
+  lobed: 'Divided into distinct lobes or rounded segments along the margin or circumference.',
   drupe: 'A fleshy indehiscent fruit with an outer thin skin (exocarp), fleshy middle layer (mesocarp), and a hard stony endocarp enclosing a single seed (e.g. mango, cashew).',
-  'one-seeded': 'Containing only a single fertile seed per fruit unit (monospermous), characteristic of Anacardiaceae drupes.'
+  drupes: 'Fleshy indehiscent fruits with an outer skin, fleshy middle layer, and a hard stony endocarp enclosing a seed.'
 };
 
 /**
@@ -749,34 +700,6 @@ export function getContextualTermData(baseTerm, organKey = '', traitName = '', s
     }
   }
 
-  // --- FREE ---
-  if (baseTerm === 'free') {
-    if (isStamen || sub.includes('androecium') || trait.includes('adhesion') || trait.includes('cohesion')) {
-      return {
-        term: 'free',
-        definition: 'Stamens completely separate and not fused to one another (distinct filaments) or to the petals.',
-        category: 'Floral Structure & Androecium',
-        organ: 'flower'
-      };
-    }
-    if (isGynoecium || isCarpel) {
-      return {
-        term: 'free',
-        definition: 'Carpels completely separate and distinct from one another (apocarpous).',
-        category: 'Floral Structure & Gynoecium',
-        organ: 'flower'
-      };
-    }
-    if (isFloral) {
-      return {
-        term: 'free',
-        definition: 'Floral parts that remain distinct and separate without organ fusion.',
-        category: 'Floral Structure & Flowers',
-        organ: 'flower'
-      };
-    }
-  }
-
   // --- POLYANDROUS ---
   if (baseTerm === 'polyandrous') {
     return {
@@ -785,44 +708,6 @@ export function getContextualTermData(baseTerm, organKey = '', traitName = '', s
       category: 'Floral Structure & Androecium',
       organ: 'flower'
     };
-  }
-
-  // --- DISCRETE ---
-  if (baseTerm === 'discrete') {
-    if (isStamen || sub.includes('androecium') || trait.includes('connective')) {
-      return {
-        term: 'discrete',
-        definition: 'Connective tissue that remains distinct and separate between the two anther lobes.',
-        category: 'Floral Structure & Androecium',
-        organ: 'flower'
-      };
-    }
-    return {
-      term: 'discrete',
-      definition: 'Separate, distinct, and completely free from adjacent parts.',
-      category: 'Morphological Structure',
-      organ: organ || 'flower'
-    };
-  }
-
-  // --- SOLITARY ---
-  if (baseTerm === 'solitary') {
-    if (isStamen || sub.includes('androecium')) {
-      return {
-        term: 'solitary',
-        definition: 'Borne singly without being clustered into bundles or united with other stamens.',
-        category: 'Floral Structure & Androecium',
-        organ: 'flower'
-      };
-    }
-    if (isFloral) {
-      return {
-        term: 'solitary',
-        definition: 'Borne singly on an individual flower stalk rather than in a clustered inflorescence.',
-        category: 'Floral Structure & Flowers',
-        organ: 'flower'
-      };
-    }
   }
 
   // --- MONOCARPELLARY ---
@@ -875,18 +760,35 @@ export function getContextualTermData(baseTerm, organKey = '', traitName = '', s
     };
   }
 
-  // --- HABIT ---
-  if (baseTerm === 'habit') {
-    return {
-      term: 'habit',
-      definition: 'The characteristic growth form, architecture, and overall appearance of a plant (e.g. tree, shrub, herb, climber).',
-      category: 'Plant Habit & Growth Form',
-      organ: 'habit'
-    };
-  }
-
   return null;
 }
+
+/**
+ * Specific visual diagrams / reference images assigned to specific glossary terms.
+ * Add any term key and URL (local e.g. '/glossary_images/xyz.jpg' or remote CDN URL).
+ */
+export const GLOSSARY_TERM_IMAGES = {
+  // Floral symmetry & whorls
+  actinomorphic: '',
+  zygomorphic: '',
+  calyx: '',
+  corolla: '',
+  androecium: '',
+  gynoecium: '',
+  stamen: '',
+  pistil: '',
+  anther: '',
+  ovary: '',
+  // Leaves & phyllotaxy
+  alternate: '',
+  opposite: '',
+  whorled: '',
+  // Fruit types
+  drupe: '',
+  berry: '',
+  capsule: '',
+  reniform: ''
+};
 
 /**
  * Smart lookup function for botanical terms:
@@ -895,14 +797,39 @@ export function getContextualTermData(baseTerm, organKey = '', traitName = '', s
  */
 export function lookupBotanicalTerm(rawWord, organKey = '', traitName = '', subOrgan = '') {
   if (!rawWord || typeof rawWord !== 'string') return null;
-  const clean = rawWord.toLowerCase().trim().replace(/[^a-z-]/g, '');
+  const clean = rawWord.toLowerCase().trim().replace(/[^a-z-]/g, '').replace(/^-+|-+$/g, '');
   if (!clean || clean.length < 3) return null;
+
+  // Strict exclusion filter for everyday non-botanical English words
+  const EXCLUDED_WORDS = new Set([
+    'woody', 'aerial', 'erect', 'solid', 'evergreen', 'tree', 'trees',
+    'shrub', 'shrubs', 'climber', 'climbers', 'leaf', 'leaves', 'flower',
+    'flowers', 'fruit', 'fruits', 'seed', 'seeds', 'trunk', 'bark',
+    'crooked', 'sticky', 'fertile', 'inserted', 'free', 'compressed',
+    'fibrous', 'habit', 'discrete', 'solitary', 'concave', 'deflexed',
+    'incomplete', 'odorous', 'phenology', 'etymology', 'synonyms',
+    'genus', 'family', 'smooth', 'fissured', 'shining', 'brown',
+    'yellow', 'white', 'purple', 'green', 'short', 'thick', 'long',
+    'tall', 'small', 'large', 'hard', 'dense', 'crown', 'apex', 'base',
+    'spread', 'spreading', 'branch', 'branches', 'young', 'part', 'parts',
+    'across', 'inner', 'outer', 'face', 'side', 'fresh', 'spot', 'turns',
+    'reduced', 'upon', 'between', 'during', 'rarely', 'often', 'swollen',
+    'narrowed', 'rounded', 'deeply', 'fleshy', 'colour', 'color', 'size',
+    'type', 'types', 'bearing', 'stipules-and-their-types', 'plant'
+  ]);
+  if (EXCLUDED_WORDS.has(clean)) return null;
 
   // Helper to build returned match
   const buildResult = (termKey) => {
+    if (!termKey || EXCLUDED_WORDS.has(termKey)) return null;
     // 1. Check contextual dictionary first
     const contextual = getContextualTermData(termKey, organKey, traitName, subOrgan);
-    if (contextual) return contextual;
+    if (contextual) {
+      return {
+        ...contextual,
+        image: contextual.image || GLOSSARY_TERM_IMAGES[termKey] || null
+      };
+    }
 
     // 2. Check general dictionary
     if (BOTANICAL_GLOSSARY[termKey]) {
@@ -910,7 +837,8 @@ export function lookupBotanicalTerm(rawWord, organKey = '', traitName = '', subO
         term: termKey,
         definition: BOTANICAL_GLOSSARY[termKey],
         category: getTermCategory(termKey, organKey, traitName, subOrgan),
-        organ: getOrganForTerm(termKey, organKey, traitName, subOrgan)
+        organ: getOrganForTerm(termKey, organKey, traitName, subOrgan),
+        image: GLOSSARY_TERM_IMAGES[termKey] || null
       };
     }
     return null;
@@ -920,7 +848,7 @@ export function lookupBotanicalTerm(rawWord, organKey = '', traitName = '', subO
   const directMatch = buildResult(clean);
   if (directMatch) return directMatch;
 
-  // If word has hyphens (e.g. 'sub-terminal'), check without hyphens too
+  // If word has hyphens (e.g. 'sub-terminal', 'ex-stipulate', 'oblong-lanceolate'), check unhyphenated form
   if (clean.includes('-')) {
     const unhyphenated = clean.replace(/-/g, '');
     const unhyphenMatch = buildResult(unhyphenated);
@@ -953,15 +881,6 @@ export function lookupBotanicalTerm(rawWord, organKey = '', traitName = '', subO
     if (match) return match;
   }
 
-  // 4. Try matching compound words split by hyphens (e.g., 'salver-shaped' -> 'hypocrateriform')
-  if (clean.includes('-')) {
-    const parts = clean.split('-');
-    for (const part of parts) {
-      const match = lookupBotanicalTerm(part, organKey, traitName, subOrgan);
-      if (match) return match;
-    }
-  }
-
   return null;
 }
 
@@ -979,26 +898,26 @@ export function getTermCategory(term, organKey = '', traitName = '', subOrgan = 
     return contextual.category;
   }
 
-  if (['calyx', 'corolla', 'androecium', 'gynoecium', 'perianth', 'tepal', 'sepal', 'petal', 'stamen', 'anther', 'filament', 'pistil', 'carpel', 'stigma', 'style', 'ovary', 'bract', 'bracteole', 'actinomorphic', 'zygomorphic', 'bisexual', 'hermaphrodite', 'unisexual', 'monoecious', 'dioecious', 'polygamous', 'gamopetalous', 'polypetalous', 'gamosepalous', 'polysepalous', 'campanulate', 'infundibuliform', 'hypocrateriform', 'rotate', 'papilionaceous', 'epipetalous', 'monodelphous', 'diadelphous', 'syngenesious', 'polyadelphous', 'capitate', 'accrescent', 'exserted', 'included', 'superior', 'inferior', 'monocarpellary', 'syncarpous', 'apocarpous', 'unilocular', 'multilocular', 'anatropous', 'bifid', 'punctiform', 'fusiform', 'coherent', 'fertile', 'inserted', 'disk', 'disc', 'polyandrous', 'subulate'].includes(t)) {
+  if (['calyx', 'corolla', 'androecium', 'gynoecium', 'perianth', 'tepal', 'sepal', 'petal', 'stamen', 'anther', 'filament', 'pistil', 'carpel', 'stigma', 'style', 'ovary', 'bract', 'bracteole', 'actinomorphic', 'zygomorphic', 'bisexual', 'hermaphrodite', 'unisexual', 'monoecious', 'dioecious', 'polygamous', 'gamopetalous', 'polypetalous', 'gamosepalous', 'polysepalous', 'campanulate', 'infundibuliform', 'hypocrateriform', 'rotate', 'papilionaceous', 'epipetalous', 'monodelphous', 'diadelphous', 'syngenesious', 'polyadelphous', 'capitate', 'accrescent', 'exserted', 'included', 'superior', 'inferior', 'monocarpellary', 'syncarpous', 'apocarpous', 'unilocular', 'multilocular', 'anatropous', 'bifid', 'punctiform', 'fusiform', 'coherent', 'disk', 'disc', 'polyandrous', 'subulate'].includes(t)) {
     return 'Floral Structure & Flowers';
   }
   if (['inflorescence', 'axillary', 'terminal', 'raceme', 'racemose', 'cyme', 'panicle', 'thyrse', 'umbel', 'corymb', 'spike', 'spicate', 'verticillate', 'verticillaster', 'cymose', 'pedunculate'].includes(t)) {
     return 'Inflorescence & Flower Cluster';
   }
-  if (['phyllotaxy', 'cauline', 'ramal', 'alternate', 'opposite', 'decussate', 'whorled', 'simple', 'compound', 'imparipinnate', 'paripinnate', 'foliolate', 'petiole', 'petiolate', 'pedicel', 'peduncle', 'sessile', 'stipule', 'interpetiolar', 'anastomosing', 'elliptic', 'lanceolate', 'ovate', 'obovate', 'oblanceolate', 'cordate', 'cuneate', 'acuminate', 'acute', 'obtuse', 'emarginate', 'apiculate', 'mucronulate', 'entire', 'serrate', 'dentate', 'crenate', 'reniform', 'pyriform', 'oblong', 'pinnate', 'palmate', 'retuse', 'truncate', 'ciliate', 'undulate'].includes(t)) {
+  if (['phyllotaxy', 'cauline', 'ramal', 'alternate', 'opposite', 'decussate', 'whorled', 'simple', 'compound', 'imparipinnate', 'paripinnate', 'foliolate', 'petiole', 'petiolate', 'pedicel', 'peduncle', 'sessile', 'stipule', 'interpetiolar', 'anastomosing', 'elliptic', 'lanceolate', 'oblong-lanceolate', 'ovate-oblong', 'linear-lanceolate', 'ovate', 'obovate', 'oblanceolate', 'cordate', 'cuneate', 'acuminate', 'acute', 'obtuse', 'emarginate', 'apiculate', 'mucronulate', 'entire', 'serrate', 'dentate', 'crenate', 'reniform', 'pyriform', 'oblong', 'pinnate', 'palmate', 'retuse', 'truncate', 'ciliate', 'undulate'].includes(t)) {
     return 'Leaf & Foliage Morphology';
   }
   if (['glabrous', 'pubescent', 'puberulous', 'tomentose', 'villous', 'villose', 'pilose', 'hirsute', 'strigose', 'glandular', 'glaucous', 'coriaceous', 'subcoriaceous', 'scarious', 'plumose', 'muricated', 'verruculose', 'verrucose', 'pustular', 'scabrous', 'tuberculate', 'hoary'].includes(t)) {
     return 'Surface Texture & Hairiness';
   }
-  if (['drupe', 'capsule', 'berry', 'follicle', 'pod', 'dehiscent', 'indehiscent', 'aril', 'endocarp', 'pericarp', 'succulent', 'nut', 'nuts', 'compressed', 'fibrous'].includes(t)) {
+  if (['drupe', 'drupes', 'capsule', 'berry', 'follicle', 'pod', 'dehiscent', 'indehiscent', 'aril', 'endocarp', 'pericarp', 'succulent'].includes(t)) {
     return 'Fruit, Seed & Stone Morphology';
   }
-  if (['lenticels', 'rhachis', 'rachis', 'fistular', 'solid', 'quadrangular', 'terete', 'buttressed', 'flexuous', 'trunk', 'bark', 'crooked'].includes(t)) {
+  if (['lenticels', 'rhachis', 'rachis', 'fistular', 'quadrangular', 'terete', 'buttressed', 'flexuous'].includes(t)) {
     return 'Stem, Bark & Branch Morphology';
   }
-  if (['suffruticose', 'caducous', 'deciduous', 'persistent', 'evergreen', 'woody', 'aerial', 'erect', 'habit', 'phenology'].includes(t)) {
-    return 'Plant Habit & Longevity';
+  if (['suffruticose', 'caducous', 'deciduous', 'persistent', 'deliquescent'].includes(t)) {
+    return 'Plant Architecture & Longevity';
   }
   return 'Botanical Taxonomy Term';
 }
@@ -1023,10 +942,11 @@ export function getOrganForTerm(term, organKey = '', traitName = '', subOrgan = 
   if ([
     'phyllotaxy', 'cauline', 'ramal', 'alternate', 'opposite', 'decussate', 'whorled',
     'simple', 'compound', 'imparipinnate', 'paripinnate', 'foliolate', 'petiole', 'petiolate',
-    'sessile', 'stipule', 'stipules', 'exstipulate', 'estipulate', 'interpetiolar', 'anastomosing', 'elliptic', 'lanceolate', 'ovate',
-    'obovate', 'oblanceolate', 'cordate', 'cuneate', 'acuminate', 'acute', 'obtuse',
+    'sessile', 'stipule', 'stipules', 'exstipulate', 'estipulate', 'interpetiolar', 'anastomosing',
+    'elliptic', 'lanceolate', 'oblong-lanceolate', 'ovate-oblong', 'linear-lanceolate',
+    'ovate', 'obovate', 'oblanceolate', 'cordate', 'cuneate', 'acuminate', 'acute', 'obtuse',
     'emarginate', 'apiculate', 'mucronulate', 'entire', 'serrate', 'dentate', 'crenate',
-    'reniform', 'pyriform', 'oblong', 'pinnate', 'palmate', 'retuse', 'truncate', 'ciliate', 'leaf', 'leaves', 'foliage', 'undulate'
+    'reniform', 'pyriform', 'oblong', 'pinnate', 'palmate', 'retuse', 'truncate', 'ciliate', 'undulate'
   ].includes(t)) {
     return 'leaf';
   }
@@ -1042,26 +962,21 @@ export function getOrganForTerm(term, organKey = '', traitName = '', subOrgan = 
     'polyadelphous', 'capitate', 'accrescent', 'inflorescence', 'axillary', 'terminal',
     'raceme', 'racemose', 'cyme', 'panicle', 'thyrse', 'umbel', 'corymb', 'spike',
     'spicate', 'verticillate', 'verticillaster', 'pedicel', 'peduncle', 'exserted', 'included',
-    'flower', 'flowers', 'superior', 'inferior', 'monocarpellary', 'syncarpous', 'apocarpous', 'unilocular',
-    'multilocular', 'anatropous', 'bifid', 'punctiform', 'fusiform', 'coherent', 'fertile',
-    'inserted', 'disk', 'disc', 'polyandrous', 'subulate'
+    'superior', 'inferior', 'monocarpellary', 'syncarpous', 'apocarpous', 'unilocular',
+    'multilocular', 'anatropous', 'bifid', 'punctiform', 'fusiform', 'coherent',
+    'disk', 'disc', 'polyandrous', 'subulate'
   ].includes(t)) {
     return 'flower';
   }
 
   // Fruit terms
-  if (['drupe', 'capsule', 'berry', 'follicle', 'pod', 'dehiscent', 'indehiscent', 'aril', 'endocarp', 'pericarp', 'succulent', 'seed', 'fruit', 'fruits', 'one-seeded', 'nut', 'nuts', 'compressed', 'fibrous'].includes(t)) {
+  if (['drupe', 'drupes', 'capsule', 'berry', 'follicle', 'pod', 'dehiscent', 'indehiscent', 'aril', 'endocarp', 'pericarp', 'succulent'].includes(t)) {
     return 'fruit';
   }
 
   // Stem terms
-  if (['lenticels', 'rhachis', 'rachis', 'fistular', 'solid', 'quadrangular', 'terete', 'buttressed', 'flexuous', 'stem', 'bark', 'trunk', 'crooked', 'resin', 'resinous', 'gum', 'gummy', 'exudate'].includes(t)) {
+  if (['lenticels', 'rhachis', 'rachis', 'fistular', 'quadrangular', 'terete', 'buttressed', 'flexuous', 'deliquescent'].includes(t)) {
     return 'stem';
-  }
-
-  // Habit terms
-  if (['suffruticose', 'caducous', 'deciduous', 'persistent', 'phenology', 'habit', 'evergreen', 'woody', 'aerial', 'erect', 'tree', 'trees', 'shrub', 'shrubs', 'climber', 'climbers', 'liana'].includes(t)) {
-    return 'habit';
   }
 
   return 'leaf';

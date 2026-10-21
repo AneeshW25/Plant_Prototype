@@ -24,6 +24,7 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
   useEffect(() => {
     async function loadPlantData() {
       setLoading(true);
+      setStorageImages([]); // Prevent stale images from previous plant
       const data = await fetchPlantBySlug(slug);
       setPlant(data);
       setLoading(false);
