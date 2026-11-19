@@ -12,20 +12,74 @@ function stripFigCitation(str) {
     .replace(/,\s*$/, '');
 }
 
+function hasValue(val) {
+  if (val === null || val === undefined) return false;
+  if (Array.isArray(val)) return val.length > 0;
+  if (typeof val === 'string') {
+    const cleaned = stripFigCitation(val).trim();
+    if (!cleaned) return false;
+    const lower = cleaned.toLowerCase();
+    if (
+      lower === '-' ||
+      lower === '—' ||
+      lower === 'n/a' ||
+      lower === 'none' ||
+      lower === 'none listed' ||
+      lower === 'none recorded' ||
+      lower === 'no recorded data'
+    ) {
+      return false;
+    }
+    return true;
+  }
+  return true;
+}
+
 export default function TraitComparer({ selectedPlants = [], onRemovePlant, onClearAll, onClose, isOpen }) {
   if (!isOpen) return null;
 
   // Organ trait keys to render in table comparison rows
   const traitOrgans = [
+    'Plant Habit',
+    'Stem & Bark',
     'Stem',
+    'Foliage & Leaf',
     'Leaf',
     'Inflorescence',
     'Flower',
     'Calyx',
     'Corolla',
     'Androecium',
-    'Gynoecium'
+    'Gynoecium',
+    'Fruit'
   ];
+
+  const hasClassification = selectedPlants.length > 0 && selectedPlants.every(p => hasValue(p.classification?.genus) || hasValue(p.classification?.family));
+  const hasFlowering = selectedPlants.length > 0 && selectedPlants.every(p => hasValue(p.floweringSeason));
+  const hasFruiting = selectedPlants.length > 0 && selectedPlants.every(p => hasValue(p.fruitingSeason));
+  const hasEtymology = selectedPlants.length > 0 && selectedPlants.every(p => hasValue(p.etymology));
+
+  // Filter organs to only those where EVERY selected plant has non-empty traits, and find shared sub-keys
+  const validOrganSections = traitOrgans.map(organKey => {
+    // Collect all sub-keys present across plants for this organ
+    const subKeys = new Set();
+    selectedPlants.forEach(plant => {
+      const data = plant.traits?.[organKey];
+      if (data) Object.keys(data).forEach(k => subKeys.add(k));
+    });
+
+    // Only keep sub-keys where EVERY plant has a non-empty value
+    const sharedSubKeys = Array.from(subKeys).filter(k => {
+      return selectedPlants.every(plant => {
+        const data = plant.traits?.[organKey];
+        if (!data) return false;
+        const val = data[k] || Object.entries(data).find(([ek]) => ek.toLowerCase().trim() === k.toLowerCase().trim())?.[1];
+        return hasValue(val);
+      });
+    });
+
+    return { organKey, sharedSubKeys };
+  }).filter(o => o.sharedSubKeys.length > 0);
 
   return (
     <div 
@@ -226,54 +280,54 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
               </thead>
               <tbody>
                 {/* Classification Row */}
-                <tr style={{ background: 'var(--table-row-even)', borderBottom: '1px solid var(--table-border)' }}>
-                  <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: 'var(--primary-light)' }}>
-                    Classification
-                  </td>
-                  {selectedPlants.map(plant => (
-                    <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)' }}>
-                      <div><strong>Genus:</strong> {plant.classification?.genus}</div>
-                      <div><strong>Species:</strong> {plant.classification?.species}</div>
+                {hasClassification && (
+                  <tr style={{ background: 'var(--table-row-even)', borderBottom: '1px solid var(--table-border)' }}>
+                    <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: 'var(--primary-light)' }}>
+                      Classification
                     </td>
-                  ))}
-                </tr>
+                    {selectedPlants.map(plant => (
+                      <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)' }}>
+                        <div><strong>Genus:</strong> {plant.classification?.genus || '—'}</div>
+                        <div><strong>Species:</strong> {plant.classification?.species || '—'}</div>
+                      </td>
+                    ))}
+                  </tr>
+                )}
 
                 {/* Phenology Row */}
-                <tr style={{ borderBottom: '1px solid var(--table-border)' }}>
-                  <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: 'var(--accent-teal)' }}>
-                    Phenology (Flowering/Fruiting)
-                  </td>
-                  {selectedPlants.map(plant => (
-                    <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)' }}>
-                      <div><strong>Flowering:</strong> {plant.floweringSeason || 'N/A'}</div>
-                      <div><strong>Fruiting:</strong> {plant.fruitingSeason || 'N/A'}</div>
+                {(hasFlowering || hasFruiting) && (
+                  <tr style={{ borderBottom: '1px solid var(--table-border)' }}>
+                    <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: 'var(--accent-teal)' }}>
+                      Phenology (Flowering/Fruiting)
                     </td>
-                  ))}
-                </tr>
+                    {selectedPlants.map(plant => (
+                      <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)' }}>
+                        {hasFlowering && <div><strong>Flowering:</strong> {plant.floweringSeason}</div>}
+                        {hasFruiting && <div><strong>Fruiting:</strong> {plant.fruitingSeason}</div>}
+                      </td>
+                    ))}
+                  </tr>
+                )}
 
-                {/* Morphological Organ Rows */}
-                {traitOrgans.map(organKey => (
+                {/* Morphological Organ Rows (only shared traits where all plants have data) */}
+                {validOrganSections.map(({ organKey, sharedSubKeys }) => (
                   <tr key={organKey} style={{ borderBottom: '1px solid var(--table-border)' }}>
                     <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: 'var(--text-main)' }}>
                       {organKey}
                     </td>
                     {selectedPlants.map(plant => {
-                      const organData = plant.traits?.[organKey];
-                      if (!organData) {
-                        return (
-                          <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)', color: 'var(--text-dim)', fontStyle: 'italic' }}>
-                            No recorded data
-                          </td>
-                        );
-                      }
+                      const organData = plant.traits?.[organKey] || {};
                       return (
                         <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)', verticalAlign: 'top' }}>
                           <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-muted)' }}>
-                            {Object.entries(organData).map(([k, v]) => (
-                              <li key={k} style={{ marginBottom: '0.3rem' }}>
-                                <strong style={{ color: 'var(--text-main)' }}>{k}:</strong> {stripFigCitation(v)}
-                              </li>
-                            ))}
+                            {sharedSubKeys.map(k => {
+                              const val = organData[k] || Object.entries(organData).find(([ek]) => ek.toLowerCase().trim() === k.toLowerCase().trim())?.[1];
+                              return (
+                                <li key={k} style={{ marginBottom: '0.3rem' }}>
+                                  <strong style={{ color: 'var(--text-main)' }}>{k}:</strong> {stripFigCitation(val)}
+                                </li>
+                              );
+                            })}
                           </ul>
                         </td>
                       );
@@ -282,16 +336,18 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                 ))}
 
                 {/* Etymology Row */}
-                <tr style={{ background: 'var(--table-row-even)', borderBottom: '1px solid var(--table-border)' }}>
-                  <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: 'var(--accent)' }}>
-                    Etymology
-                  </td>
-                  {selectedPlants.map(plant => (
-                    <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)', fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-                      {plant.etymology}
+                {hasEtymology && (
+                  <tr style={{ background: 'var(--table-row-even)', borderBottom: '1px solid var(--table-border)' }}>
+                    <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: 'var(--accent)' }}>
+                      Etymology
                     </td>
-                  ))}
-                </tr>
+                    {selectedPlants.map(plant => (
+                      <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)', fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                        {plant.etymology}
+                      </td>
+                    ))}
+                  </tr>
+                )}
               </tbody>
             </table>
           )}

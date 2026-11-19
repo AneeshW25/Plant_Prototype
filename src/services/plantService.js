@@ -32,6 +32,37 @@ function mapDbRecordToPlant(row) {
   };
 }
 
+export const FOLDER_ALIAS_MAP = {
+  'brugmansia arborea (l.) sweet': 'Brugmansia arborea',
+  'brugmansia arborea': 'Brugmansia arborea',
+  'brugmansia suaveolens (humb. & bonpl. ex willd.) sweet': 'Brugmansia suaveolens',
+  'brugmansia suaveolens': 'Brugmansia suaveolens',
+  'vitex leucoxylon l.f.': 'Vitex leucoxylon',
+  'vitex leucoxylon': 'Vitex leucoxylon',
+  'vitex negundo l.': 'Vitex negundo',
+  'vitex negundo': 'Vitex negundo',
+  'anacardium occidentale l.': 'Anacardium occidentale L.',
+  'anacardium occidentale': 'Anacardium occidentale L.',
+  'mangifera indica l.': 'Mangifera indica L.',
+  'mangifera indica': 'Mangifera indica L.',
+  'alstonia macrophylla wall. ex g.don': 'Alstonia macrophylla',
+  'alstonia macrophylla': 'Alstonia macrophylla',
+  'alstonia scholaris (l.) r.br.': 'Alstonia scholaris',
+  'alstonia scholaris': 'Alstonia scholaris',
+  'ipomoea cairica (l.) sweet': 'Convolvulaceae cairica',
+  'ipomoea cairica': 'Convolvulaceae cairica',
+  'ipomoea muricata (l.) jacq.': 'Convolvulaceae muricata',
+  'ipomoea muricata': 'Convolvulaceae muricata',
+  'cassia fistula l.': 'Cassia Fistula',
+  'cassia fistula': 'Cassia Fistula',
+  'uraria picta (jacq.) desv. ex dc.': 'Uraria picata',
+  'uraria picta': 'Uraria picata',
+  'catunaregam spinosa (thunb.) tirveng.': 'Catunaregam spinosa',
+  'catunaregam spinosa': 'Catunaregam spinosa',
+  'paederia foetida l.': 'foetida Photos',
+  'paederia foetida': 'foetida Photos'
+};
+
 /**
  * Returns clean candidate folder names for searching storage buckets and local photo directories.
  * Strips out author citations like "(L.) Sweet" from botanical names.
@@ -41,18 +72,34 @@ export function getFolderCandidates(plant, fallbackSlug = '') {
   const candidates = new Set();
   
   if (plant) {
-    // 1. Exact full botanical name with author citation as updated in Supabase Storage
-    if (plant.name) candidates.add(plant.name);
-    if (plant.classification?.species) candidates.add(plant.classification.species);
+    // 1. Exact full botanical name with author citation
+    if (plant.name) {
+      candidates.add(plant.name);
+      const mapped = FOLDER_ALIAS_MAP[plant.name.toLowerCase().trim()];
+      if (mapped) candidates.add(mapped);
+    }
+    if (plant.classification?.species) {
+      candidates.add(plant.classification.species);
+      const mapped = FOLDER_ALIAS_MAP[plant.classification.species.toLowerCase().trim()];
+      if (mapped) candidates.add(mapped);
+    }
 
     // 2. Clean name without author citations in parentheses
     if (plant.name) {
       const cleanName = plant.name.replace(/\([^\)]*\)/g, '').trim();
-      if (cleanName) candidates.add(cleanName);
+      if (cleanName) {
+        candidates.add(cleanName);
+        const mapped = FOLDER_ALIAS_MAP[cleanName.toLowerCase().trim()];
+        if (mapped) candidates.add(mapped);
+      }
     }
     if (plant.classification?.species) {
       const cleanSpecies = plant.classification.species.replace(/\([^\)]*\)/g, '').trim();
-      if (cleanSpecies) candidates.add(cleanSpecies);
+      if (cleanSpecies) {
+        candidates.add(cleanSpecies);
+        const mapped = FOLDER_ALIAS_MAP[cleanSpecies.toLowerCase().trim()];
+        if (mapped) candidates.add(mapped);
+      }
     }
 
     // 3. Slugs and IDs
@@ -70,36 +117,42 @@ export function resolveImageUrl(url) {
   const cleanUrl = url.trim();
   if (!cleanUrl || cleanUrl.toLowerCase() === 'null' || cleanUrl.toLowerCase() === 'undefined') return '';
 
-  // Converts remote Supabase Storage URLs to instant local asset paths (/plant_images/...)
-  const match = cleanUrl.match(/\/storage\/v1\/object\/public\/plant_images\/(.+)$/i);
-  if (match && match[1]) {
-    return `/plant_images/${match[1]}`;
+  let clean = decodeURIComponent(cleanUrl).replace(/\\/g, '/');
+
+  // Match: ...plant_images/<speciesFolder>/<organ>/<filename>
+  const match = clean.match(/(?:plant_images|public)\/([^\/]+)\/([^\/]+)\/([^\/]+)$/i);
+  if (match) {
+    const [_, speciesFolder, organ, filename] = match;
+    const mapped = FOLDER_ALIAS_MAP[speciesFolder.toLowerCase().trim()] || speciesFolder;
+    return `/plant_images/${encodeURIComponent(mapped)}/${organ.toLowerCase()}/${encodeURIComponent(filename)}`;
   }
+
+  // Fallback for general Supabase storage URL match
+  const generalMatch = cleanUrl.match(/\/storage\/v1\/object\/public\/plant_images\/(.+)$/i);
+  if (generalMatch && generalMatch[1]) {
+    return `/plant_images/${generalMatch[1]}`;
+  }
+
   return cleanUrl;
 }
 
 /**
  * Image error handler fallback:
- * Handles fallback between local static asset paths and remote Supabase Storage URLs.
+ * Recovers images with author citations or casing mismatches using FOLDER_ALIAS_MAP.
  */
 export function handleImageError(e) {
-  const currentSrc = e.currentTarget.src || '';
+  const currentSrc = decodeURIComponent(e.currentTarget.src || '');
   
-  const matchLocal = currentSrc.match(/\/plant_images\/(.+)$/i);
-  if (matchLocal && matchLocal[1] && !currentSrc.includes('/storage/v1/object/public/')) {
-    const remoteFallback = `https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/${matchLocal[1]}`;
-    if (e.currentTarget.src !== remoteFallback) {
-      e.currentTarget.src = remoteFallback;
-      return;
-    }
-  }
-
-  const matchRemote = currentSrc.match(/\/storage\/v1\/object\/public\/plant_images\/(.+)$/i);
-  if (matchRemote && matchRemote[1]) {
-    const localFallback = `/plant_images/${matchRemote[1]}`;
-    if (e.currentTarget.src !== window.location.origin + localFallback) {
-      e.currentTarget.src = localFallback;
-      return;
+  const m = currentSrc.match(/\/plant_images\/([^\/]+)\/([^\/]+)\/([^\/]+)$/i);
+  if (m) {
+    const [_, folder, organ, file] = m;
+    const mapped = FOLDER_ALIAS_MAP[folder.toLowerCase().trim()];
+    if (mapped && mapped !== folder) {
+      const fixedSrc = `/plant_images/${encodeURIComponent(mapped)}/${organ.toLowerCase()}/${encodeURIComponent(file)}`;
+      if (e.currentTarget.src !== window.location.origin + fixedSrc) {
+        e.currentTarget.src = fixedSrc;
+        return;
+      }
     }
   }
 }
@@ -124,8 +177,8 @@ export async function fetchAllPlants() {
       if (!error && data && data.length > 0) {
         dbPlants = data.map(mapDbRecordToPlant);
       }
-    } catch (err) {
-      console.error('Error querying Supabase DB:', err);
+    } catch {
+      // Offline fallback: ignore Supabase error
     }
   }
 
@@ -169,8 +222,8 @@ export async function fetchPlantBySlug(slug) {
         plantCache.set(decoded, plant);
         return plant;
       }
-    } catch (err) {
-      console.error('Error querying Supabase DB by slug:', err);
+    } catch {
+      // Offline fallback: ignore Supabase error
     }
   }
 

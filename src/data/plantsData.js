@@ -37,32 +37,162 @@ export const staticPlantCatalog = [
     "fruitingSeason": "May–June, December, January–March",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/Habit/IMG_1151.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/Habit/IMG_1152.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/Habit/IMG_1153.JPG"
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1150.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1151.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1152.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1153.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1154.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1155.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1156.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1157.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1158.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1159.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1160.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1161.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1162.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1163.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1164.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1165.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1166.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1167.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1168.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1169.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1170.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1171.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1172.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1173.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1174.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1175.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1176.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1177.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1178.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1179.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1180.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1181.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1182.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1183.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1184.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1185.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1186.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1187.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_1188.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5254.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5255.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5256.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5257.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5258.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5259.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5260.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5261.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5262.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5263.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5264.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5265.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5266.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5267.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5268.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5269.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5270.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5271.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5272.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5273.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5274.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5275.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5276.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5277.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5278.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5279.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5280.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5281.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5282.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5283.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5284.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5285.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5286.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5287.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5288.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/IMG_5448.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/Slide1.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/Slide2.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/Slide3.JPG",
+        "/plant_images/Brugmansia%20arborea/habit/Slide4.JPG"
       ],
       "stem": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/Stem/IMG_1180.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/Stem/IMG_1181.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/Stem/IMG_1182.JPG"
+        "/plant_images/Brugmansia%20arborea/stem/IMG_1180.JPG",
+        "/plant_images/Brugmansia%20arborea/stem/IMG_1181.JPG",
+        "/plant_images/Brugmansia%20arborea/stem/IMG_1182.JPG",
+        "/plant_images/Brugmansia%20arborea/stem/IMG_1183.JPG",
+        "/plant_images/Brugmansia%20arborea/stem/IMG_1184.JPG",
+        "/plant_images/Brugmansia%20arborea/stem/IMG_1185.JPG",
+        "/plant_images/Brugmansia%20arborea/stem/IMG_1186.JPG",
+        "/plant_images/Brugmansia%20arborea/stem/IMG_1187.JPG",
+        "/plant_images/Brugmansia%20arborea/stem/IMG_1188.JPG"
       ],
       "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/leaf/IMG_1171.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/leaf/IMG_1172.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/leaf/IMG_1173.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/leaf/IMG_1179.JPG"
+        "/plant_images/Brugmansia%20arborea/leaf/IMG_1171.JPG",
+        "/plant_images/Brugmansia%20arborea/leaf/IMG_1172.JPG",
+        "/plant_images/Brugmansia%20arborea/leaf/IMG_1173.JPG",
+        "/plant_images/Brugmansia%20arborea/leaf/IMG_1174.JPG",
+        "/plant_images/Brugmansia%20arborea/leaf/IMG_1175.JPG",
+        "/plant_images/Brugmansia%20arborea/leaf/IMG_1176.JPG",
+        "/plant_images/Brugmansia%20arborea/leaf/IMG_1177.JPG",
+        "/plant_images/Brugmansia%20arborea/leaf/IMG_1178.JPG",
+        "/plant_images/Brugmansia%20arborea/leaf/IMG_1179.JPG"
       ],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1154.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1155.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1159.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1160.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1163.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1167.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1168.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_5267.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_5268.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_5287.JPG"
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1154.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1155.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1156.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1157.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1158.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1159.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1160.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1161.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1162.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1163.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1164.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1165.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1166.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1167.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1168.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1169.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_1170.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5254.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5255.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5256.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5257.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5258.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5259.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5260.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5261.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5262.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5263.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5264.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5265.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5266.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5267.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5268.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5269.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5270.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5271.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5272.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5273.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5274.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5275.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5276.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5277.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5278.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5279.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5280.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5281.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5282.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5283.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5284.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5285.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5286.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5287.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5288.JPG",
+        "/plant_images/Brugmansia%20arborea/flower/IMG_5448.JPG"
       ],
       "fruit": []
     },
@@ -133,32 +263,32 @@ export const staticPlantCatalog = [
     },
     "description": "Large shrubs or small trees, 2–3 m tall. Leaves ovate–lanceolate or elliptic, margins entire or obscurely lobed. Flowers pale yellow or white with greenish nerves, solitary, axillary, up to 30 cm long, 7–8 inches long and about 4 inches wide at mouth. Capsules are broadly ovoid.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/Habit/IMG_1151.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/Habit/IMG_1152.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/Habit/IMG_1153.JPG"
+      "/plant_images/Brugmansia%20arborea/habit/IMG_1151.JPG",
+      "/plant_images/Brugmansia%20arborea/habit/IMG_1152.JPG",
+      "/plant_images/Brugmansia%20arborea/habit/IMG_1153.JPG"
     ],
     "stem_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/Stem/IMG_1180.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/Stem/IMG_1181.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/Stem/IMG_1182.JPG"
+      "/plant_images/Brugmansia%20arborea/stem/IMG_1180.JPG",
+      "/plant_images/Brugmansia%20arborea/stem/IMG_1181.JPG",
+      "/plant_images/Brugmansia%20arborea/stem/IMG_1182.JPG"
     ],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/leaf/IMG_1171.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/leaf/IMG_1172.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/leaf/IMG_1173.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/leaf/IMG_1179.JPG"
+      "/plant_images/Brugmansia%20arborea/leaf/IMG_1171.JPG",
+      "/plant_images/Brugmansia%20arborea/leaf/IMG_1172.JPG",
+      "/plant_images/Brugmansia%20arborea/leaf/IMG_1173.JPG",
+      "/plant_images/Brugmansia%20arborea/leaf/IMG_1179.JPG"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1154.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1155.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1159.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1160.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1163.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1167.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_1168.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_5267.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_5268.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20arborea%20(L.)%20Sweet/flower/IMG_5287.JPG"
+      "/plant_images/Brugmansia%20arborea/flower/IMG_1154.JPG",
+      "/plant_images/Brugmansia%20arborea/flower/IMG_1155.JPG",
+      "/plant_images/Brugmansia%20arborea/flower/IMG_1159.JPG",
+      "/plant_images/Brugmansia%20arborea/flower/IMG_1160.JPG",
+      "/plant_images/Brugmansia%20arborea/flower/IMG_1163.JPG",
+      "/plant_images/Brugmansia%20arborea/flower/IMG_1167.JPG",
+      "/plant_images/Brugmansia%20arborea/flower/IMG_1168.JPG",
+      "/plant_images/Brugmansia%20arborea/flower/IMG_5267.JPG",
+      "/plant_images/Brugmansia%20arborea/flower/IMG_5268.JPG",
+      "/plant_images/Brugmansia%20arborea/flower/IMG_5287.JPG"
     ],
     "fruit_images": []
   },
@@ -188,28 +318,148 @@ export const staticPlantCatalog = [
     "fruitingSeason": "January–March",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/Habit/IMG_6557.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/Habit/IMG_6565.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/Habit/IMG_6567.JPG"
+        "/plant_images/Brugmansia%20suaveolens/habit/brigmansia%20final.jpg",
+        "/plant_images/Brugmansia%20suaveolens/habit/brigmansia.jpg",
+        "/plant_images/Brugmansia%20suaveolens/habit/brugmansia.jpg",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6557.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6559.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6563.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6564.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6565.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6566.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6567.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6570.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6571.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6575.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6576.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6577%20-%20Copy.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6577.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6578.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6579.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_6580.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7005.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7006.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7007.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7008.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7009.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7010.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7011.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7012.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7070.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7071.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7074.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7076.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7077.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7078.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7079.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7080.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7081.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7082.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7516.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7517.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7518.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7519.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7520.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7521.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7522.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7523.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7524.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7525.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7526.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7527.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7528.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7529.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7530.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7531.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7532.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7533.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7534.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7535.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7536.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7537.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7538.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7539.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7541.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7542.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7543.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7544.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7545.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7546.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7547.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7548.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7549.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/IMG_7550.JPG",
+        "/plant_images/Brugmansia%20suaveolens/habit/Slide1.JPG"
       ],
       "stem": [],
       "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/leaf/IMG_6567.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/leaf/IMG_6577.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/leaf/IMG_6579.JPG"
+        "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6566.JPG",
+        "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6567.JPG",
+        "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6570.JPG",
+        "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6571.JPG",
+        "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6575.JPG",
+        "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6576.JPG",
+        "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6577.JPG",
+        "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6578.JPG",
+        "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6579.JPG",
+        "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6580.JPG"
       ],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_6559.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_6564.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7005.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7006.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7071.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7519.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7526.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7531.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7532.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7544.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7547.JPG"
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_6559.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_6563.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_6564.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7005.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7006.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7007.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7008.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7009.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7010.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7011.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7012.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7070.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7071.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7074.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7076.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7077.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7078.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7079.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7080.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7081.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7082.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7516.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7517.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7518.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7519.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7520.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7521.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7522.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7523.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7524.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7525.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7526.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7527.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7528.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7529.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7530.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7531.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7532.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7533.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7534.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7535.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7536.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7537.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7538.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7539.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7541.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7542.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7543.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7544.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7545.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7546.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7547.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7548.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7549.JPG",
+        "/plant_images/Brugmansia%20suaveolens/flower/IMG_7550.JPG"
       ],
       "fruit": []
     },
@@ -277,28 +527,28 @@ export const staticPlantCatalog = [
     },
     "description": "Herbs or shrubs, 1–2 m high. Leaves 19–25 x 7–10 cm, elliptic, glabrous above, hairy beneath, apex acute, base unequal. Flowers pale yellow or white, pink to white; calyx tube 6–11 cm long, angular; corolla c. 27 cm long, tube pubescent, plicate without.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/Habit/IMG_6557.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/Habit/IMG_6565.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/Habit/IMG_6567.JPG"
+      "/plant_images/Brugmansia%20suaveolens/habit/IMG_6557.JPG",
+      "/plant_images/Brugmansia%20suaveolens/habit/IMG_6565.JPG",
+      "/plant_images/Brugmansia%20suaveolens/habit/IMG_6567.JPG"
     ],
     "stem_images": [],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/leaf/IMG_6567.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/leaf/IMG_6577.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/leaf/IMG_6579.JPG"
+      "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6567.JPG",
+      "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6577.JPG",
+      "/plant_images/Brugmansia%20suaveolens/leaf/IMG_6579.JPG"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_6559.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_6564.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7005.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7006.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7071.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7519.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7526.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7531.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7532.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7544.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Brugmansia%20suaveolens%20(Humb.%20%26%20Bonpl.%20ex%20Willd.)%20Sweet/flower/IMG_7547.JPG"
+      "/plant_images/Brugmansia%20suaveolens/flower/IMG_6559.JPG",
+      "/plant_images/Brugmansia%20suaveolens/flower/IMG_6564.JPG",
+      "/plant_images/Brugmansia%20suaveolens/flower/IMG_7005.JPG",
+      "/plant_images/Brugmansia%20suaveolens/flower/IMG_7006.JPG",
+      "/plant_images/Brugmansia%20suaveolens/flower/IMG_7071.JPG",
+      "/plant_images/Brugmansia%20suaveolens/flower/IMG_7519.JPG",
+      "/plant_images/Brugmansia%20suaveolens/flower/IMG_7526.JPG",
+      "/plant_images/Brugmansia%20suaveolens/flower/IMG_7531.JPG",
+      "/plant_images/Brugmansia%20suaveolens/flower/IMG_7532.JPG",
+      "/plant_images/Brugmansia%20suaveolens/flower/IMG_7544.JPG",
+      "/plant_images/Brugmansia%20suaveolens/flower/IMG_7547.JPG"
     ],
     "fruit_images": []
   },
@@ -328,27 +578,46 @@ export const staticPlantCatalog = [
     "fruitingSeason": "April–June",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./Habit/WhatsApp%20Image%202025-07-01%20at%2014.51.01_8c2bf1de%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./Habit/IMG_2457%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./Habit/IMG_4645%20copy.jpg"
+        "/plant_images/Vitex%20leucoxylon/habit/habit.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_0234%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_0240%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_2457%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_4633%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_4640%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_4643%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_4645%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_4648%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_4649%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_4651%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_4657%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_4699%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_5726%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_5729%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_5748%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/IMG_5749%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/Untitled-1.jpg",
+        "/plant_images/Vitex%20leucoxylon/habit/WhatsApp%20Image%202025-07-01%20at%2014.51.01_8c2bf1de%20copy.jpg"
       ],
       "stem": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./Stem/IMG_4657%20copy.jpg"
+        "/plant_images/Vitex%20leucoxylon/stem/IMG_4657%20copy.jpg"
       ],
       "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./leaf/IMG_0234%20copy.jpg"
+        "/plant_images/Vitex%20leucoxylon/leaf/IMG_0234%20copy.jpg"
       ],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./flower/IMG_0240%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./flower/IMG_4633%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./flower/IMG_4640%20copy.jpg"
+        "/plant_images/Vitex%20leucoxylon/flower/edited%20flower.jpg",
+        "/plant_images/Vitex%20leucoxylon/flower/Flower.jpg",
+        "/plant_images/Vitex%20leucoxylon/flower/IMG_0240%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/flower/IMG_4633%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/flower/IMG_4640%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/flower/IMG_4643%20copy.jpg"
       ],
       "fruit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./fruit/WhatsApp%20Image%202025-07-01%20at%2014.51.01_8c2bf1de%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./fruit/IMG_5726%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./fruit/IMG_5729%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./fruit/IMG_5748%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./fruit/IMG_5749%20copy.jpg"
+        "/plant_images/Vitex%20leucoxylon/fruit/fruit%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/fruit/IMG_5726%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/fruit/IMG_5729%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/fruit/IMG_5748%20copy.jpg",
+        "/plant_images/Vitex%20leucoxylon/fruit/IMG_5749%20copy.jpg"
       ]
     },
     "traits": {
@@ -406,27 +675,27 @@ export const staticPlantCatalog = [
     },
     "description": "Deciduous trees, 10–20 m tall; trunk thick, short with smooth, light-colored bark; young shoots pubescent. Leaves 3–5-foliolate; leaflets 5–10 x 2–4 cm, petiolulate, glabrous above, hairy beneath along midrib. Flowers fragrant, white with purple/purplish hairs in axillary lax corymbose cymes. Drupes succulent, obovoid/ovoid, 0.5–1.8 cm across, dark purple when ripe, supported on enlarged flattened persistent calyx.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./Habit/WhatsApp%20Image%202025-07-01%20at%2014.51.01_8c2bf1de%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./Habit/IMG_2457%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./Habit/IMG_4645%20copy.jpg"
+      "/plant_images/Vitex%20leucoxylon/habit/WhatsApp%20Image%202025-07-01%20at%2014.51.01_8c2bf1de%20copy.jpg",
+      "/plant_images/Vitex%20leucoxylon/habit/IMG_2457%20copy.jpg",
+      "/plant_images/Vitex%20leucoxylon/habit/IMG_4645%20copy.jpg"
     ],
     "stem_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./Stem/IMG_4657%20copy.jpg"
+      "/plant_images/Vitex%20leucoxylon/stem/IMG_4657%20copy.jpg"
     ],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./leaf/IMG_0234%20copy.jpg"
+      "/plant_images/Vitex%20leucoxylon/leaf/IMG_0234%20copy.jpg"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./flower/IMG_0240%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./flower/IMG_4633%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./flower/IMG_4640%20copy.jpg"
+      "/plant_images/Vitex%20leucoxylon/flower/IMG_0240%20copy.jpg",
+      "/plant_images/Vitex%20leucoxylon/flower/IMG_4633%20copy.jpg",
+      "/plant_images/Vitex%20leucoxylon/flower/IMG_4640%20copy.jpg"
     ],
     "fruit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./fruit/WhatsApp%20Image%202025-07-01%20at%2014.51.01_8c2bf1de%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./fruit/IMG_5726%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./fruit/IMG_5729%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./fruit/IMG_5748%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20leucoxylon%20L.f./fruit/IMG_5749%20copy.jpg"
+      "/plant_images/Vitex%20leucoxylon/fruit/WhatsApp%20Image%202025-07-01%20at%2014.51.01_8c2bf1de%20copy.jpg",
+      "/plant_images/Vitex%20leucoxylon/fruit/IMG_5726%20copy.jpg",
+      "/plant_images/Vitex%20leucoxylon/fruit/IMG_5729%20copy.jpg",
+      "/plant_images/Vitex%20leucoxylon/fruit/IMG_5748%20copy.jpg",
+      "/plant_images/Vitex%20leucoxylon/fruit/IMG_5749%20copy.jpg"
     ]
   },
   {
@@ -455,30 +724,63 @@ export const staticPlantCatalog = [
     "fruitingSeason": "Throughout the year (Peak: January–June)",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./Habit/IMG_7557%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./Habit/IMG_7566%20copy.jpg"
+        "/plant_images/Vitex%20negundo/habit/1%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/2%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/3%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_0948%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_0948-Recovered.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_1446%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_1448%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_1451%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_1454%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_1457%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_1612%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_1661%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_1775%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_6553%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_6674%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_6675%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_6676%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_6677%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_6680%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_6689%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_7165%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_7175%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_7552%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_7553%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_7557%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_7561%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_7563%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_7566%20copy.jpg",
+        "/plant_images/Vitex%20negundo/habit/IMG_9606%20copy.jpg"
       ],
       "stem": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./Stem/IMG_6674%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./Stem/IMG_6675%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./Stem/IMG_6676%20copy.jpg"
+        "/plant_images/Vitex%20negundo/stem/IMG_6674%20copy.jpg",
+        "/plant_images/Vitex%20negundo/stem/IMG_6675%20copy.jpg",
+        "/plant_images/Vitex%20negundo/stem/IMG_6676%20copy.jpg"
       ],
       "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./leaf/IMG_1454%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./leaf/IMG_1661%20copy.jpg"
+        "/plant_images/Vitex%20negundo/leaf/IMG_1454%20copy.jpg",
+        "/plant_images/Vitex%20negundo/leaf/IMG_1661%20copy.jpg"
       ],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./flower/IMG_1446%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./flower/IMG_1448%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./flower/IMG_1451%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./flower/IMG_1612%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./flower/IMG_7175%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./flower/IMG_9606%20copy.jpg"
+        "/plant_images/Vitex%20negundo/flower/IMG_1446%20copy.jpg",
+        "/plant_images/Vitex%20negundo/flower/IMG_1448%20copy.jpg",
+        "/plant_images/Vitex%20negundo/flower/IMG_1451%20copy.jpg",
+        "/plant_images/Vitex%20negundo/flower/IMG_1457%20copy.jpg",
+        "/plant_images/Vitex%20negundo/flower/IMG_1612%20copy.jpg",
+        "/plant_images/Vitex%20negundo/flower/IMG_1775%20copy.jpg",
+        "/plant_images/Vitex%20negundo/flower/IMG_7165%20copy.jpg",
+        "/plant_images/Vitex%20negundo/flower/IMG_7175%20copy.jpg",
+        "/plant_images/Vitex%20negundo/flower/IMG_9606%20copy.jpg"
       ],
       "fruit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./fruit/IMG_0948%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./fruit/IMG_6677%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./fruit/IMG_6680%20copy.jpg"
+        "/plant_images/Vitex%20negundo/fruit/IMG_0948%20copy.jpg",
+        "/plant_images/Vitex%20negundo/fruit/IMG_0948-Recovered.jpg",
+        "/plant_images/Vitex%20negundo/fruit/IMG_6553%20copy.jpg",
+        "/plant_images/Vitex%20negundo/fruit/IMG_6677%20copy.jpg",
+        "/plant_images/Vitex%20negundo/fruit/IMG_6680%20copy.jpg",
+        "/plant_images/Vitex%20negundo/fruit/IMG_6689%20copy.jpg"
       ]
     },
     "traits": {
@@ -528,30 +830,30 @@ export const staticPlantCatalog = [
     },
     "description": "Erect shrubs or small slender trees, 2–5 m tall; branchlets quadrangular, greyish to white-tomentose. Leaves 3–5-foliolate; leaflets 3–15 x 1–4 cm, ovate-lanceolate to elliptic, acute to acuminate, densely white-tomentose beneath. Flowers bluish-purple to white in terminal compound pyramidal paniculate cymes 15–30 cm long. Drupes globose to subglobose, 0.2–0.5 cm across, purple to black when ripe, enclosed by campanulate fruiting calyx; seeds 2–4 in bony endocarp.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./Habit/IMG_7557%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./Habit/IMG_7566%20copy.jpg"
+      "/plant_images/Vitex%20negundo/habit/IMG_7557%20copy.jpg",
+      "/plant_images/Vitex%20negundo/habit/IMG_7566%20copy.jpg"
     ],
     "stem_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./Stem/IMG_6674%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./Stem/IMG_6675%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./Stem/IMG_6676%20copy.jpg"
+      "/plant_images/Vitex%20negundo/stem/IMG_6674%20copy.jpg",
+      "/plant_images/Vitex%20negundo/stem/IMG_6675%20copy.jpg",
+      "/plant_images/Vitex%20negundo/stem/IMG_6676%20copy.jpg"
     ],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./leaf/IMG_1454%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./leaf/IMG_1661%20copy.jpg"
+      "/plant_images/Vitex%20negundo/leaf/IMG_1454%20copy.jpg",
+      "/plant_images/Vitex%20negundo/leaf/IMG_1661%20copy.jpg"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./flower/IMG_1446%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./flower/IMG_1448%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./flower/IMG_1451%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./flower/IMG_1612%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./flower/IMG_7175%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./flower/IMG_9606%20copy.jpg"
+      "/plant_images/Vitex%20negundo/flower/IMG_1446%20copy.jpg",
+      "/plant_images/Vitex%20negundo/flower/IMG_1448%20copy.jpg",
+      "/plant_images/Vitex%20negundo/flower/IMG_1451%20copy.jpg",
+      "/plant_images/Vitex%20negundo/flower/IMG_1612%20copy.jpg",
+      "/plant_images/Vitex%20negundo/flower/IMG_7175%20copy.jpg",
+      "/plant_images/Vitex%20negundo/flower/IMG_9606%20copy.jpg"
     ],
     "fruit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./fruit/IMG_0948%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./fruit/IMG_6677%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Vitex%20negundo%20L./fruit/IMG_6680%20copy.jpg"
+      "/plant_images/Vitex%20negundo/fruit/IMG_0948%20copy.jpg",
+      "/plant_images/Vitex%20negundo/fruit/IMG_6677%20copy.jpg",
+      "/plant_images/Vitex%20negundo/fruit/IMG_6680%20copy.jpg"
     ]
   },
   {
@@ -580,40 +882,40 @@ export const staticPlantCatalog = [
     "fruitingSeason": "December–May",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Habit/Fig.10.jpg"
+        "/plant_images/Anacardium%20occidentale%20L./Habit/Fig.10.jpg"
       ],
       "stem": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Stem/Fig.1.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Stem/Fig.10.jpg"
+        "/plant_images/Anacardium%20occidentale%20L./Stem/Fig.1.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Stem/Fig.10.jpg"
       ],
       "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Leaf/Fig.9.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Leaf/Fig.11.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Leaf/Fig.21.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Leaf/Fig.22.jpg"
+        "/plant_images/Anacardium%20occidentale%20L./Leaf/Fig.11.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Leaf/Fig.21.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Leaf/Fig.22.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Leaf/Fig.9.jpg"
       ],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.2.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.15.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.16.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.17.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.18.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.19.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.20.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.23.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.24.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.25.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.26.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.27.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.28.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.29.jpg"
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.15.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.16.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.17.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.18.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.19.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.2.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.20.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.23.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.24.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.25.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.26.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.27.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.28.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Flower/Fig.29.jpg"
       ],
       "fruit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.3.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.4.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.5.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.7.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.8.jpg"
+        "/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.3.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.4.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.5.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.7.jpg",
+        "/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.8.jpg"
       ]
     },
     "figures": [
@@ -719,40 +1021,40 @@ export const staticPlantCatalog = [
     },
     "description": "Small evergreen trees, c. 4–8 m tall with a short, thick, crooked trunk and terete glabrous branches. Leaves coriaceous, 4–11 x 2.5–7.0 cm, obovate or elliptic to obovate-oblong, alternate, dorsal and ventral surface glabrous, apex rounded or obtuse-retuse, base cuneate. Flowers yellow with pink stripes, polygamous, pentamerous, borne in terminal compound panicles 15–25 cm long, with sepals, bracts, petals, androecium, and gynoecium. Fruit a kidney-shaped (reniform) nut ca. 2.5 cm long attached to a large, fleshy, pyriform dark-colored/yellow receptacle (cashew apple) 5–6 cm long with stalked reniform seeds.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Habit/Fig.10.jpg"
+      "/plant_images/Anacardium%20occidentale%20L./habit/Fig.10.jpg"
     ],
     "stem_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Stem/Fig.1.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Stem/Fig.10.jpg"
+      "/plant_images/Anacardium%20occidentale%20L./stem/Fig.1.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./stem/Fig.10.jpg"
     ],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Leaf/Fig.9.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Leaf/Fig.11.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Leaf/Fig.21.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Leaf/Fig.22.jpg"
+      "/plant_images/Anacardium%20occidentale%20L./leaf/Fig.9.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./leaf/Fig.11.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./leaf/Fig.21.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./leaf/Fig.22.jpg"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.2.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.15.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.16.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.17.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.18.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.19.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.20.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.23.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.24.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.25.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.26.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.27.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.28.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Flower/Fig.29.jpg"
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.2.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.15.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.16.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.17.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.18.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.19.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.20.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.23.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.24.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.25.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.26.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.27.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.28.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./flower/Fig.29.jpg"
     ],
     "fruit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.3.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.4.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.5.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.7.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Anacardium%20occidentale%20L./Fruit/Fig.8.jpg"
+      "/plant_images/Anacardium%20occidentale%20L./fruit/Fig.3.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./fruit/Fig.4.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./fruit/Fig.5.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./fruit/Fig.7.jpg",
+      "/plant_images/Anacardium%20occidentale%20L./fruit/Fig.8.jpg"
     ]
   },
   {
@@ -777,59 +1079,59 @@ export const staticPlantCatalog = [
     "fruitingSeason": "January–June",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Habit/Fig.1.jpg"
+        "/plant_images/Mangifera%20indica%20L./Habit/Fig.1.jpg"
       ],
       "stem": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Stem/Fig.1.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Stem/Fig.2.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Stem/Fig.3.jpg"
+        "/plant_images/Mangifera%20indica%20L./Stem/Fig.1.jpg",
+        "/plant_images/Mangifera%20indica%20L./Stem/Fig.2.jpg",
+        "/plant_images/Mangifera%20indica%20L./Stem/Fig.3.jpg"
       ],
       "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.4.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.5.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.7.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.8.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.9.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.10.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.11.jpg"
+        "/plant_images/Mangifera%20indica%20L./Leaf/Fig.10.jpg",
+        "/plant_images/Mangifera%20indica%20L./Leaf/Fig.11.jpg",
+        "/plant_images/Mangifera%20indica%20L./Leaf/Fig.4.jpg",
+        "/plant_images/Mangifera%20indica%20L./Leaf/Fig.5.jpg",
+        "/plant_images/Mangifera%20indica%20L./Leaf/Fig.7.jpg",
+        "/plant_images/Mangifera%20indica%20L./Leaf/Fig.8.jpg",
+        "/plant_images/Mangifera%20indica%20L./Leaf/Fig.9.jpg"
       ],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.12.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.13.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.14.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.15.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.16.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.17.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.18.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.19.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.20.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.21.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.22.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.23.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.24.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.25.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.26.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.27.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.28.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.29.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.30.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.31.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.32.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.33.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.34.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.35.jpg"
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.12.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.13.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.14.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.15.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.16.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.17.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.18.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.19.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.20.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.21.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.22.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.23.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.24.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.25.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.26.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.27.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.28.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.29.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.30.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.31.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.32.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.33.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.34.jpg",
+        "/plant_images/Mangifera%20indica%20L./flower/Fig.35.jpg"
       ],
       "fruit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.36.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.37.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.38.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.39.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.40.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.41.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.42.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.43.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.44.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.45.jpg"
+        "/plant_images/Mangifera%20indica%20L./fruit/Fig.36.jpg",
+        "/plant_images/Mangifera%20indica%20L./fruit/Fig.37.jpg",
+        "/plant_images/Mangifera%20indica%20L./fruit/Fig.38.jpg",
+        "/plant_images/Mangifera%20indica%20L./fruit/Fig.39.jpg",
+        "/plant_images/Mangifera%20indica%20L./fruit/Fig.40.jpg",
+        "/plant_images/Mangifera%20indica%20L./fruit/Fig.41.jpg",
+        "/plant_images/Mangifera%20indica%20L./fruit/Fig.42.jpg",
+        "/plant_images/Mangifera%20indica%20L./fruit/Fig.43.jpg",
+        "/plant_images/Mangifera%20indica%20L./fruit/Fig.44.jpg",
+        "/plant_images/Mangifera%20indica%20L./fruit/Fig.45.jpg"
       ]
     },
     "traits": {
@@ -988,59 +1290,59 @@ export const staticPlantCatalog = [
     },
     "description": "Tall, evergreen trees with dense crown of spreading branches; young parts pubescent. Leaves oblong-lanceolate, 8-20 x 4-6 cm, petiolate, coriaceous, glabrous, purplish green when young and dark green above, paler beneath when old. Inflorescence of large pubescent terminal panicles. Flowers small 0.5 cm across, off-white, odorous, polygamous, with 5 petals having 3 strong orange-colored ridges on the inner face and 1 fertile stamen upon a fleshy 5-lobed disk. Drupes 6-20 cm long, obliquely pyriform or obovoid, green when raw and yellow when ripe with a compressed fibrous hard stone.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Habit/Fig.1.jpg"
+      "/plant_images/Mangifera%20indica%20L./habit/Fig.1.jpg"
     ],
     "stem_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Stem/Fig.1.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Stem/Fig.2.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Stem/Fig.3.jpg"
+      "/plant_images/Mangifera%20indica%20L./stem/Fig.1.jpg",
+      "/plant_images/Mangifera%20indica%20L./stem/Fig.2.jpg",
+      "/plant_images/Mangifera%20indica%20L./stem/Fig.3.jpg"
     ],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.4.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.5.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.7.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.8.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.9.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.10.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./Leaf/Fig.11.jpg"
+      "/plant_images/Mangifera%20indica%20L./leaf/Fig.4.jpg",
+      "/plant_images/Mangifera%20indica%20L./leaf/Fig.5.jpg",
+      "/plant_images/Mangifera%20indica%20L./leaf/Fig.7.jpg",
+      "/plant_images/Mangifera%20indica%20L./leaf/Fig.8.jpg",
+      "/plant_images/Mangifera%20indica%20L./leaf/Fig.9.jpg",
+      "/plant_images/Mangifera%20indica%20L./leaf/Fig.10.jpg",
+      "/plant_images/Mangifera%20indica%20L./leaf/Fig.11.jpg"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.12.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.13.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.14.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.15.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.16.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.17.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.18.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.19.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.20.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.21.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.22.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.23.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.24.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.25.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.26.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.27.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.28.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.29.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.30.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.31.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.32.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.33.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.34.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./flower/Fig.35.jpg"
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.12.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.13.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.14.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.15.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.16.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.17.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.18.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.19.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.20.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.21.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.22.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.23.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.24.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.25.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.26.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.27.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.28.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.29.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.30.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.31.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.32.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.33.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.34.jpg",
+      "/plant_images/Mangifera%20indica%20L./flower/Fig.35.jpg"
     ],
     "fruit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.36.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.37.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.38.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.39.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.40.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.41.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.42.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.43.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.44.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Mangifera%20indica%20L./fruit/Fig.45.jpg"
+      "/plant_images/Mangifera%20indica%20L./fruit/Fig.36.jpg",
+      "/plant_images/Mangifera%20indica%20L./fruit/Fig.37.jpg",
+      "/plant_images/Mangifera%20indica%20L./fruit/Fig.38.jpg",
+      "/plant_images/Mangifera%20indica%20L./fruit/Fig.39.jpg",
+      "/plant_images/Mangifera%20indica%20L./fruit/Fig.40.jpg",
+      "/plant_images/Mangifera%20indica%20L./fruit/Fig.41.jpg",
+      "/plant_images/Mangifera%20indica%20L./fruit/Fig.42.jpg",
+      "/plant_images/Mangifera%20indica%20L./fruit/Fig.43.jpg",
+      "/plant_images/Mangifera%20indica%20L./fruit/Fig.44.jpg",
+      "/plant_images/Mangifera%20indica%20L./fruit/Fig.45.jpg"
     ],
     "figures": [
       {
@@ -1130,35 +1432,55 @@ export const staticPlantCatalog = [
     "fruitingSeason": "September–December",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Habit/IMG_2566%20copy.jpg"
+        "/plant_images/Alstonia%20macrophylla/habit/1%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/2%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_0280%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_0284.JPG",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_0560%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_0565%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_0580%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_0598%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_0607%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_0612%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_0636%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_2442%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_2444%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_2496%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_2504%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_2508%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_2511%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_2512%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_2566%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_2571%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/habit/IMG_3175%20copy.jpg"
       ],
       "stem": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Stem/IMG_2442%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Stem/IMG_2444%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Stem/IMG_2511%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Stem/IMG_2512%20copy.jpg"
+        "/plant_images/Alstonia%20macrophylla/stem/IMG_2442%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/stem/IMG_2444%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/stem/IMG_2511%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/stem/IMG_2512%20copy.jpg"
       ],
       "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/IMG_0560%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/IMG_0636%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/dfglk%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/fyuifuyiuyi%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/fyuifyuifyuifyui%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/hflg%3B%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/xfgjxfjxfj%20copy.jpg"
+        "/plant_images/Alstonia%20macrophylla/leaf/dfglk%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/leaf/fyuifuyiuyi%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/leaf/fyuifyuifyuifyui%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/leaf/hflg%3B%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/leaf/IMG_0560%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/leaf/IMG_0636%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/leaf/xfgjxfjxfj%20copy.jpg"
       ],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/Image022%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/Image026%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/Image028%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/IMG_0580%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/IMG_0598%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/IMG_0607%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/gdgsdfgag%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/IMG_2496%20copy.jpg"
+        "/plant_images/Alstonia%20macrophylla/flower/gdgsdfgag%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/flower/Image022%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/flower/Image026%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/flower/Image028%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/flower/IMG_0580%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/flower/IMG_0598%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/flower/IMG_0607%20copy.jpg",
+        "/plant_images/Alstonia%20macrophylla/flower/IMG_2496%20copy.jpg"
       ],
       "fruit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Fruit/IMG_2571%20copy.jpg"
+        "/plant_images/Alstonia%20macrophylla/fruit/IMG_2571%20copy.jpg"
       ]
     },
     "traits": {
@@ -1285,35 +1607,35 @@ export const staticPlantCatalog = [
     },
     "description": "Evergreen, glabrous trees up to 6–10 m high with scanty latex and slender branches with grey bark. Leaves simple, in whorls of 3–4 crowded at branch tips, 15–30 x 3–6 cm, oblanceolate to oblong or elliptic-lanceolate, upper surface glabrous and shining, lower surface paler and softly pubescent on nerves. Inflorescence subterminal corymbose cymes with angular peduncles. Flowers white, actinomorphic, bisexual, salver-shaped, corolla-tube 0.5–0.6 cm long, lobes hairy at throat. Fruit linear pendulous follicles 20–50 cm long, glabrous and narrowly winged on one suture, containing oblong brown tomentose seeds with long brown hairs.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Habit/IMG_2566%20copy.jpg"
+      "/plant_images/Alstonia%20macrophylla/habit/IMG_2566%20copy.jpg"
     ],
     "stem_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Stem/IMG_2442%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Stem/IMG_2444%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Stem/IMG_2511%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Stem/IMG_2512%20copy.jpg"
+      "/plant_images/Alstonia%20macrophylla/stem/IMG_2442%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/stem/IMG_2444%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/stem/IMG_2511%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/stem/IMG_2512%20copy.jpg"
     ],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/IMG_0560%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/IMG_0636%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/dfglk%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/fyuifuyiuyi%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/fyuifyuifyuifyui%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/hflg%3B%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Leaf/xfgjxfjxfj%20copy.jpg"
+      "/plant_images/Alstonia%20macrophylla/leaf/IMG_0560%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/leaf/IMG_0636%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/leaf/dfglk%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/leaf/fyuifuyiuyi%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/leaf/fyuifyuifyuifyui%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/leaf/hflg%3B%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/leaf/xfgjxfjxfj%20copy.jpg"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/Image022%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/Image026%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/Image028%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/IMG_0580%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/IMG_0598%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/IMG_0607%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/gdgsdfgag%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Flower/IMG_2496%20copy.jpg"
+      "/plant_images/Alstonia%20macrophylla/flower/Image022%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/flower/Image026%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/flower/Image028%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/flower/IMG_0580%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/flower/IMG_0598%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/flower/IMG_0607%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/flower/gdgsdfgag%20copy.jpg",
+      "/plant_images/Alstonia%20macrophylla/flower/IMG_2496%20copy.jpg"
     ],
     "fruit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20macrophylla%20Wall.%20ex%20G.Don/Fruit/IMG_2571%20copy.jpg"
+      "/plant_images/Alstonia%20macrophylla/fruit/IMG_2571%20copy.jpg"
     ]
   },
   {
@@ -1342,33 +1664,61 @@ export const staticPlantCatalog = [
     "fruitingSeason": "December–March",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Habit/IMG_1393.JPG",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Habit/IMG_1397%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Habit/IMG_6665%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Habit/IMG_6677%20copy.jpg"
+        "/plant_images/Alstonia%20scholaris/habit/IMG_1393.JPG",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_1397%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_5898%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_5898.JPG",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_5921%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_5925%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_5945%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_5946%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_5947%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_5956%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6661%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6665%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6673%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6677%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6684%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6687%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6688%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6690%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6691%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6696%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6697%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6902%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_6909%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_8517%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_8518%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_8524%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_8526%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_8529%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/IMG_8530%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/Untitled-1%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/Untitled-2%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/habit/Untitled-3%20copy.jpg"
       ],
       "stem": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Stem/IMG_6687%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Stem/IMG_6688%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Stem/IMG_8524%20copy.jpg"
+        "/plant_images/Alstonia%20scholaris/stem/IMG_6687%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/stem/IMG_6688%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/stem/IMG_8524%20copy.jpg"
       ],
       "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Leaf/IMG_8518%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Leaf/IMG_8526%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Leaf/IMG_8529%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Leaf/IMG_8530%20copy.jpg"
+        "/plant_images/Alstonia%20scholaris/leaf/IMG_8518%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/leaf/IMG_8526%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/leaf/IMG_8529%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/leaf/IMG_8530%20copy.jpg"
       ],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Flower/IMG_5921%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Flower/IMG_5945%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Flower/IMG_5946%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Flower/IMG_5956%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Flower/IMG_6696%20copy.jpg"
+        "/plant_images/Alstonia%20scholaris/flower/IMG_5921%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/flower/IMG_5945%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/flower/IMG_5946%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/flower/IMG_5956%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/flower/IMG_6696%20copy.jpg"
       ],
       "fruit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Fruit/IMG_6673%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Fruit/IMG_6902%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Fruit/IMG_6909%20copy.jpg"
+        "/plant_images/Alstonia%20scholaris/fruit/IMG_6673%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/fruit/IMG_6902%20copy.jpg",
+        "/plant_images/Alstonia%20scholaris/fruit/IMG_6909%20copy.jpg"
       ]
     },
     "traits": {
@@ -1515,33 +1865,33 @@ export const staticPlantCatalog = [
     },
     "description": "Large, evergreen trees 13–20 m tall with a buttressed trunk, whorled branches, grey rough bark, and bitter milky juice. Leaves simple, arranged in whorls of 4–7, 5–15 x 2.5–6 cm, obovate to oblanceolate, dark green glossy above and pale whitish beneath with 30–60 pairs of horizontal lateral nerves. Inflorescence terminal, compact, strongly fragrant umbellately branched cymes. Flowers greenish-white or creamy-white, small, 4–5 mm long, with villous corolla throat. Fruit pendulous, slender, cylindric follicles 20–50 cm long in clusters, containing flattened oblong seeds 6–8 mm long with tufts of brown hairs at both ends.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Habit/IMG_1393.JPG",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Habit/IMG_1397%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Habit/IMG_6665%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Habit/IMG_6677%20copy.jpg"
+      "/plant_images/Alstonia%20scholaris/habit/IMG_1393.JPG",
+      "/plant_images/Alstonia%20scholaris/habit/IMG_1397%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/habit/IMG_6665%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/habit/IMG_6677%20copy.jpg"
     ],
     "stem_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Stem/IMG_6687%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Stem/IMG_6688%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Stem/IMG_8524%20copy.jpg"
+      "/plant_images/Alstonia%20scholaris/stem/IMG_6687%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/stem/IMG_6688%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/stem/IMG_8524%20copy.jpg"
     ],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Leaf/IMG_8518%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Leaf/IMG_8526%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Leaf/IMG_8529%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Leaf/IMG_8530%20copy.jpg"
+      "/plant_images/Alstonia%20scholaris/leaf/IMG_8518%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/leaf/IMG_8526%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/leaf/IMG_8529%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/leaf/IMG_8530%20copy.jpg"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Flower/IMG_5921%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Flower/IMG_5945%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Flower/IMG_5946%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Flower/IMG_5956%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Flower/IMG_6696%20copy.jpg"
+      "/plant_images/Alstonia%20scholaris/flower/IMG_5921%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/flower/IMG_5945%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/flower/IMG_5946%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/flower/IMG_5956%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/flower/IMG_6696%20copy.jpg"
     ],
     "fruit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Fruit/IMG_6673%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Fruit/IMG_6902%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Alstonia%20scholaris%20(L.)%20R.Br./Fruit/IMG_6909%20copy.jpg"
+      "/plant_images/Alstonia%20scholaris/fruit/IMG_6673%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/fruit/IMG_6902%20copy.jpg",
+      "/plant_images/Alstonia%20scholaris/fruit/IMG_6909%20copy.jpg"
     ]
   },
   {
@@ -1566,48 +1916,62 @@ export const staticPlantCatalog = [
     "fruitingSeason": "November–January",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/habit/habit%20copy.jpg"
+        "/plant_images/Convolvulaceae%20cairica/habit/corolla%20back%20side%201%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/Corolla%20backside%20%202%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/Corolla%20front%20side%20black%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/Corolla%20front%20side%20white%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/g.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/habit%201%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/habit%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/Habit%20edited.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/IMG_1780%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/IMG_1781%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/IMG_1787%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/IMG_1789%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/IMG_1791%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/IMG_1793%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/IMG_5377%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/pseudostipule%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/habit/stages.jpg"
       ],
       "stem": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/stem/stem%201%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/stem/stem%202%20copy.jpg"
+        "/plant_images/Convolvulaceae%20cairica/stem/stem%201%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/stem/stem%202%20copy.jpg"
       ],
       "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/leaf/Leaf%20dorsal%20black%201%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/leaf/Leaf%20dorsal%20white%201%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/leaf/Leaf%20dorsal%20white%201.%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/leaf/Leaf%20apex%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/leaf/leaf%20lobes%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/leaf/Leaf%20v%20copy.jpg"
+        "/plant_images/Convolvulaceae%20cairica/leaf/Leaf%20apex%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/leaf/Leaf%20dorsal%20black%201%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/leaf/Leaf%20dorsal%20white%201%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/leaf/Leaf%20dorsal%20white%201.%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/leaf/leaf%20lobes%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/leaf/Leaf%20v%20copy.jpg"
       ],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/bract%201.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/corolla%20back%20side%201%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/androecium2.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/Corolla%20backside%20%202%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/dessected%20flower%20black%202%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/androecium.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/anther.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/bract.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/bracteole.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/calyx.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/Corolla%20front%20side%20black%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/Corolla%20front%20side%20white%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/Dessected%20flower%20black%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/flower%20front%20view%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/flowers%20twig%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/nectarines.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/pseudostipule%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/sepal.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/stigma.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/IMG_5377%20copy.jpg"
+        "/plant_images/Convolvulaceae%20cairica/flower/corolla%20back%20side%201%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/Corolla%20backside%20%202%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/Corolla%20front%20side%20black%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/Corolla%20front%20side%20white%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/dessected%20flower%20black%202%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/Dessected%20flower%20black%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/dessected%20flower%20white%201%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/Dessected%20flower%20white%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/flower%20front%20view%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/flower%20side%20view%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/flower-%20edited.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/flower-Recovered%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/flower.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/flowers%20twig%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/IMG_5377%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/flower/pseudostipule%20copy.jpg"
       ],
       "fruit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/fruit/IMG_1780%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/fruit/IMG_1781%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/fruit/IMG_1787%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/fruit/IMG_1791%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/fruit/IMG_1793%20copy.jpg"
+        "/plant_images/Convolvulaceae%20cairica/fruit/Fruit%20seed%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/fruit/IMG_1780%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/fruit/IMG_1781%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/fruit/IMG_1787%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/fruit/IMG_1789%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/fruit/IMG_1791%20copy.jpg",
+        "/plant_images/Convolvulaceae%20cairica/fruit/IMG_1793%20copy.jpg"
       ]
     },
     "traits": {
@@ -1764,48 +2128,48 @@ export const staticPlantCatalog = [
     },
     "description": "Perennial or annual glabrous twining herbs with tuberous roots and slender, trailing, semi-woody stems often rough with lenticels. Leaves simple, alternate, 3–10 cm long and broad, ovate-orbicular in outline, cordate at base, palmately 5–7 lobed with pseudo-stipules at base. Inflorescence axillary 1–few flowered cymes with angular peduncles. Flowers blue, purple or pale pink, large, 4–6 cm long, funnel-shaped. Fruit a subglobose 2-celled 4-valved capsule 10–12 mm in diameter containing 2–4 ovoid grey tomentose seeds 4–6 mm long.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/habit/habit%20copy.jpg"
+      "/plant_images/Convolvulaceae%20cairica/habit/habit%20copy.jpg"
     ],
     "stem_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/stem/stem%201%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/stem/stem%202%20copy.jpg"
+      "/plant_images/Convolvulaceae%20cairica/stem/stem%201%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/stem/stem%202%20copy.jpg"
     ],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/leaf/Leaf%20dorsal%20black%201%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/leaf/Leaf%20dorsal%20white%201%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/leaf/Leaf%20dorsal%20white%201.%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/leaf/Leaf%20apex%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/leaf/leaf%20lobes%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/leaf/Leaf%20v%20copy.jpg"
+      "/plant_images/Convolvulaceae%20cairica/leaf/Leaf%20dorsal%20black%201%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/leaf/Leaf%20dorsal%20white%201%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/leaf/Leaf%20dorsal%20white%201.%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/leaf/Leaf%20apex%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/leaf/leaf%20lobes%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/leaf/Leaf%20v%20copy.jpg"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/bract%201.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/corolla%20back%20side%201%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/androecium2.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/Corolla%20backside%20%202%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/dessected%20flower%20black%202%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/androecium.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/anther.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/bract.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/bracteole.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/calyx.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/Corolla%20front%20side%20black%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/Corolla%20front%20side%20white%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/Dessected%20flower%20black%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/flower%20front%20view%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/flowers%20twig%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/nectarines.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/pseudostipule%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/sepal.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/stigma.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/flower/IMG_5377%20copy.jpg"
+      "/plant_images/Convolvulaceae%20cairica/flower/bract%201.tif",
+      "/plant_images/Convolvulaceae%20cairica/flower/corolla%20back%20side%201%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/flower/androecium2.tif",
+      "/plant_images/Convolvulaceae%20cairica/flower/Corolla%20backside%20%202%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/flower/dessected%20flower%20black%202%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/flower/androecium.tif",
+      "/plant_images/Convolvulaceae%20cairica/flower/anther.tif",
+      "/plant_images/Convolvulaceae%20cairica/flower/bract.tif",
+      "/plant_images/Convolvulaceae%20cairica/flower/bracteole.tif",
+      "/plant_images/Convolvulaceae%20cairica/flower/calyx.tif",
+      "/plant_images/Convolvulaceae%20cairica/flower/Corolla%20front%20side%20black%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/flower/Corolla%20front%20side%20white%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/flower/Dessected%20flower%20black%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/flower/flower%20front%20view%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/flower/flowers%20twig%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/flower/nectarines.tif",
+      "/plant_images/Convolvulaceae%20cairica/flower/pseudostipule%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/flower/sepal.tif",
+      "/plant_images/Convolvulaceae%20cairica/flower/stigma.tif",
+      "/plant_images/Convolvulaceae%20cairica/flower/IMG_5377%20copy.jpg"
     ],
     "fruit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/fruit/IMG_1780%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/fruit/IMG_1781%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/fruit/IMG_1787%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/fruit/IMG_1791%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20cairica%20(L.)%20Sweet/fruit/IMG_1793%20copy.jpg"
+      "/plant_images/Convolvulaceae%20cairica/fruit/IMG_1780%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/fruit/IMG_1781%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/fruit/IMG_1787%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/fruit/IMG_1791%20copy.jpg",
+      "/plant_images/Convolvulaceae%20cairica/fruit/IMG_1793%20copy.jpg"
     ]
   },
   {
@@ -1842,40 +2206,77 @@ export const staticPlantCatalog = [
     "fruitingSeason": "August–March",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Habit/DSC03184%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Habit/DSC03185%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Habit/DSC03187%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Habit/DSC03190%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Habit/IMG_3528%20copy.jpg"
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03172%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03175%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03178%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03180%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03181%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03182%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03184%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03185%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03187%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03190%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03193%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03194%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03195%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03198%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03204%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03205%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03206%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03210%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03213%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03217%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03269%20copy%20-%20Copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03269%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03272%20copy%20-%20Copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03272%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03273%20copy%20-%20Copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03273%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03278%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03279%20copy%20-%20Copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/DSC03279%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/IMG_3509%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/IMG_3510%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/IMG_3513%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/IMG_3516%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/IMG_3517%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/IMG_3521%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/IMG_3523%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/IMG_3524%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/IMG_3528%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/IMG_3531%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/Untitled-%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/Untitled-1%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/habit/Untitled-2%20copy.jpg"
       ],
       "stem": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Stem/DSC03278%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Stem/DSC03279%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Stem/IMG_3513%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Stem/IMG_3524%20copy.jpg"
+        "/plant_images/Convolvulaceae%20muricata/stem/DSC03278%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/stem/DSC03279%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/stem/IMG_3513%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/stem/IMG_3524%20copy.jpg"
       ],
       "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Leaf/DSC03190%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Leaf/DSC03213%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Leaf/DSC03217%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Leaf/IMG_3517%20copy.jpg"
+        "/plant_images/Convolvulaceae%20muricata/leaf/DSC03190%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/leaf/DSC03213%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/leaf/DSC03217%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/leaf/IMG_3517%20copy.jpg"
       ],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03172%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03175%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03181%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03182%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03193%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03195%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03198%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03205%20copy.jpg"
+        "/plant_images/Convolvulaceae%20muricata/flower/DSC03172%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/flower/DSC03175%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/flower/DSC03181%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/flower/DSC03182%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/flower/DSC03193%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/flower/DSC03195%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/flower/DSC03198%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/flower/DSC03205%20copy.jpg"
       ],
       "fruit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Fruit/DSC03269%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Fruit/DSC03272%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Fruit/DSC03273%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Fruit/IMG_3510%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Fruit/IMG_3516%20copy.jpg"
+        "/plant_images/Convolvulaceae%20muricata/fruit/DSC03269%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/fruit/DSC03272%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/fruit/DSC03273%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/fruit/IMG_3510%20copy.jpg",
+        "/plant_images/Convolvulaceae%20muricata/fruit/IMG_3516%20copy.jpg"
       ]
     },
     "traits": {
@@ -2016,40 +2417,40 @@ export const staticPlantCatalog = [
     },
     "description": "Large annual twiners with a white milky juice and herbaceous, terete or angular muricated stems. Leaves simple, alternate, 7–18 x 6.5–15 cm, orbicular or broadly ovate, cordate at base with rounded lobes, apex acuminate with a mucronulate column. Inflorescence axillary 1–5 flowered cymes with muricated peduncles. Flowers rose-purple or pale blue/white, 5–8 cm long, funnel-to-salver shaped with a narrow cylindric tube 3–5 cm long hairy within, stamens exserted. Fruit an ovoid or globose apiculate 2-celled 4-valved capsule 18–20 mm long containing 4 smooth black or brown seeds 9–10 mm long.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Habit/DSC03184%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Habit/DSC03185%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Habit/DSC03187%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Habit/DSC03190%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Habit/IMG_3528%20copy.jpg"
+      "/plant_images/Convolvulaceae%20muricata/habit/DSC03184%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/habit/DSC03185%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/habit/DSC03187%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/habit/DSC03190%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/habit/IMG_3528%20copy.jpg"
     ],
     "stem_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Stem/DSC03278%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Stem/DSC03279%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Stem/IMG_3513%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Stem/IMG_3524%20copy.jpg"
+      "/plant_images/Convolvulaceae%20muricata/stem/DSC03278%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/stem/DSC03279%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/stem/IMG_3513%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/stem/IMG_3524%20copy.jpg"
     ],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Leaf/DSC03190%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Leaf/DSC03213%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Leaf/DSC03217%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Leaf/IMG_3517%20copy.jpg"
+      "/plant_images/Convolvulaceae%20muricata/leaf/DSC03190%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/leaf/DSC03213%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/leaf/DSC03217%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/leaf/IMG_3517%20copy.jpg"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03172%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03175%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03181%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03182%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03193%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03195%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03198%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Flower/DSC03205%20copy.jpg"
+      "/plant_images/Convolvulaceae%20muricata/flower/DSC03172%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/flower/DSC03175%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/flower/DSC03181%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/flower/DSC03182%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/flower/DSC03193%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/flower/DSC03195%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/flower/DSC03198%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/flower/DSC03205%20copy.jpg"
     ],
     "fruit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Fruit/DSC03269%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Fruit/DSC03272%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Fruit/DSC03273%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Fruit/IMG_3510%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Ipomoea%20muricata%20(L.)%20Jacq./Fruit/IMG_3516%20copy.jpg"
+      "/plant_images/Convolvulaceae%20muricata/fruit/DSC03269%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/fruit/DSC03272%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/fruit/DSC03273%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/fruit/IMG_3510%20copy.jpg",
+      "/plant_images/Convolvulaceae%20muricata/fruit/IMG_3516%20copy.jpg"
     ]
   },
   {
@@ -2078,39 +2479,60 @@ export const staticPlantCatalog = [
     "fruitingSeason": "April–October",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Habit/IMG_0190%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Habit/IMG_0190-Recovered.jpg"
+        "/plant_images/Cassia%20Fistula/habit/IMG_0190%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0190-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0195-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0207-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0209-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0214-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0260-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0267-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0272-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0274-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0281-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0283-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0286-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0287-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0290-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_0292-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_2897%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_2916%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_2922%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_2924%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_2927%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_4517-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/habit/IMG_5977%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/habit/Untitled-1%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/habit/Untitled-2%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/habit/Untitled-3%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/habit/Untitled-4%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/habit/Untitled-4.jpg"
       ],
       "stem": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Stem/IMG_0207-Recovered.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Stem/IMG_0209-Recovered.jpg"
+        "/plant_images/Cassia%20Fistula/stem/IMG_0207-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/stem/IMG_0209-Recovered.jpg"
       ],
       "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/IMG_0267-Recovered.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/IMG_0292-Recovered.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/Image1522%20copy.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/Image1523%20copy.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/Image1525%20copy.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/Image1526%20copy.tif",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/Image1527%20copy.tif"
+        "/plant_images/Cassia%20Fistula/leaf/IMG_0267-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/leaf/IMG_0292-Recovered.jpg"
       ],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0214-Recovered.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0260-Recovered.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0272-Recovered.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0274-Recovered.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0281-Recovered.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0283-Recovered.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0286-Recovered.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0287-Recovered.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0290-Recovered.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_4517-Recovered.jpg"
+        "/plant_images/Cassia%20Fistula/flower/IMG_0214-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/flower/IMG_0260-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/flower/IMG_0272-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/flower/IMG_0274-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/flower/IMG_0281-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/flower/IMG_0283-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/flower/IMG_0286-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/flower/IMG_0287-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/flower/IMG_0290-Recovered.jpg",
+        "/plant_images/Cassia%20Fistula/flower/IMG_4517-Recovered.jpg"
       ],
       "fruit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Fruit/IMG_2897%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Fruit/IMG_2922%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Fruit/IMG_2924%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Fruit/IMG_2927%20copy.jpg"
+        "/plant_images/Cassia%20Fistula/fruit/IMG_2897%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/fruit/IMG_2922%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/fruit/IMG_2924%20copy.jpg",
+        "/plant_images/Cassia%20Fistula/fruit/IMG_2927%20copy.jpg"
       ]
     },
     "traits": {
@@ -2266,39 +2688,39 @@ export const staticPlantCatalog = [
     },
     "description": "Deciduous, moderate-sized trees 5–10 m tall with smooth pale-grey bark when young, becoming rough and dark-brown in age. Leaves compound, alternate, 15–30 cm long with 4–8 pairs of opposite ovate leaflets 5–12.5 x 2.9–7.5 cm, bright-green above and paler pubescent beneath. Inflorescence axillary, long lax drooping racemes 20–40 cm long. Flowers bright yellow, zygomorphic, 2.5–3.5 cm across, with 10 stamens (3 longest with curved filaments dehiscing by longitudinal slits, 4 lateral with short straight filaments opening by pores, 3 smaller indehiscent). Fruit a pendulous cylindric indehiscent black pod 30–60 cm long containing 40–100 polished dark-brown oblong seeds embedded in sweetish dark pulp.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Habit/IMG_0190%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Habit/IMG_0190-Recovered.jpg"
+      "/plant_images/Cassia%20Fistula/habit/IMG_0190%20copy.jpg",
+      "/plant_images/Cassia%20Fistula/habit/IMG_0190-Recovered.jpg"
     ],
     "stem_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Stem/IMG_0207-Recovered.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Stem/IMG_0209-Recovered.jpg"
+      "/plant_images/Cassia%20Fistula/stem/IMG_0207-Recovered.jpg",
+      "/plant_images/Cassia%20Fistula/stem/IMG_0209-Recovered.jpg"
     ],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/IMG_0267-Recovered.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/IMG_0292-Recovered.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/Image1522%20copy.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/Image1523%20copy.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/Image1525%20copy.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/Image1526%20copy.tif",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Leaf/Image1527%20copy.tif"
+      "/plant_images/Cassia%20Fistula/leaf/IMG_0267-Recovered.jpg",
+      "/plant_images/Cassia%20Fistula/leaf/IMG_0292-Recovered.jpg",
+      "/plant_images/Cassia%20Fistula/leaf/Image1522%20copy.tif",
+      "/plant_images/Cassia%20Fistula/leaf/Image1523%20copy.tif",
+      "/plant_images/Cassia%20Fistula/leaf/Image1525%20copy.tif",
+      "/plant_images/Cassia%20Fistula/leaf/Image1526%20copy.tif",
+      "/plant_images/Cassia%20Fistula/leaf/Image1527%20copy.tif"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0214-Recovered.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0260-Recovered.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0272-Recovered.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0274-Recovered.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0281-Recovered.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0283-Recovered.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0286-Recovered.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0287-Recovered.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_0290-Recovered.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Flower/IMG_4517-Recovered.jpg"
+      "/plant_images/Cassia%20Fistula/flower/IMG_0214-Recovered.jpg",
+      "/plant_images/Cassia%20Fistula/flower/IMG_0260-Recovered.jpg",
+      "/plant_images/Cassia%20Fistula/flower/IMG_0272-Recovered.jpg",
+      "/plant_images/Cassia%20Fistula/flower/IMG_0274-Recovered.jpg",
+      "/plant_images/Cassia%20Fistula/flower/IMG_0281-Recovered.jpg",
+      "/plant_images/Cassia%20Fistula/flower/IMG_0283-Recovered.jpg",
+      "/plant_images/Cassia%20Fistula/flower/IMG_0286-Recovered.jpg",
+      "/plant_images/Cassia%20Fistula/flower/IMG_0287-Recovered.jpg",
+      "/plant_images/Cassia%20Fistula/flower/IMG_0290-Recovered.jpg",
+      "/plant_images/Cassia%20Fistula/flower/IMG_4517-Recovered.jpg"
     ],
     "fruit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Fruit/IMG_2897%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Fruit/IMG_2922%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Fruit/IMG_2924%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Cassia%20fistula%20L./Fruit/IMG_2927%20copy.jpg"
+      "/plant_images/Cassia%20Fistula/fruit/IMG_2897%20copy.jpg",
+      "/plant_images/Cassia%20Fistula/fruit/IMG_2922%20copy.jpg",
+      "/plant_images/Cassia%20Fistula/fruit/IMG_2924%20copy.jpg",
+      "/plant_images/Cassia%20Fistula/fruit/IMG_2927%20copy.jpg"
     ]
   },
   {
@@ -2326,16 +2748,66 @@ export const staticPlantCatalog = [
     "floweringSeason": "August–September",
     "fruitingSeason": "August–September",
     "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Uraria%20picta%20(Jacq.)%20Desv.%20ex%20DC./Flower/IMG_8210%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Uraria%20picta%20(Jacq.)%20Desv.%20ex%20DC./Flower/IMG_8211%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Uraria%20picta%20(Jacq.)%20Desv.%20ex%20DC./Flower/IMG_8812%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Uraria%20picta%20(Jacq.)%20Desv.%20ex%20DC./Flower/IMG_8815%20copy.jpg"
+      "habit": [
+        "/plant_images/Uraria%20picata/habit/habit%20copy%2010-09-26.jpg",
+        "/plant_images/Uraria%20picata/habit/habit%20copy%2010.09.26.jpg",
+        "/plant_images/Uraria%20picata/habit/habit%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_1721%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_5696%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_5712%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_5713%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_7257-Recovered.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_8210%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_8211%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_8461%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_8463%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_8463-Recovered.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_8812%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_8815%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_9064%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_9067%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_9084%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_9091-Recovered.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_9111%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/IMG_9112%20copy.jpg",
+        "/plant_images/Uraria%20picata/habit/Ujjklj.jpg",
+        "/plant_images/Uraria%20picata/habit/Untitled-1-Recovered.jpg",
+        "/plant_images/Uraria%20picata/habit/Untitled-1.jpg",
+        "/plant_images/Uraria%20picata/habit/Untitled-2-Recovered-Recovered.jpg",
+        "/plant_images/Uraria%20picata/habit/Untitled-3%20copy.jpg"
       ],
-      "fruit": []
+      "stem": [
+        "/plant_images/Uraria%20picata/stem/IMG_5712%20copy.jpg",
+        "/plant_images/Uraria%20picata/stem/IMG_5713%20copy.jpg",
+        "/plant_images/Uraria%20picata/stem/IMG_8461%20copy.jpg",
+        "/plant_images/Uraria%20picata/stem/IMG_8463%20copy.jpg",
+        "/plant_images/Uraria%20picata/stem/IMG_8463-Recovered.jpg"
+      ],
+      "leaf": [
+        "/plant_images/Uraria%20picata/leaf/IMG_1721%20copy.jpg",
+        "/plant_images/Uraria%20picata/leaf/IMG_9111%20copy.jpg",
+        "/plant_images/Uraria%20picata/leaf/IMG_9112%20copy.jpg"
+      ],
+      "flower": [
+        "/plant_images/Uraria%20picata/flower/flower%20copy.jpg",
+        "/plant_images/Uraria%20picata/flower/IMG_8210%20copy.jpg",
+        "/plant_images/Uraria%20picata/flower/IMG_8211%20copy.jpg",
+        "/plant_images/Uraria%20picata/flower/IMG_8812%20copy.jpg",
+        "/plant_images/Uraria%20picata/flower/IMG_8815%20copy.jpg",
+        "/plant_images/Uraria%20picata/flower/IMG_9064%20copy.jpg",
+        "/plant_images/Uraria%20picata/flower/IMG_9067%20copy.jpg",
+        "/plant_images/Uraria%20picata/flower/IMG_9084%20copy.jpg"
+      ],
+      "fruit": [
+        "/plant_images/Uraria%20picata/fruit/fruit%20copy.jpg",
+        "/plant_images/Uraria%20picata/fruit/Image043-Recovered.jpg",
+        "/plant_images/Uraria%20picata/fruit/Image053-Recovered.jpg",
+        "/plant_images/Uraria%20picata/fruit/IMG_0586%20copy.jpg",
+        "/plant_images/Uraria%20picata/fruit/IMG_5696%20copy.jpg",
+        "/plant_images/Uraria%20picata/fruit/IMG_6617-Recovered.jpg",
+        "/plant_images/Uraria%20picata/fruit/IMG_6621-Recovered.jpg",
+        "/plant_images/Uraria%20picata/fruit/IMG_9091%20copy.jpg"
+      ]
     },
     "traits": {
       "Plant Habit": {
@@ -2485,10 +2957,10 @@ export const staticPlantCatalog = [
     "stem_images": [],
     "leaf_images": [],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Uraria%20picta%20(Jacq.)%20Desv.%20ex%20DC./Flower/IMG_8210%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Uraria%20picta%20(Jacq.)%20Desv.%20ex%20DC./Flower/IMG_8211%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Uraria%20picta%20(Jacq.)%20Desv.%20ex%20DC./Flower/IMG_8812%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Uraria%20picta%20(Jacq.)%20Desv.%20ex%20DC./Flower/IMG_8815%20copy.jpg"
+      "/plant_images/Uraria%20picata/flower/IMG_8210%20copy.jpg",
+      "/plant_images/Uraria%20picata/flower/IMG_8211%20copy.jpg",
+      "/plant_images/Uraria%20picata/flower/IMG_8812%20copy.jpg",
+      "/plant_images/Uraria%20picata/flower/IMG_8815%20copy.jpg"
     ],
     "fruit_images": []
   },
@@ -2526,41 +2998,72 @@ export const staticPlantCatalog = [
     "fruitingSeason": "March–November",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Habit/IMG_2905%20copy.jpg"
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0046%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0403%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0404%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0405%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0406%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0409%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0415%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0435%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0437%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0441%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0493%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0497%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0500%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0501%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0505%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_0506%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_2360%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_2384%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_2905%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_2937%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_4065%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_5720%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_8254%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_8256%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_8908%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_9351%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/IMG_9354%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/New%20Microsoft%20PowerPoint%20Presentation.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/Untitled-1%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/Untitled-2%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/Untitled-3%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/habit/v.jpg"
       ],
       "stem": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Stem/IMG_0409%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Stem/IMG_0435%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Stem/IMG_8908%20copy.jpg"
+        "/plant_images/Catunaregam%20spinosa/stem/IMG_0409%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/stem/IMG_0435%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/stem/IMG_8908%20copy.jpg"
       ],
       "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image234%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image235%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/IMG_0404%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image1374%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image1375%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image1376%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image1377%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image1378%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image1379%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/IMG_2384%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/IMG_2937%20copy.jpg"
+        "/plant_images/Catunaregam%20spinosa/leaf/Image1374%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/leaf/Image1375%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/leaf/Image1376%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/leaf/Image1377%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/leaf/Image1378%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/leaf/Image1379%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/leaf/Image234%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/leaf/Image235%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/leaf/IMG_0404%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/leaf/IMG_2384%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/leaf/IMG_2937%20copy.jpg"
       ],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/Image196%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/Image200%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/Image220%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/Image224%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/Image227%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/Image228%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_0403%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_0441%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_0493%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_0497%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_0500%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_0505%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_2360%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_5720%20copy.jpg"
+        "/plant_images/Catunaregam%20spinosa/flower/Image196%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/Image200%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/Image220%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/Image224%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/Image227%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/Image228%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/IMG_0403%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/IMG_0441%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/IMG_0493%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/IMG_0497%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/IMG_0500%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/IMG_0505%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/IMG_2360%20copy.jpg",
+        "/plant_images/Catunaregam%20spinosa/flower/IMG_5720%20copy.jpg"
       ],
       "fruit": []
     },
@@ -2718,41 +3221,41 @@ export const staticPlantCatalog = [
     },
     "description": "Large shrubs or small trees 5–6 m tall armed with strong, straight, nearly horizontal decussate spines 1.5–3.5 cm long. Leaves simple, fascicled from suppressed branches, 2.5–5 x 2–3 cm, obovate or ovate, cuneate at base, obtuse at apex, pubescent on both surfaces. Flowers axillary at ends of short leaf-bearing branchlets, 2 cm across, fragrant, white turning pale yellow at maturity. Fruit a yellowish, ovoid or globose, leathery, 2-locular berry 2.5–3.5 cm long crowned with the persistent calyx limb, containing many flat brown seeds embedded in pulp.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Habit/IMG_2905%20copy.jpg"
+      "/plant_images/Catunaregam%20spinosa/habit/IMG_2905%20copy.jpg"
     ],
     "stem_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Stem/IMG_0409%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Stem/IMG_0435%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Stem/IMG_8908%20copy.jpg"
+      "/plant_images/Catunaregam%20spinosa/stem/IMG_0409%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/stem/IMG_0435%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/stem/IMG_8908%20copy.jpg"
     ],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image234%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image235%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/IMG_0404%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image1374%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image1375%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image1376%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image1377%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image1378%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/Image1379%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/IMG_2384%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Leaf/IMG_2937%20copy.jpg"
+      "/plant_images/Catunaregam%20spinosa/leaf/Image234%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/leaf/Image235%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/leaf/IMG_0404%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/leaf/Image1374%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/leaf/Image1375%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/leaf/Image1376%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/leaf/Image1377%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/leaf/Image1378%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/leaf/Image1379%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/leaf/IMG_2384%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/leaf/IMG_2937%20copy.jpg"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/Image196%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/Image200%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/Image220%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/Image224%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/Image227%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/Image228%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_0403%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_0441%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_0493%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_0497%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_0500%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_0505%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_2360%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Catunaregam%20spinosa%20(Thunb.)%20Tirveng./Flower/IMG_5720%20copy.jpg"
+      "/plant_images/Catunaregam%20spinosa/flower/Image196%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/Image200%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/Image220%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/Image224%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/Image227%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/Image228%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/IMG_0403%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/IMG_0441%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/IMG_0493%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/IMG_0497%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/IMG_0500%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/IMG_0505%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/IMG_2360%20copy.jpg",
+      "/plant_images/Catunaregam%20spinosa/flower/IMG_5720%20copy.jpg"
     ],
     "fruit_images": []
   },
@@ -2782,24 +3285,35 @@ export const staticPlantCatalog = [
     "fruitingSeason": "November–February",
     "organFolderImages": {
       "habit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Habit/IMG_0825%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Habit/IMG_0830%20copy.jpg"
+        "/plant_images/foetida%20Photos/habit/habit%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_0825%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_0830%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_1224%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_1238%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_1239%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_1246%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_1257%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_1269%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_2589%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_2591%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_2593%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_2594%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_2610%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/IMG_2648%20copy.jpg",
+        "/plant_images/foetida%20Photos/habit/Untitled-4.png"
       ],
-      "stem": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Stem/IMG_2610%20copy.jpg"
-      ],
-      "leaf": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Leaf/IMG_1269%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Leaf/IMG_2648%20copy.jpg"
-      ],
+      "stem": [],
+      "leaf": [],
       "flower": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Flower/IMG_1238%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Flower/IMG_1239%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Flower/IMG_1246%20copy.jpg"
+        "/plant_images/foetida%20Photos/flower/flower%20copy%20final.jpg",
+        "/plant_images/foetida%20Photos/flower/flower%20copy.jpg"
       ],
       "fruit": [
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Fruit/IMG_6348%20copy.jpg",
-        "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Fruit/IMG_6351%20copy.jpg"
+        "/plant_images/foetida%20Photos/fruit/Fruit%20seed%20copy.jpg",
+        "/plant_images/foetida%20Photos/fruit/IMG_6145%20copy.jpg",
+        "/plant_images/foetida%20Photos/fruit/IMG_6348%20copy.jpg",
+        "/plant_images/foetida%20Photos/fruit/IMG_6351%20copy.jpg",
+        "/plant_images/foetida%20Photos/fruit/IMG_6985%20copy.jpg"
       ]
     },
     "traits": {
@@ -2901,24 +3415,24 @@ export const staticPlantCatalog = [
     },
     "description": "Prostrate or twining foul-smelling vines with semi-woody reddish-brown cylindrical stems. Leaves simple, opposite, 5–15 x 2–6 cm, ovate or lanceolate, long-petioled (1.5–2.5 cm) with interpetiolar wedge-shaped stipules. Inflorescence terminal and axillary puberulous cymose panicles 5–15 cm long. Flowers white to cream with a dark purplish-red throat inside, 1.5–1.7 cm long, tomentose, funnel-shaped. Fruit a shiny pale brown to reddish-brown, broadly elliptic compressed drupe 0.4–0.6 cm in diameter with thin brittle wall, containing semi-ellipsoid black hairy seeds with broad pale wings.",
     "habit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Habit/IMG_0825%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Habit/IMG_0830%20copy.jpg"
+      "/plant_images/foetida%20Photos/habit/IMG_0825%20copy.jpg",
+      "/plant_images/foetida%20Photos/habit/IMG_0830%20copy.jpg"
     ],
     "stem_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Stem/IMG_2610%20copy.jpg"
+      "/plant_images/foetida%20Photos/stem/IMG_2610%20copy.jpg"
     ],
     "leaf_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Leaf/IMG_1269%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Leaf/IMG_2648%20copy.jpg"
+      "/plant_images/foetida%20Photos/leaf/IMG_1269%20copy.jpg",
+      "/plant_images/foetida%20Photos/leaf/IMG_2648%20copy.jpg"
     ],
     "flower_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Flower/IMG_1238%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Flower/IMG_1239%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Flower/IMG_1246%20copy.jpg"
+      "/plant_images/foetida%20Photos/flower/IMG_1238%20copy.jpg",
+      "/plant_images/foetida%20Photos/flower/IMG_1239%20copy.jpg",
+      "/plant_images/foetida%20Photos/flower/IMG_1246%20copy.jpg"
     ],
     "fruit_images": [
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Fruit/IMG_6348%20copy.jpg",
-      "https://pcigallccewnxwxuskbe.supabase.co/storage/v1/object/public/plant_images/Paederia%20foetida%20L./Fruit/IMG_6351%20copy.jpg"
+      "/plant_images/foetida%20Photos/fruit/IMG_6348%20copy.jpg",
+      "/plant_images/foetida%20Photos/fruit/IMG_6351%20copy.jpg"
     ]
   }
 ];

@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, Filter } from 'lucide-react';
+import { extractAllPlantImages, handleImageError } from '../../services/plantService';
 
 export default function CompareSearchPanel({
   selectedPlants = [],
@@ -18,22 +19,34 @@ export default function CompareSearchPanel({
         {/* Left: Species Tag List */}
         <div className="compact-species-list">
           <span className="compact-label">Comparing:</span>
-          {selectedPlants.map((plant) => (
-            <div key={plant.id} className="compact-species-chip">
-              <span className="chip-family">{plant.classification?.family}</span>
-              <span className="chip-name"><em>{plant.name}</em></span>
-              {plant.commonName && <span className="chip-common">({plant.commonName})</span>}
-              <button
-                type="button"
-                onClick={() => onRemovePlant(plant.id)}
-                className="chip-remove-btn"
-                title={`Remove ${plant.name}`}
-                aria-label={`Remove ${plant.name}`}
-              >
-                <X size={13} />
-              </button>
-            </div>
-          ))}
+          {selectedPlants.map((plant) => {
+            const imgs = extractAllPlantImages(plant);
+            const thumb = imgs.find(img => (img.organ || '').toLowerCase() === 'habit')?.url || imgs[0]?.url;
+            return (
+              <div key={plant.id} className="compact-species-chip">
+                {thumb && (
+                  <img
+                    src={thumb}
+                    alt=""
+                    style={{ width: '18px', height: '18px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
+                    onError={handleImageError}
+                  />
+                )}
+                <span className="chip-family">{plant.classification?.family}</span>
+                <span className="chip-name"><em>{plant.name}</em></span>
+                {plant.commonName && <span className="chip-common">({plant.commonName})</span>}
+                <button
+                  type="button"
+                  onClick={() => onRemovePlant(plant.id)}
+                  className="chip-remove-btn"
+                  title={`Remove ${plant.name}`}
+                  aria-label={`Remove ${plant.name}`}
+                >
+                  <X size={13} />
+                </button>
+              </div>
+            );
+          })}
 
           {/* Quick Add Dropdown */}
           {canAddMore && availablePlants.length > 0 && (

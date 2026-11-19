@@ -4587,6 +4587,22 @@ select option {
   border-color: rgba(248, 113, 113, 0.4);
 }
 
+.compare-header-photo-wrapper:hover img {
+  transform: scale(1.06);
+}
+
+.compare-header-photo-wrapper:hover .photo-hover-overlay {
+  opacity: 1 !important;
+}
+
+.compare-organ-photo-card:hover img {
+  transform: scale(1.06);
+}
+
+.compare-organ-photo-card:hover .photo-hover-overlay {
+  opacity: 1 !important;
+}
+
 .compare-hero-content {
   display: flex;
   flex-direction: column;
@@ -6337,15 +6353,3 @@ select option {
     grid-template-columns: 1fr;
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
