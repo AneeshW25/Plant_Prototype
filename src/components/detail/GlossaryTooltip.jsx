@@ -107,10 +107,10 @@ function resolveFigureImage(figNum, specimenImages = [], plant = null, targetOrg
   const plantCandidates = plant ? getFolderCandidates(plant, plant?.slug || '') : [];
   const plantSpecimenImages = plantCandidates.length > 0
     ? specimenImages.filter(img => {
-        if (!img || !img.url) return false;
-        const decoded = decodeURIComponent(img.url).toLowerCase();
-        return plantCandidates.some(cand => decoded.includes(cand.toLowerCase()));
-      })
+      if (!img || !img.url) return false;
+      const decoded = decodeURIComponent(img.url).toLowerCase();
+      return plantCandidates.some(cand => decoded.includes(cand.toLowerCase()));
+    })
     : specimenImages;
 
   // Candidate images: prioritize images matching this organ category (or folder path)
@@ -653,4 +653,3 @@ function InteractiveGlossaryWord({
     </>
   );
 }
-

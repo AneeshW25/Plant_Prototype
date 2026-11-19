@@ -1,11 +1,13 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Leaf, Layers, BookOpen, Search } from 'lucide-react';
+import { Leaf, Layers, BookOpen, Search, Shield, LogOut } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import { useAuth } from '../context/AuthContext';
 
 export default function Header({ compareCount = 0 }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user, userRole, isAuthenticated, logout } = useAuth();
 
   const handleQuickSearchClick = () => {
     if (location.pathname === '/') {
@@ -32,7 +34,6 @@ export default function Header({ compareCount = 0 }) {
           <div className="brand-text-block">
             <div className="brand-title-row">
               <span className="brand-title">FloraIndex</span>
-
             </div>
             <span className="brand-subtitle">
               Taxonomy & Morphology Library
@@ -81,6 +82,34 @@ export default function Header({ compareCount = 0 }) {
               )}
             </Link>
           </nav>
+
+          <div className="nav-divider" />
+
+          {/* User Profile & Role / Sign Out */}
+          {isAuthenticated ? (
+            <div className="nav-user-profile-badge">
+              <span className={`user-role-tag ${userRole.toLowerCase()}`}>
+                {userRole}
+              </span>
+              <span className="user-identifier-text" title={user?.identifier}>
+                {user?.displayName || user?.identifier}
+              </span>
+              <button
+                type="button"
+                onClick={logout}
+                className="nav-logout-btn"
+                title="Sign Out"
+                aria-label="Sign Out"
+              >
+                <LogOut size={13} />
+              </button>
+            </div>
+          ) : (
+            <Link to="/login" className="nav-admin-login-btn" title="Sign In">
+              <Shield size={13} className="admin-login-icon" />
+              <span>Sign In</span>
+            </Link>
+          )}
 
           <div className="nav-divider" />
 
