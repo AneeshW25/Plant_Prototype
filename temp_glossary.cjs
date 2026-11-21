@@ -244,7 +244,7 @@
  * Context-aware lookup: Resolves term meaning, category, and organ
  * based on the plant organ and trait section in which the word appears.
  */
- getContextualTermData(baseTerm, organKey = '', traitName = '', subOrgan = '') {
+function getContextualTermData(baseTerm, organKey = '', traitName = '', subOrgan = '') {
   if (!baseTerm) return null;
   const organ = (organKey || '').toLowerCase();
   const trait = (traitName || '').toLowerCase();

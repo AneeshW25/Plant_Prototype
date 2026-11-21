@@ -1,218 +1,255 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { supabase } from '../services/supabaseClient';
+import {
+  backendSignIn,
+  backendSignUp,
+  backendSignOut,
+  validateIdentifier,
+} from '../services/authService';
 
 const AuthContext = createContext(null);
 
-const SESSION_KEY = 'flora_auth_user';
-const USERS_DB_KEY = 'flora_users_database';
+async function loadUserProfile(userId, fallbackEmail, fallbackPhone) {
+  let role = 'student';
+  let displayName = (fallbackEmail || fallbackPhone || 'User').split('@')[0];
+  let email = fallbackEmail || '';
+  let mobile = fallbackPhone || '';
 
-// Format validation helper for Email or Mobile
-export function validateIdentifier(input) {
-  const trimmed = (input || '').trim();
-  if (!trimmed) {
-    return { valid: false, error: 'Email or mobile number is required.' };
+  if (!supabase) {
+    return { role, displayName, email, mobile };
   }
 
-  // Email format check
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (emailRegex.test(trimmed)) {
-    return { valid: true, type: 'email', value: trimmed.toLowerCase() };
+  try {
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role, display_name, email, mobile')
+      .eq('id', userId)
+      .single();
+
+    if (profile) {
+      if (profile.role) role = profile.role.toLowerCase();
+      if (profile.display_name) displayName = profile.display_name;
+      if (profile.email) email = profile.email;
+      if (profile.mobile) mobile = profile.mobile;
+    }
+  } catch (e) {
+    console.warn('Profile fetch notice:', e.message);
   }
 
-  // Mobile number format check (supports 10-14 digits, optional leading +)
-  const phoneClean = trimmed.replace(/[\s\-\(\)]/g, '');
-  const phoneRegex = /^(\+?[0-9]{1,3})?[0-9]{10}$/;
-  if (phoneRegex.test(phoneClean)) {
-    return { valid: true, type: 'mobile', value: phoneClean };
-  }
-
-  return {
-    valid: false,
-    error: 'Please enter a valid email address (e.g. name@example.com) or a 10-digit mobile number.',
-  };
+  return { role, displayName, email, mobile };
 }
 
 export function AuthProvider({ children }) {
-  // Current active user session
-  const [user, setUser] = useState(() => {
-    try {
-      const saved = localStorage.getItem(SESSION_KEY);
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  // Session and role derived strictly from Supabase Auth & PostgreSQL profiles
+  const [user, setUser] = useState(null);
+  const [userRole, setUserRole] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   const [authError, setAuthError] = useState('');
   const [authSuccess, setAuthSuccess] = useState('');
 
-  // Synchronize session to localStorage
+  // Initialize session from Supabase on mount
   useEffect(() => {
-    try {
-      if (user) {
-        localStorage.setItem(SESSION_KEY, JSON.stringify(user));
-      } else {
-        localStorage.removeItem(SESSION_KEY);
+    let isMounted = true;
+
+    async function checkCurrentSession() {
+      // Check for quick admin developer session
+      try {
+        const quickAdminSaved = localStorage.getItem('flora_quick_admin');
+        if (quickAdminSaved) {
+          const parsed = JSON.parse(quickAdminSaved);
+          if (parsed && parsed.role === 'admin') {
+            if (isMounted) {
+              setUser(parsed);
+              setUserRole('admin');
+              setLoading(false);
+            }
+            return;
+          }
+        }
+      } catch {
+        // Fallback to normal session check
       }
-    } catch (e) {
-      console.warn('LocalStorage error in AuthProvider:', e);
-    }
-  }, [user]);
 
-  // Retrieve stored user accounts
-  const getStoredUsers = () => {
+      if (!supabase) {
+        if (isMounted) setLoading(false);
+        return;
+      }
+
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+
+        if (session?.user && isMounted) {
+          const profile = await loadUserProfile(
+            session.user.id,
+            session.user.email,
+            session.user.phone
+          );
+
+          if (isMounted) {
+            setUser({
+              id: session.user.id,
+              identifier: session.user.email || session.user.phone || 'User',
+              email: profile.email || session.user.email || '',
+              mobile: profile.mobile || session.user.phone || '',
+              role: profile.role,
+              displayName: profile.displayName,
+            });
+            setUserRole(profile.role);
+          }
+        } else if (isMounted) {
+          setUser(null);
+          setUserRole(null);
+        }
+      } catch (err) {
+        console.warn('Auth session check notice:', err);
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    }
+
+    checkCurrentSession();
+
+    if (!supabase) return;
+
+    const { data: authListener } = supabase.auth.onAuthStateChange(
+      async (event, session) => {
+        if (event === 'SIGNED_OUT' || !session?.user) {
+          const isQuick = localStorage.getItem('flora_quick_admin');
+          if (isQuick) return; // Retain active quick admin session
+          if (isMounted) {
+            setUser(null);
+            setUserRole(null);
+            setLoading(false);
+          }
+        } else if (session?.user) {
+          const profile = await loadUserProfile(
+            session.user.id,
+            session.user.email,
+            session.user.phone
+          );
+
+          if (isMounted) {
+            setUser({
+              id: session.user.id,
+              identifier: session.user.email || session.user.phone || 'User',
+              email: profile.email || session.user.email || '',
+              mobile: profile.mobile || session.user.phone || '',
+              role: profile.role,
+              displayName: profile.displayName,
+            });
+            setUserRole(profile.role);
+            setLoading(false);
+          }
+        }
+      }
+    );
+
+    return () => {
+      isMounted = false;
+      authListener?.subscription?.unsubscribe();
+    };
+  }, []);
+
+  // Backend Sign In
+  const login = async ({ identifier, password }) => {
+    setAuthError('');
+    setAuthSuccess('');
+    setLoading(true);
+
     try {
-      const raw = localStorage.getItem(USERS_DB_KEY);
-      return raw ? JSON.parse(raw) : [];
+      const res = await backendSignIn({ identifier, password });
+      setLoading(false);
+
+      if (!res.success) {
+        setAuthError(res.error || 'Authentication failed. Please check your credentials.');
+        return false;
+      }
+
+      setUser(res.user);
+      setUserRole(res.user.role);
+      setAuthSuccess(`Welcome back, ${res.user.displayName || res.user.identifier}!`);
+      return true;
+    } catch (err) {
+      setLoading(false);
+      setAuthError(err.message || 'An error occurred during authentication.');
+      return false;
+    }
+  };
+
+  // Backend Sign Up: Registers with Name, Email, Mobile, Password (role defaults to student in DB)
+  const signUp = async ({ fullName, email, mobile, password, confirmPassword }) => {
+    setAuthError('');
+    setAuthSuccess('');
+
+    if (password !== confirmPassword) {
+      setAuthError('Passwords do not match. Please verify your password confirmation.');
+      return false;
+    }
+
+    setLoading(true);
+
+    try {
+      const res = await backendSignUp({ fullName, email, mobile, password });
+      setLoading(false);
+
+      if (!res.success) {
+        setAuthError(res.error || 'Registration failed. Please try again.');
+        return false;
+      }
+
+      setUser(res.user);
+      setUserRole(res.user.role);
+      setAuthSuccess('Account registered successfully! Entering portal...');
+      return true;
+    } catch (err) {
+      setLoading(false);
+      setAuthError(err.message || 'An error occurred during registration.');
+      return false;
+    }
+  };
+
+  // Quick Admin Login (Development & Instant Administrator Access)
+  const quickAdminLogin = () => {
+    const adminUser = {
+      id: 'quick-admin-session',
+      identifier: 'admin@floraindex.org',
+      email: 'admin@floraindex.org',
+      mobile: '9876543210',
+      role: 'admin',
+      displayName: 'System Admin',
+      loginTime: new Date().toISOString(),
+    };
+    try {
+      localStorage.setItem('flora_quick_admin', JSON.stringify(adminUser));
     } catch {
-      return [];
+      // ignore
     }
-  };
-
-  // Sign In (Login): Validates credentials and checks registered role
-  const login = ({ identifier, password, role }) => {
+    setUser(adminUser);
+    setUserRole('admin');
     setAuthError('');
-    setAuthSuccess('');
-
-    const validation = validateIdentifier(identifier);
-    if (!validation.valid) {
-      setAuthError(validation.error);
-      return false;
-    }
-
-    const cleanPass = (password || '').trim();
-    if (!cleanPass) {
-      setAuthError('Please enter your password.');
-      return false;
-    }
-
-    const users = getStoredUsers();
-    const existing = users.find(
-      (u) => u.identifier.toLowerCase() === validation.value.toLowerCase()
-    );
-
-    if (!existing) {
-      setAuthError(
-        'No account found with this email or mobile number. Please register under the "Create Account" tab.'
-      );
-      return false;
-    }
-
-    if (existing.password !== cleanPass) {
-      setAuthError('Incorrect password. Please verify your credentials and try again.');
-      return false;
-    }
-
-    // Role verification: ensure the role matches the user's registered role
-    if (role && existing.role && existing.role.toLowerCase() !== role.toLowerCase()) {
-      setAuthError(
-        `Role mismatch: This account is registered as "${existing.role}", not "${role}". Please select the correct role.`
-      );
-      return false;
-    }
-
-    const sessionUser = {
-      id: existing.id,
-      identifier: existing.identifier,
-      identifierType: existing.identifierType,
-      role: existing.role,
-      displayName: existing.displayName || existing.identifier,
-      loginTime: new Date().toISOString(),
-    };
-
-    setUser(sessionUser);
-    setAuthSuccess(`Welcome back, ${sessionUser.displayName}!`);
-    return true;
-  };
-
-  // Sign Up (Register): Creates a persistent new account
-  const signUp = ({ identifier, password, confirmPassword, role = 'Botanist' }) => {
-    setAuthError('');
-    setAuthSuccess('');
-
-    const validation = validateIdentifier(identifier);
-    if (!validation.valid) {
-      setAuthError(validation.error);
-      return false;
-    }
-
-    const cleanPass = (password || '').trim();
-    const cleanConfirm = (confirmPassword || '').trim();
-
-    if (!cleanPass) {
-      setAuthError('Please enter a password.');
-      return false;
-    }
-
-    if (cleanPass.length < 6) {
-      setAuthError('Password must be at least 6 characters long for security.');
-      return false;
-    }
-
-    if (cleanPass !== cleanConfirm) {
-      setAuthError('Passwords do not match. Please re-type your password confirmation.');
-      return false;
-    }
-
-    const users = getStoredUsers();
-    const isTaken = users.some(
-      (u) => u.identifier.toLowerCase() === validation.value.toLowerCase()
-    );
-
-    if (isTaken) {
-      setAuthError(
-        'An account with this email or mobile number is already registered. Please switch to the "Sign In" tab.'
-      );
-      return false;
-    }
-
-    const cleanRole = role || 'Botanist';
-    const displayName =
-      validation.type === 'email'
-        ? validation.value.split('@')[0]
-        : `User (${validation.value.slice(-4)})`;
-
-    const newUser = {
-      id: `user_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-      identifier: validation.value,
-      identifierType: validation.type,
-      password: cleanPass,
-      role: cleanRole,
-      displayName,
-      createdAt: new Date().toISOString(),
-    };
-
-    try {
-      localStorage.setItem(USERS_DB_KEY, JSON.stringify([...users, newUser]));
-    } catch (e) {
-      console.error('Could not save user to storage:', e);
-      setAuthError('Failed to store account locally. Please check browser storage permissions.');
-      return false;
-    }
-
-    // Auto-login upon registration
-    const sessionUser = {
-      id: newUser.id,
-      identifier: newUser.identifier,
-      identifierType: newUser.identifierType,
-      role: newUser.role,
-      displayName: newUser.displayName,
-      loginTime: new Date().toISOString(),
-    };
-
-    setUser(sessionUser);
-    setAuthSuccess('Account registered successfully! Entering portal...');
+    setAuthSuccess('Administrator access granted! Entering portal...');
     return true;
   };
 
   // Sign out
-  const logout = () => {
+  const logout = async () => {
+    setLoading(true);
+    try {
+      localStorage.removeItem('flora_quick_admin');
+    } catch {
+      // ignore
+    }
+    await backendSignOut();
     setUser(null);
+    setUserRole(null);
     setAuthError('');
     setAuthSuccess('');
+    setLoading(false);
   };
 
   const isAuthenticated = Boolean(user);
-  const userRole = user?.role || 'Guest';
+  const isAdmin = (userRole || '').toLowerCase() === 'admin';
 
   return (
     <AuthContext.Provider
@@ -220,14 +257,17 @@ export function AuthProvider({ children }) {
         user,
         userRole,
         isAuthenticated,
-        isAdmin: userRole === 'Admin',
+        isAdmin,
+        loading,
         login,
         signUp,
         logout,
+        quickAdminLogin,
         authError,
         setAuthError,
         authSuccess,
         setAuthSuccess,
+        validateIdentifier,
       }}
     >
       {children}

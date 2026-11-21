@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Leaf, Layers, BookOpen, Search, Shield, LogOut } from 'lucide-react';
+import { Leaf, Layers, BookOpen, Search, LogOut, LogIn } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { useAuth } from '../context/AuthContext';
 
 export default function Header({ compareCount = 0 }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, userRole, isAuthenticated, logout } = useAuth();
+  const { user, userRole, isAuthenticated, isAdmin, logout } = useAuth();
 
   const handleQuickSearchClick = () => {
     if (location.pathname === '/') {
@@ -88,9 +88,16 @@ export default function Header({ compareCount = 0 }) {
           {/* User Profile & Role / Sign Out */}
           {isAuthenticated ? (
             <div className="nav-user-profile-badge">
-              <span className={`user-role-tag ${userRole.toLowerCase()}`}>
-                {userRole}
-              </span>
+              {isAdmin && (
+                <span className="user-role-tag admin" title="System Administrator">
+                  Admin
+                </span>
+              )}
+              {userRole && !isAdmin && (
+                <span className={`user-role-tag ${userRole.toLowerCase()}`}>
+                  {userRole}
+                </span>
+              )}
               <span className="user-identifier-text" title={user?.identifier}>
                 {user?.displayName || user?.identifier}
               </span>
@@ -106,7 +113,7 @@ export default function Header({ compareCount = 0 }) {
             </div>
           ) : (
             <Link to="/login" className="nav-admin-login-btn" title="Sign In">
-              <Shield size={13} className="admin-login-icon" />
+              <LogIn size={14} className="admin-login-icon" />
               <span>Sign In</span>
             </Link>
           )}
