@@ -459,22 +459,27 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
             /* Empty State */
             <div className="catalog-empty-card">
               <div className="empty-icon-halo">
-                <Search size={32} />
+                {plants.length === 0 ? <Leaf size={32} /> : <Search size={32} />}
               </div>
-              <h3 className="empty-title">No botanical species found</h3>
+              <h3 className="empty-title">
+                {plants.length === 0 ? 'Botanical Catalog is Empty' : 'No botanical species found'}
+              </h3>
               <p className="empty-description">
-                No plant records matched your current combination of filters
-                {searchQuery ? ` and search query "${searchQuery}"` : ''}.
+                {plants.length === 0
+                  ? 'No plant records are currently present in the catalog. Ready for fresh entries from the contribution pipeline!'
+                  : `No plant records matched your current combination of filters${searchQuery ? ` and search query "${searchQuery}"` : ''}.`}
               </p>
-              <div className="empty-actions">
-                <button
-                  type="button"
-                  className="btn-empty-reset"
-                  onClick={resetAllFilters}
-                >
-                  <RotateCcw size={15} /> Reset All Filters
-                </button>
-              </div>
+              {plants.length > 0 && (
+                <div className="empty-actions">
+                  <button
+                    type="button"
+                    className="btn-empty-reset"
+                    onClick={resetAllFilters}
+                  >
+                    <RotateCcw size={15} /> Reset All Filters
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>

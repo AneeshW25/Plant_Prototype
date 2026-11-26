@@ -6,6 +6,7 @@ import PlantDetailPage from './pages/PlantDetailPage';
 import PlantImagePage from './pages/PlantImagePage';
 import ComparePage from './pages/ComparePage';
 import FamilyDetailPage from './pages/FamilyDetailPage';
+import AddPlantPage from './pages/AddPlantPage';
 import LoginPage from './pages/LoginPage';
 import TraitComparer from './components/TraitComparer';
 import ProtectedRoute from './components/auth/ProtectedRoute';
@@ -68,6 +69,14 @@ function PortalDisplay({
               onToggleCompare={handleToggleCompare}
               onClearCompare={handleClearCompare}
             />
+          }
+        />
+        <Route
+          path="/add-plant"
+          element={
+            <ProtectedRoute adminOnly>
+              <AddPlantPage />
+            </ProtectedRoute>
           }
         />
         <Route path="*" element={<Navigate to="/" replace />} />

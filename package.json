@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "sync-plants": "node tools/sync-all-plants.js",
     "lint": "oxlint",
     "preview": "vite preview"
   },

@@ -4,28 +4,35 @@ import {
   backendSignIn,
   backendSignUp,
   backendSignOut,
+  syncUserProfile,
   validateIdentifier,
+  initiateMfaPasswordReset,
+  resendMfaCode,
+  verifyMfaResetCodes,
+  completeMfaPasswordReset,
+  maskEmail,
+  maskMobile,
+  DEMO_CREDENTIALS,
 } from '../services/authService';
 
 const AuthContext = createContext(null);
 
-async function loadUserProfile(userId, fallbackEmail, fallbackPhone) {
+async function loadUserProfile(sessionUser) {
+  if (!sessionUser) {
+    return { role: 'student', displayName: 'User', email: '', mobile: '' };
+  }
+
   let role = 'student';
-  let displayName = (fallbackEmail || fallbackPhone || 'User').split('@')[0];
-  let email = fallbackEmail || '';
-  let mobile = fallbackPhone || '';
+  let displayName = (sessionUser.email || sessionUser.phone || 'User').split('@')[0];
+  let email = sessionUser.email || '';
+  let mobile = sessionUser.phone || '';
 
   if (!supabase) {
     return { role, displayName, email, mobile };
   }
 
   try {
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('role, display_name, email, mobile')
-      .eq('id', userId)
-      .single();
-
+    const profile = await syncUserProfile(sessionUser);
     if (profile) {
       if (profile.role) role = profile.role.toLowerCase();
       if (profile.display_name) displayName = profile.display_name;
@@ -33,7 +40,7 @@ async function loadUserProfile(userId, fallbackEmail, fallbackPhone) {
       if (profile.mobile) mobile = profile.mobile;
     }
   } catch (e) {
-    console.warn('Profile fetch notice:', e.message);
+    console.warn('Profile sync notice:', e.message);
   }
 
   return { role, displayName, email, mobile };
@@ -53,58 +60,53 @@ export function AuthProvider({ children }) {
     let isMounted = true;
 
     async function checkCurrentSession() {
-      // Check for quick admin developer session
-      try {
-        const quickAdminSaved = localStorage.getItem('flora_quick_admin');
-        if (quickAdminSaved) {
-          const parsed = JSON.parse(quickAdminSaved);
-          if (parsed && parsed.role === 'admin') {
+      // 1. Check live Supabase Auth session first
+      if (supabase) {
+        try {
+          const { data: { session } } = await supabase.auth.getSession();
+
+          if (session?.user && isMounted) {
+            const profile = await loadUserProfile(session.user);
+
             if (isMounted) {
-              setUser(parsed);
-              setUserRole('admin');
+              setUser({
+                id: session.user.id,
+                identifier: session.user.email || session.user.phone || 'User',
+                email: profile.email || session.user.email || '',
+                mobile: profile.mobile || session.user.phone || '',
+                role: profile.role,
+                displayName: profile.displayName,
+              });
+              setUserRole(profile.role);
               setLoading(false);
+              return;
             }
+          }
+        } catch (err) {
+          console.warn('Live session check notice:', err);
+        }
+      }
+
+      // 2. Fallback to quick role session if offline or unseeded
+      try {
+        const quickSaved = localStorage.getItem('flora_quick_session') || localStorage.getItem('flora_quick_admin');
+        if (quickSaved) {
+          const parsed = JSON.parse(quickSaved);
+          if (parsed && parsed.role && isMounted) {
+            setUser(parsed);
+            setUserRole(parsed.role.toLowerCase());
+            setLoading(false);
             return;
           }
         }
       } catch {
-        // Fallback to normal session check
+        // Fallback
       }
 
-      if (!supabase) {
-        if (isMounted) setLoading(false);
-        return;
-      }
-
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-
-        if (session?.user && isMounted) {
-          const profile = await loadUserProfile(
-            session.user.id,
-            session.user.email,
-            session.user.phone
-          );
-
-          if (isMounted) {
-            setUser({
-              id: session.user.id,
-              identifier: session.user.email || session.user.phone || 'User',
-              email: profile.email || session.user.email || '',
-              mobile: profile.mobile || session.user.phone || '',
-              role: profile.role,
-              displayName: profile.displayName,
-            });
-            setUserRole(profile.role);
-          }
-        } else if (isMounted) {
-          setUser(null);
-          setUserRole(null);
-        }
-      } catch (err) {
-        console.warn('Auth session check notice:', err);
-      } finally {
-        if (isMounted) setLoading(false);
+      if (isMounted) {
+        setUser(null);
+        setUserRole(null);
+        setLoading(false);
       }
     }
 
@@ -115,19 +117,15 @@ export function AuthProvider({ children }) {
     const { data: authListener } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         if (event === 'SIGNED_OUT' || !session?.user) {
-          const isQuick = localStorage.getItem('flora_quick_admin');
-          if (isQuick) return; // Retain active quick admin session
+          const isQuick = localStorage.getItem('flora_quick_session') || localStorage.getItem('flora_quick_admin');
+          if (isQuick) return; // Retain active quick session
           if (isMounted) {
             setUser(null);
             setUserRole(null);
             setLoading(false);
           }
         } else if (session?.user) {
-          const profile = await loadUserProfile(
-            session.user.id,
-            session.user.email,
-            session.user.phone
-          );
+          const profile = await loadUserProfile(session.user);
 
           if (isMounted) {
             setUser({
@@ -177,8 +175,8 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // Backend Sign Up: Registers with Name, Email, Mobile, Password (role defaults to student in DB)
-  const signUp = async ({ fullName, email, mobile, password, confirmPassword }) => {
+  // Backend Sign Up: Registers with Name, Email, Mobile, Password, and Role (student by default, or botanist)
+  const signUp = async ({ fullName, email, mobile, password, confirmPassword, role = 'student' }) => {
     setAuthError('');
     setAuthSuccess('');
 
@@ -190,7 +188,7 @@ export function AuthProvider({ children }) {
     setLoading(true);
 
     try {
-      const res = await backendSignUp({ fullName, email, mobile, password });
+      const res = await backendSignUp({ fullName, email, mobile, password, role });
       setLoading(false);
 
       if (!res.success) {
@@ -200,7 +198,11 @@ export function AuthProvider({ children }) {
 
       setUser(res.user);
       setUserRole(res.user.role);
-      setAuthSuccess('Account registered successfully! Entering portal...');
+      if (res.needsVerification) {
+        setAuthSuccess(res.message || 'Account registered! Please verify your email.');
+      } else {
+        setAuthSuccess('Account registered successfully! Profile saved in Supabase.');
+      }
       return true;
     } catch (err) {
       setLoading(false);
@@ -209,33 +211,39 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // Quick Admin Login (Development & Instant Administrator Access)
-  const quickAdminLogin = () => {
-    const adminUser = {
-      id: 'quick-admin-session',
-      identifier: 'admin@floraindex.org',
-      email: 'admin@floraindex.org',
-      mobile: '9876543210',
-      role: 'admin',
-      displayName: 'System Admin',
-      loginTime: new Date().toISOString(),
-    };
-    try {
-      localStorage.setItem('flora_quick_admin', JSON.stringify(adminUser));
-    } catch {
-      // ignore
-    }
-    setUser(adminUser);
-    setUserRole('admin');
+  // Quick 1-Click Role Login (Authenticates against offline database & Supabase)
+  const quickLoginAs = async (targetRole = 'student') => {
+    const roleNormalized = (targetRole || 'student').toLowerCase();
+    const demo = DEMO_CREDENTIALS[roleNormalized] || DEMO_CREDENTIALS.student;
+
+    setLoading(true);
     setAuthError('');
-    setAuthSuccess('Administrator access granted! Entering portal...');
-    return true;
+    setAuthSuccess('');
+
+    // Sign in via backendSignIn (uses offline database + cloud sync)
+    const res = await backendSignIn({ identifier: demo.email, password: demo.password });
+
+    if (res.success && res.user) {
+      setUser(res.user);
+      setUserRole(res.user.role);
+      setLoading(false);
+      setAuthSuccess(`Logged in as ${res.user.displayName}! Profile active in database.`);
+      return true;
+    }
+
+    setLoading(false);
+    return false;
   };
+
+  const quickStudentLogin = () => quickLoginAs('student');
+  const quickBotanistLogin = () => quickLoginAs('botanist');
+  const quickAdminLogin = () => quickLoginAs('admin');
 
   // Sign out
   const logout = async () => {
     setLoading(true);
     try {
+      localStorage.removeItem('flora_quick_session');
       localStorage.removeItem('flora_quick_admin');
     } catch {
       // ignore
@@ -246,6 +254,29 @@ export function AuthProvider({ children }) {
     setAuthError('');
     setAuthSuccess('');
     setLoading(false);
+  };
+
+  // MFA for Forgot Password wrappers
+  const initiateMfaForgot = async (identifier) => {
+    setAuthError('');
+    setAuthSuccess('');
+    return await initiateMfaPasswordReset(identifier);
+  };
+
+  const verifyMfaForgot = async ({ challengeId, emailCode, mobileCode }) => {
+    setAuthError('');
+    setAuthSuccess('');
+    return await verifyMfaResetCodes({ challengeId, emailCode, mobileCode });
+  };
+
+  const resendMfaForgot = async ({ challengeId, factor }) => {
+    return await resendMfaCode({ challengeId, factor });
+  };
+
+  const completeMfaForgot = async ({ challengeId, resetToken, newPassword, confirmPassword }) => {
+    setAuthError('');
+    setAuthSuccess('');
+    return await completeMfaPasswordReset({ challengeId, resetToken, newPassword, confirmPassword });
   };
 
   const isAuthenticated = Boolean(user);
@@ -263,11 +294,20 @@ export function AuthProvider({ children }) {
         signUp,
         logout,
         quickAdminLogin,
+        quickLoginAs,
+        quickStudentLogin,
+        quickBotanistLogin,
         authError,
         setAuthError,
         authSuccess,
         setAuthSuccess,
         validateIdentifier,
+        initiateMfaForgot,
+        verifyMfaForgot,
+        resendMfaForgot,
+        completeMfaForgot,
+        maskEmail,
+        maskMobile,
       }}
     >
       {children}

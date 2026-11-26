@@ -1,36 +1,4 @@
-import { supabase } from './supabaseClient.js';
 import { staticPlantCatalog } from '../data/plantsData.js';
-
-// Helper to map DB snake_case columns back to frontend camelCase taxonomy format
-function mapDbRecordToPlant(row) {
-  if (!row) return null;
-  return {
-    id: row.id,
-    slug: row.slug,
-    name: row.name,
-    sanskritName: row.sanskrit_name || ' - ',
-    commonName: row.common_name || '',
-    etymology: row.etymology || '',
-    classification: {
-      family: row.family,
-      genus: row.genus,
-      species: row.species || row.name
-    },
-    floweringSeason: row.flowering_season || '',
-    fruitingSeason: row.fruiting_season || '',
-    description: row.description || '',
-    traits: typeof row.traits === 'string' ? JSON.parse(row.traits) : (row.traits || {}),
-    synonyms: typeof row.synonyms === 'string' ? JSON.parse(row.synonyms) : (row.synonyms || []),
-    organFolderImages: {
-      habit: row.habit_images || '',
-      stem: row.stem_images || '',
-      leaf: row.leaf_images || '',
-      flower: row.flower_images || '',
-      fruit: row.fruit_images || ''
-    },
-    images: typeof row.images === 'string' ? JSON.parse(row.images) : (row.images || {})
-  };
-}
 
 export const FOLDER_ALIAS_MAP = {
   'brugmansia arborea (l.) sweet': 'Brugmansia arborea',
@@ -161,39 +129,67 @@ export function handleImageError(e) {
 const plantCache = new Map();
 let allPlantsCache = null;
 
+const CUSTOM_PLANTS_KEY = 'floraindex_custom_plants';
+
+export function getCustomPlants() {
+  if (typeof window === 'undefined' || !window.localStorage) return [];
+  try {
+    const raw = localStorage.getItem(CUSTOM_PLANTS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    console.error('Failed to read custom plants from storage:', e);
+    return [];
+  }
+}
+
+export function saveCustomPlant(plant) {
+  if (!plant || !plant.name) {
+    throw new Error('Plant record must contain a valid botanical name.');
+  }
+
+  const current = getCustomPlants();
+  const slug = plant.slug || plant.id;
+  // Replace if exists, or append
+  const filtered = current.filter(p => (p.slug || p.id) !== slug);
+  filtered.push(plant);
+
+  try {
+    localStorage.setItem(CUSTOM_PLANTS_KEY, JSON.stringify(filtered));
+  } catch (e) {
+    console.error('Failed to save plant to localStorage:', e);
+    throw new Error('Storage limit reached or failed to persist plant. Try reducing image sizes.');
+  }
+
+  // Clear in-memory caches
+  allPlantsCache = null;
+  plantCache.clear();
+  return plant;
+}
+
+export function deleteCustomPlant(slugOrId) {
+  if (!slugOrId) return;
+  const current = getCustomPlants();
+  const filtered = current.filter(p => p.slug !== slugOrId && p.id !== slugOrId);
+  try {
+    localStorage.setItem(CUSTOM_PLANTS_KEY, JSON.stringify(filtered));
+  } catch (e) {
+    console.error('Failed to update storage after delete:', e);
+  }
+  allPlantsCache = null;
+  plantCache.clear();
+}
+
 export async function fetchAllPlants() {
   if (allPlantsCache) {
     return allPlantsCache;
   }
-  
-  let dbPlants = [];
-  if (supabase) {
-    try {
-      const { data, error } = await supabase
-        .from('plants')
-        .select('*')
-        .order('name', { ascending: true });
 
-      if (!error && data && data.length > 0) {
-        dbPlants = data.map(mapDbRecordToPlant);
-      }
-    } catch {
-      // Offline fallback: ignore Supabase error
-    }
-  }
+  const customPlants = getCustomPlants();
+  const combined = [...staticPlantCatalog, ...customPlants];
 
-  // Merge static catalog with DB records, prioritizing DB records if present
-  const plantMap = new Map();
-  staticPlantCatalog.forEach(p => {
-    if (p.slug) plantMap.set(p.slug, p);
-    if (p.id) plantMap.set(p.id, p);
-  });
-  dbPlants.forEach(p => {
-    if (p.slug) plantMap.set(p.slug, p);
-    if (p.id) plantMap.set(p.id, p);
-  });
-
-  allPlantsCache = Array.from(new Set(plantMap.values())).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  allPlantsCache = combined.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   allPlantsCache.forEach(p => {
     if (p.slug) plantCache.set(p.slug, p);
     if (p.id) plantCache.set(p.id, p);
@@ -208,26 +204,8 @@ export async function fetchPlantBySlug(slug) {
   if (plantCache.has(slug)) return plantCache.get(slug);
   if (plantCache.has(decoded)) return plantCache.get(decoded);
 
-  if (supabase) {
-    try {
-      const { data, error } = await supabase
-        .from('plants')
-        .select('*')
-        .or(`slug.eq.${slug},id.eq.${slug},slug.eq.${decoded},id.eq.${decoded}`)
-        .limit(1);
-
-      if (!error && data && data.length > 0) {
-        const plant = mapDbRecordToPlant(data[0]);
-        plantCache.set(slug, plant);
-        plantCache.set(decoded, plant);
-        return plant;
-      }
-    } catch {
-      // Offline fallback: ignore Supabase error
-    }
-  }
-
-  const plant = staticPlantCatalog.find(p => p.slug === slug || p.id === slug || p.slug === decoded || p.id === decoded) || null;
+  const all = await fetchAllPlants();
+  const plant = all.find(p => p.slug === slug || p.id === slug || p.slug === decoded || p.id === decoded) || null;
   if (plant) {
     plantCache.set(slug, plant);
     plantCache.set(decoded, plant);

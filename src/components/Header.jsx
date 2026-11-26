@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Leaf, Layers, BookOpen, Search, LogOut, LogIn } from 'lucide-react';
+import { Leaf, Layers, BookOpen, Search, LogOut, LogIn, PlusCircle } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { useAuth } from '../context/AuthContext';
 
@@ -81,6 +81,18 @@ export default function Header({ compareCount = 0 }) {
                 </span>
               )}
             </Link>
+
+            {isAdmin && (
+              <Link
+                to="/add-plant"
+                className={`nav-tab-link nav-add-plant-tab ${location.pathname === '/add-plant' ? 'active' : ''}`}
+                title="Admin Specimen Pipeline: Add New Plant"
+                aria-current={location.pathname === '/add-plant' ? 'page' : undefined}
+              >
+                <PlusCircle size={16} className="nav-tab-icon" style={{ color: 'var(--primary-light, #10b981)' }} />
+                <span>Add Plant</span>
+              </Link>
+            )}
           </nav>
 
           <div className="nav-divider" />
@@ -117,8 +129,6 @@ export default function Header({ compareCount = 0 }) {
               <span>Sign In</span>
             </Link>
           )}
-
-          <div className="nav-divider" />
 
           {/* Theme Switcher */}
           <ThemeToggle />

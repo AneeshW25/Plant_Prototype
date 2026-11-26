@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Sparkles, Layers, Tag, CheckSquare, Square, Share2, Printer, Calendar, Check, Download, Copy, X, MessageSquare, Smartphone, Mail, Leaf } from 'lucide-react';
-import { fetchPlantBySlug, extractAllPlantImages, getFolderCandidates, resolveImageUrl } from '../services/plantService';
-import { supabase } from '../services/supabaseClient';
+import { fetchPlantBySlug, extractAllPlantImages } from '../services/plantService';
 import { PlantProvider } from '../context/PlantContext';
 import ImageLightboxModal from '../components/ImageLightboxModal';
 import TaxonomicDescriptionSection from '../components/detail/TaxonomicDescriptionSection';
@@ -19,12 +18,9 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
   const [lightboxImage, setLightboxImage] = useState(null);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
-  const [storageImages, setStorageImages] = useState([]);
-
   useEffect(() => {
     async function loadPlantData() {
       setLoading(true);
-      setStorageImages([]); // Prevent stale images from previous plant
       const data = await fetchPlantBySlug(slug);
       setPlant(data);
       setLoading(false);
@@ -32,100 +28,10 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
     loadPlantData();
   }, [slug]);
 
-  const fetchStorageImages = async () => {
-    if (!supabase || !plant) return;
-
-    const fetchedImages = [];
-    const bucketName = 'plant_images';
-    const candidates = getFolderCandidates(plant, slug);
-
-    try {
-      const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('Storage query timeout')), 2500)
-      );
-
-      const queryTask = (async () => {
-        for (const folderCandidate of candidates) {
-          const { data: subfolders, error: listErr } = await supabase.storage
-            .from(bucketName)
-            .list(folderCandidate);
-
-          if (!listErr && subfolders && subfolders.length > 0) {
-            // Also collect direct image files inside the plant root directory
-            subfolders.forEach(item => {
-              if (item.name && !item.name.startsWith('.') && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(item.name)) {
-                const { data: publicData } = supabase.storage
-                  .from(bucketName)
-                  .getPublicUrl(`${folderCandidate}/${item.name}`);
-
-                if (publicData?.publicUrl) {
-                  fetchedImages.push({
-                    organ: 'general',
-                    url: resolveImageUrl(publicData.publicUrl),
-                    name: item.name
-                  });
-                }
-              }
-            });
-
-            const organFolders = subfolders.filter(sub => sub.name && !sub.name.startsWith('.') && !/\.(jpg|jpeg|png|webp|gif|svg)$/i.test(sub.name));
-            const targetFolders = organFolders.length > 0
-              ? organFolders
-              : ['habit', 'stem', 'leaf', 'flower', 'fruit'].map(name => ({ name }));
-
-            await Promise.all(targetFolders.map(async (sub) => {
-              const rawFolderName = sub.name;
-              const organKey = rawFolderName.toLowerCase();
-
-              const { data: files } = await supabase.storage
-                .from(bucketName)
-                .list(`${folderCandidate}/${rawFolderName}`);
-
-              if (files && files.length > 0) {
-                files.forEach(file => {
-                  if (file.name && !file.name.startsWith('.') && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(file.name)) {
-                    const { data: publicData } = supabase.storage
-                      .from(bucketName)
-                      .getPublicUrl(`${folderCandidate}/${rawFolderName}/${file.name}`);
-
-                    if (publicData?.publicUrl) {
-                      fetchedImages.push({
-                        organ: organKey,
-                        url: resolveImageUrl(publicData.publicUrl),
-                        name: file.name
-                      });
-                    }
-                  }
-                });
-              }
-            }));
-
-            if (fetchedImages.length > 0) break;
-          }
-        }
-      })();
-
-      await Promise.race([queryTask, timeoutPromise]);
-    } catch (e) {
-      // Graceful timeout fallback
-    }
-
-    if (fetchedImages.length > 0) {
-      setStorageImages(fetchedImages);
-    }
-  };
-
-
-  useEffect(() => {
-    if (plant) {
-      fetchStorageImages();
-    }
-  }, [slug, plant]);
-
   const allSpecimenImages = useMemo(() => {
     if (!plant) return [];
-    return extractAllPlantImages(plant, storageImages);
-  }, [plant, storageImages]);
+    return extractAllPlantImages(plant, []);
+  }, [plant]);
 
   const handleOpenLightbox = (img) => {
     setLightboxImage(img);
