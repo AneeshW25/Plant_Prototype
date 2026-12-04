@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Sparkles, ZoomIn, Eye, CheckCircle2 } from 'lucide-react';
 import GlossaryTooltip from './detail/GlossaryTooltip';
 import ImageLightboxModal from './ImageLightboxModal';
-import { handleImageError } from '../services/plantService';
+import { handleImageError, resolveImageUrl } from '../services/plantService';
 
 export default function FamilyDiagnosticFeatures({
   diagnosticTraits = [],
@@ -17,17 +17,17 @@ export default function FamilyDiagnosticFeatures({
   // Format images for lightbox modal
   const lightboxImageList = hasMediaFeatures
     ? diagnosticFeaturesWithMedia.map(item => ({
-        url: item.imageUrl,
-        name: item.caption || item.feature,
-        caption: item.caption,
-        organ: item.organ,
-        species: item.species
-      }))
+      url: resolveImageUrl(item.imageUrl),
+      name: item.caption || item.feature,
+      caption: item.caption,
+      organ: item.organ,
+      species: item.species
+    }))
     : [];
 
   const handleOpenLightbox = (item) => {
     setLightboxImage({
-      url: item.imageUrl,
+      url: resolveImageUrl(item.imageUrl),
       name: item.caption || item.feature,
       caption: item.caption,
       organ: item.organ,
@@ -54,9 +54,11 @@ export default function FamilyDiagnosticFeatures({
         <div className="family-feature-grid">
           {diagnosticFeaturesWithMedia.map((item, idx) => {
             const organKey = item.organ ? item.organ.toLowerCase() : 'morphology';
+            const resolvedPrimaryUrl = resolveImageUrl(item.imageUrl);
+            const resolvedFallbackUrl = item.fallbackUrl ? resolveImageUrl(item.fallbackUrl) : '';
             const specimenPhotoList = [
               {
-                url: item.imageUrl,
+                url: resolvedPrimaryUrl,
                 organ: organKey,
                 name: item.caption,
                 caption: item.caption
@@ -80,13 +82,14 @@ export default function FamilyDiagnosticFeatures({
                   }}
                 >
                   <img
-                    src={item.imageUrl}
+                    src={resolvedPrimaryUrl}
                     alt={item.caption || item.feature}
                     className="family-feature-img"
                     loading="lazy"
                     onError={(e) => {
-                      if (item.fallbackUrl && e.currentTarget.src !== item.fallbackUrl) {
-                        e.currentTarget.src = item.fallbackUrl;
+                      if (resolvedFallbackUrl && !e.currentTarget.dataset.usedFallbackUrl && e.currentTarget.src !== resolvedFallbackUrl) {
+                        e.currentTarget.dataset.usedFallbackUrl = '1';
+                        e.currentTarget.src = resolvedFallbackUrl;
                       } else {
                         handleImageError(e);
                       }

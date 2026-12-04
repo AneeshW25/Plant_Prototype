@@ -1,129 +1,83 @@
 import { staticPlantCatalog } from '../data/plantsData.js';
 
-export const FOLDER_ALIAS_MAP = {
-  'brugmansia arborea (l.) sweet': 'Brugmansia arborea',
-  'brugmansia arborea': 'Brugmansia arborea',
-  'brugmansia suaveolens (humb. & bonpl. ex willd.) sweet': 'Brugmansia suaveolens',
-  'brugmansia suaveolens': 'Brugmansia suaveolens',
-  'vitex leucoxylon l.f.': 'Vitex leucoxylon',
-  'vitex leucoxylon': 'Vitex leucoxylon',
-  'vitex negundo l.': 'Vitex negundo',
-  'vitex negundo': 'Vitex negundo',
-  'anacardium occidentale l.': 'Anacardium occidentale L.',
-  'anacardium occidentale': 'Anacardium occidentale L.',
-  'mangifera indica l.': 'Mangifera indica L.',
-  'mangifera indica': 'Mangifera indica L.',
-  'alstonia macrophylla wall. ex g.don': 'Alstonia macrophylla',
-  'alstonia macrophylla': 'Alstonia macrophylla',
-  'alstonia scholaris (l.) r.br.': 'Alstonia scholaris',
-  'alstonia scholaris': 'Alstonia scholaris',
-  'ipomoea cairica (l.) sweet': 'Convolvulaceae cairica',
-  'ipomoea cairica': 'Convolvulaceae cairica',
-  'ipomoea muricata (l.) jacq.': 'Convolvulaceae muricata',
-  'ipomoea muricata': 'Convolvulaceae muricata',
-  'cassia fistula l.': 'Cassia Fistula',
-  'cassia fistula': 'Cassia Fistula',
-  'uraria picta (jacq.) desv. ex dc.': 'Uraria picata',
-  'uraria picta': 'Uraria picata',
-  'catunaregam spinosa (thunb.) tirveng.': 'Catunaregam spinosa',
-  'catunaregam spinosa': 'Catunaregam spinosa',
-  'paederia foetida l.': 'foetida Photos',
-  'paederia foetida': 'foetida Photos'
-};
+function parseImageArrayField(rawValue) {
+  if (!rawValue) return [];
+  if (Array.isArray(rawValue)) return rawValue.filter(Boolean);
+  if (typeof rawValue === 'string') {
+    const trimmed = rawValue.trim();
+    if (!trimmed || trimmed.toLowerCase() === 'null' || trimmed.toLowerCase() === 'undefined') {
+      return [];
+    }
+    if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
+      } catch {
+        return [];
+      }
+    }
+    if (trimmed.includes(',')) {
+      return trimmed.split(',').map(s => s.trim()).filter(Boolean);
+    }
+    return [trimmed];
+  }
+  if (typeof rawValue === 'object') {
+    return Object.values(rawValue).filter(v => typeof v === 'string' && v.trim() !== '');
+  }
+  return [];
+}
 
 /**
- * Returns clean candidate folder names for searching storage buckets and local photo directories.
+ * Returns clean candidate names/slugs for matching specimen metadata.
  * Strips out author citations like "(L.) Sweet" from botanical names.
  */
 export function getFolderCandidates(plant, fallbackSlug = '') {
   if (!plant && !fallbackSlug) return [];
   const candidates = new Set();
-  
+
   if (plant) {
-    // 1. Exact full botanical name with author citation
     if (plant.name) {
       candidates.add(plant.name);
-      const mapped = FOLDER_ALIAS_MAP[plant.name.toLowerCase().trim()];
-      if (mapped) candidates.add(mapped);
+      const cleanName = plant.name.replace(/\([^)]*\)/g, '').trim();
+      if (cleanName) candidates.add(cleanName);
     }
     if (plant.classification?.species) {
       candidates.add(plant.classification.species);
-      const mapped = FOLDER_ALIAS_MAP[plant.classification.species.toLowerCase().trim()];
-      if (mapped) candidates.add(mapped);
+      const cleanSpecies = plant.classification.species.replace(/\([^)]*\)/g, '').trim();
+      if (cleanSpecies) candidates.add(cleanSpecies);
     }
-
-    // 2. Clean name without author citations in parentheses
-    if (plant.name) {
-      const cleanName = plant.name.replace(/\([^\)]*\)/g, '').trim();
-      if (cleanName) {
-        candidates.add(cleanName);
-        const mapped = FOLDER_ALIAS_MAP[cleanName.toLowerCase().trim()];
-        if (mapped) candidates.add(mapped);
-      }
-    }
-    if (plant.classification?.species) {
-      const cleanSpecies = plant.classification.species.replace(/\([^\)]*\)/g, '').trim();
-      if (cleanSpecies) {
-        candidates.add(cleanSpecies);
-        const mapped = FOLDER_ALIAS_MAP[cleanSpecies.toLowerCase().trim()];
-        if (mapped) candidates.add(mapped);
-      }
-    }
-
-    // 3. Slugs and IDs
     if (plant.slug) candidates.add(plant.slug);
     if (plant.id) candidates.add(plant.id);
   }
-  
-  if (fallbackSlug) candidates.add(fallbackSlug);
-  
+
+  if (fallbackSlug) {
+    candidates.add(fallbackSlug);
+  }
+
   return Array.from(candidates).filter(Boolean);
 }
 
+/**
+ * Resolves specimen image URLs, considering only remote URLs (http/https)
+ * and inline/uploaded browser data URIs. Local filesystem/public paths are ignored.
+ */
 export function resolveImageUrl(url) {
   if (!url || typeof url !== 'string') return '';
   const cleanUrl = url.trim();
   if (!cleanUrl || cleanUrl.toLowerCase() === 'null' || cleanUrl.toLowerCase() === 'undefined') return '';
 
-  let clean = decodeURIComponent(cleanUrl).replace(/\\/g, '/');
-
-  // Match: ...plant_images/<speciesFolder>/<organ>/<filename>
-  const match = clean.match(/(?:plant_images|public)\/([^\/]+)\/([^\/]+)\/([^\/]+)$/i);
-  if (match) {
-    const [_, speciesFolder, organ, filename] = match;
-    const mapped = FOLDER_ALIAS_MAP[speciesFolder.toLowerCase().trim()] || speciesFolder;
-    return `/plant_images/${encodeURIComponent(mapped)}/${organ.toLowerCase()}/${encodeURIComponent(filename)}`;
+  if (/^(https?:\/\/|data:|blob:)/i.test(cleanUrl)) {
+    return cleanUrl;
   }
 
-  // Fallback for general Supabase storage URL match
-  const generalMatch = cleanUrl.match(/\/storage\/v1\/object\/public\/plant_images\/(.+)$/i);
-  if (generalMatch && generalMatch[1]) {
-    return `/plant_images/${generalMatch[1]}`;
-  }
-
-  return cleanUrl;
+  // Ignore local /plant_images/ or public/ paths
+  return '';
 }
 
 /**
- * Image error handler fallback:
- * Recovers images with author citations or casing mismatches using FOLDER_ALIAS_MAP.
+ * Image error handler fallback (no local path fallbacks).
  */
-export function handleImageError(e) {
-  const currentSrc = decodeURIComponent(e.currentTarget.src || '');
-  
-  const m = currentSrc.match(/\/plant_images\/([^\/]+)\/([^\/]+)\/([^\/]+)$/i);
-  if (m) {
-    const [_, folder, organ, file] = m;
-    const mapped = FOLDER_ALIAS_MAP[folder.toLowerCase().trim()];
-    if (mapped && mapped !== folder) {
-      const fixedSrc = `/plant_images/${encodeURIComponent(mapped)}/${organ.toLowerCase()}/${encodeURIComponent(file)}`;
-      if (e.currentTarget.src !== window.location.origin + fixedSrc) {
-        e.currentTarget.src = fixedSrc;
-        return;
-      }
-    }
-  }
-}
+export function handleImageError() {}
 
 
 const plantCache = new Map();
@@ -144,7 +98,7 @@ export function getCustomPlants() {
   }
 }
 
-export function saveCustomPlant(plant) {
+export async function saveCustomPlant(plant) {
   if (!plant || !plant.name) {
     throw new Error('Plant record must contain a valid botanical name.');
   }
@@ -162,9 +116,10 @@ export function saveCustomPlant(plant) {
     throw new Error('Storage limit reached or failed to persist plant. Try reducing image sizes.');
   }
 
-  // Clear in-memory caches
+  // Clear in-memory caches immediately after local save
   allPlantsCache = null;
   plantCache.clear();
+
   return plant;
 }
 
@@ -186,10 +141,18 @@ export async function fetchAllPlants() {
     return allPlantsCache;
   }
 
-  const customPlants = getCustomPlants();
-  const combined = [...staticPlantCatalog, ...customPlants];
+  // Merge static catalog and custom admin-added plants
+  const plantMap = new Map();
+  staticPlantCatalog.forEach(p => {
+    if (p.slug) plantMap.set(p.slug, p);
+    if (p.id) plantMap.set(p.id, p);
+  });
+  getCustomPlants().forEach(p => {
+    if (p.slug) plantMap.set(p.slug, p);
+    if (p.id) plantMap.set(p.id, p);
+  });
 
-  allPlantsCache = combined.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  allPlantsCache = Array.from(new Set(plantMap.values())).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   allPlantsCache.forEach(p => {
     if (p.slug) plantCache.set(p.slug, p);
     if (p.id) plantCache.set(p.id, p);
@@ -204,8 +167,14 @@ export async function fetchPlantBySlug(slug) {
   if (plantCache.has(slug)) return plantCache.get(slug);
   if (plantCache.has(decoded)) return plantCache.get(decoded);
 
-  const all = await fetchAllPlants();
-  const plant = all.find(p => p.slug === slug || p.id === slug || p.slug === decoded || p.id === decoded) || null;
+  const staticFallback = staticPlantCatalog.find(
+    p => p.slug === slug || p.id === slug || p.slug === decoded || p.id === decoded
+  ) || null;
+
+  const customFallback = getCustomPlants().find(
+    p => p.slug === slug || p.id === slug || p.slug === decoded || p.id === decoded
+  ) || null;
+  const plant = customFallback || staticFallback;
   if (plant) {
     plantCache.set(slug, plant);
     plantCache.set(decoded, plant);
@@ -231,20 +200,20 @@ export function extractAllPlantImages(plant, storageImages = []) {
     let dedupKey = lower;
     try {
       dedupKey = decodeURIComponent(resolvedUrl).toLowerCase();
-    } catch (e) {
+    } catch {
       dedupKey = lower;
     }
 
     if (
-      !resolvedUrl || 
-      resolvedUrl.endsWith('/') || 
-      lower === 'null' || 
-      lower === 'undefined' || 
-      lower.endsWith('/null') || 
-      lower.endsWith('/undefined') || 
+      !resolvedUrl ||
+      resolvedUrl.endsWith('/') ||
+      lower === 'null' ||
+      lower === 'undefined' ||
+      lower.endsWith('/null') ||
+      lower.endsWith('/undefined') ||
       addedUrls.has(dedupKey)
     ) return;
-    
+
     addedUrls.add(dedupKey);
     const fileName = name || decodeURIComponent((resolvedUrl.split('/').pop() || '').split('?')[0]);
     allImages.push({
@@ -265,7 +234,7 @@ export function extractAllPlantImages(plant, storageImages = []) {
       if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
         try {
           parsed = JSON.parse(trimmed);
-        } catch (e) {
+        } catch {
           parsed = [trimmed];
         }
       } else if (trimmed.includes(',')) {
@@ -296,10 +265,6 @@ export function extractAllPlantImages(plant, storageImages = []) {
         }
       }
     });
-
-    if (allImages.length > 0) {
-      return allImages;
-    }
   }
 
   // 2. DB organFolderImages (habit, stem, leaf, flower, fruit)
@@ -338,10 +303,10 @@ export function getOrganImagesMap(plant, storageImages = []) {
     const key = img.organ.toLowerCase();
     const matchedKey = key.includes('habit') ? 'habit'
       : key.includes('stem') ? 'stem'
-      : key.includes('leaf') ? 'leaf'
-      : key.includes('flower') ? 'flower'
-      : key.includes('fruit') ? 'fruit'
-      : key;
+        : key.includes('leaf') ? 'leaf'
+          : key.includes('flower') ? 'flower'
+            : key.includes('fruit') ? 'fruit'
+              : key;
     if (!map[matchedKey]) map[matchedKey] = [];
     if (!map[matchedKey].includes(cleanUrl)) {
       map[matchedKey].push(cleanUrl);

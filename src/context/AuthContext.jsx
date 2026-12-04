@@ -1,10 +1,8 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { supabase } from '../services/supabaseClient';
 import {
   backendSignIn,
   backendSignUp,
   backendSignOut,
-  syncUserProfile,
   validateIdentifier,
   initiateMfaPasswordReset,
   resendMfaCode,
@@ -14,40 +12,16 @@ import {
   maskMobile,
   DEMO_CREDENTIALS,
 } from '../services/authService';
+import {
+  getActiveOfflineSession,
+  setActiveOfflineSession,
+  clearActiveOfflineSession,
+} from '../services/offlineDb';
 
 const AuthContext = createContext(null);
 
-async function loadUserProfile(sessionUser) {
-  if (!sessionUser) {
-    return { role: 'student', displayName: 'User', email: '', mobile: '' };
-  }
-
-  let role = 'student';
-  let displayName = (sessionUser.email || sessionUser.phone || 'User').split('@')[0];
-  let email = sessionUser.email || '';
-  let mobile = sessionUser.phone || '';
-
-  if (!supabase) {
-    return { role, displayName, email, mobile };
-  }
-
-  try {
-    const profile = await syncUserProfile(sessionUser);
-    if (profile) {
-      if (profile.role) role = profile.role.toLowerCase();
-      if (profile.display_name) displayName = profile.display_name;
-      if (profile.email) email = profile.email;
-      if (profile.mobile) mobile = profile.mobile;
-    }
-  } catch (e) {
-    console.warn('Profile sync notice:', e.message);
-  }
-
-  return { role, displayName, email, mobile };
-}
-
 export function AuthProvider({ children }) {
-  // Session and role derived strictly from Supabase Auth & PostgreSQL profiles
+  // Session and role derived from local offline database
   const [user, setUser] = useState(null);
   const [userRole, setUserRole] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -55,40 +29,20 @@ export function AuthProvider({ children }) {
   const [authError, setAuthError] = useState('');
   const [authSuccess, setAuthSuccess] = useState('');
 
-  // Initialize session from Supabase on mount
+  // Initialize session from local storage on mount
   useEffect(() => {
     let isMounted = true;
 
-    async function checkCurrentSession() {
-      // 1. Check live Supabase Auth session first
-      if (supabase) {
-        try {
-          const { data: { session } } = await supabase.auth.getSession();
-
-          if (session?.user && isMounted) {
-            const profile = await loadUserProfile(session.user);
-
-            if (isMounted) {
-              setUser({
-                id: session.user.id,
-                identifier: session.user.email || session.user.phone || 'User',
-                email: profile.email || session.user.email || '',
-                mobile: profile.mobile || session.user.phone || '',
-                role: profile.role,
-                displayName: profile.displayName,
-              });
-              setUserRole(profile.role);
-              setLoading(false);
-              return;
-            }
-          }
-        } catch (err) {
-          console.warn('Live session check notice:', err);
-        }
-      }
-
-      // 2. Fallback to quick role session if offline or unseeded
+    function checkCurrentSession() {
       try {
+        const activeUser = getActiveOfflineSession();
+        if (activeUser && activeUser.role && isMounted) {
+          setUser(activeUser);
+          setUserRole(activeUser.role.toLowerCase());
+          setLoading(false);
+          return;
+        }
+
         const quickSaved = localStorage.getItem('flora_quick_session') || localStorage.getItem('flora_quick_admin');
         if (quickSaved) {
           const parsed = JSON.parse(quickSaved);
@@ -112,40 +66,8 @@ export function AuthProvider({ children }) {
 
     checkCurrentSession();
 
-    if (!supabase) return;
-
-    const { data: authListener } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        if (event === 'SIGNED_OUT' || !session?.user) {
-          const isQuick = localStorage.getItem('flora_quick_session') || localStorage.getItem('flora_quick_admin');
-          if (isQuick) return; // Retain active quick session
-          if (isMounted) {
-            setUser(null);
-            setUserRole(null);
-            setLoading(false);
-          }
-        } else if (session?.user) {
-          const profile = await loadUserProfile(session.user);
-
-          if (isMounted) {
-            setUser({
-              id: session.user.id,
-              identifier: session.user.email || session.user.phone || 'User',
-              email: profile.email || session.user.email || '',
-              mobile: profile.mobile || session.user.phone || '',
-              role: profile.role,
-              displayName: profile.displayName,
-            });
-            setUserRole(profile.role);
-            setLoading(false);
-          }
-        }
-      }
-    );
-
     return () => {
       isMounted = false;
-      authListener?.subscription?.unsubscribe();
     };
   }, []);
 
@@ -164,6 +86,7 @@ export function AuthProvider({ children }) {
         return false;
       }
 
+      setActiveOfflineSession(res.user);
       setUser(res.user);
       setUserRole(res.user.role);
       setAuthSuccess(`Welcome back, ${res.user.displayName || res.user.identifier}!`);
@@ -196,13 +119,10 @@ export function AuthProvider({ children }) {
         return false;
       }
 
+      setActiveOfflineSession(res.user);
       setUser(res.user);
       setUserRole(res.user.role);
-      if (res.needsVerification) {
-        setAuthSuccess(res.message || 'Account registered! Please verify your email.');
-      } else {
-        setAuthSuccess('Account registered successfully! Profile saved in Supabase.');
-      }
+      setAuthSuccess('Account registered successfully! Profile saved locally.');
       return true;
     } catch (err) {
       setLoading(false);
@@ -211,7 +131,7 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // Quick 1-Click Role Login (Authenticates against offline database & Supabase)
+  // Quick 1-Click Role Login (Authenticates against offline database)
   const quickLoginAs = async (targetRole = 'student') => {
     const roleNormalized = (targetRole || 'student').toLowerCase();
     const demo = DEMO_CREDENTIALS[roleNormalized] || DEMO_CREDENTIALS.student;
@@ -220,14 +140,14 @@ export function AuthProvider({ children }) {
     setAuthError('');
     setAuthSuccess('');
 
-    // Sign in via backendSignIn (uses offline database + cloud sync)
     const res = await backendSignIn({ identifier: demo.email, password: demo.password });
 
     if (res.success && res.user) {
+      setActiveOfflineSession(res.user);
       setUser(res.user);
       setUserRole(res.user.role);
       setLoading(false);
-      setAuthSuccess(`Logged in as ${res.user.displayName}! Profile active in database.`);
+      setAuthSuccess(`Logged in as ${res.user.displayName}! Profile active in local database.`);
       return true;
     }
 
@@ -245,6 +165,7 @@ export function AuthProvider({ children }) {
     try {
       localStorage.removeItem('flora_quick_session');
       localStorage.removeItem('flora_quick_admin');
+      clearActiveOfflineSession();
     } catch {
       // ignore
     }

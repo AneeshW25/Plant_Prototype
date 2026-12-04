@@ -51,64 +51,6 @@ export const botanicalFamiliesData = {
       'Flowers generally small, with 4–5 sepals and 4–5 petals.',
       'Disc usually conspicuous, surrounding the ovary/stamens.',
       'Fruit predominantly a drupe, generally one-seeded.'
-    ],
-    diagnosticFeaturesWithMedia: [
-      {
-        feature: 'Trees or shrubs, rarely climbers.',
-        organ: 'Habit',
-        species: 'Anacardium occidentale L.',
-        imageUrl: '/plant_images/Anacardium occidentale/habit/Fig.10.jpg',
-        fallbackUrl: '/plant_images/Anacardium%20occidentale%20L./habit/Fig.10.jpg',
-        caption: 'Habit: Spreading woody tree / large shrub (Anacardium occidentale L.)'
-      },
-      {
-        feature: 'Alternate leaves, simple or pinnately compound.',
-        organ: 'Leaf',
-        species: 'Anacardium occidentale L.',
-        imageUrl: '/plant_images/Anacardium occidentale/leaf/Fig.9.jpg',
-        fallbackUrl: '/plant_images/Anacardium%20occidentale%20L./leaf/Fig.9.jpg',
-        caption: 'Alternate, simple, coriaceous leaves with prominent venation (Anacardium occidentale L.)'
-      },
-      {
-        feature: 'Stipules absent.',
-        organ: 'Leaf',
-        species: 'Mangifera indica L.',
-        imageUrl: '/plant_images/Mangifera indica/leaf/Fig.5.jpg',
-        fallbackUrl: '/plant_images/Mangifera%20indica%20L./leaf/Fig.5.jpg',
-        caption: 'Exstipulate leaf petiole attachment showing complete absence of stipules (Mangifera indica L.)'
-      },
-      {
-        feature: 'Plant commonly produces resinous/gummy exudate.',
-        organ: 'Stem',
-        species: 'Anacardium occidentale L.',
-        imageUrl: '/plant_images/Anacardium occidentale/stem/Fig.1.jpg',
-        fallbackUrl: '/plant_images/Anacardium%20occidentale%20L./stem/Fig.1.jpg',
-        caption: 'Resinous bark with characteristic secretory channels exuding gummy exudate (Anacardium occidentale L.)'
-      },
-      {
-        feature: 'Flowers generally small, with 4–5 sepals and 4–5 petals.',
-        organ: 'Flower',
-        species: 'Mangifera indica L.',
-        imageUrl: '/plant_images/Mangifera indica/flower/Fig.23.jpg',
-        fallbackUrl: '/plant_images/Mangifera%20indica%20L./flower/Fig.23.jpg',
-        caption: 'Small pentamerous flower with 4–5 sepals and 4–5 petals (Mangifera indica L.)'
-      },
-      {
-        feature: 'Disc usually conspicuous, surrounding the ovary/stamens.',
-        organ: 'Flower',
-        species: 'Mangifera indica L.',
-        imageUrl: '/plant_images/Mangifera indica/flower/Fig.33.jpg',
-        fallbackUrl: '/plant_images/Mangifera%20indica%20L./flower/Fig.33.jpg',
-        caption: 'Conspicuous fleshy 5-lobed annular disc surrounding the ovary and stamens (Mangifera indica L.)'
-      },
-      {
-        feature: 'Fruit predominantly a drupe, generally one-seeded.',
-        organ: 'Fruit',
-        species: 'Mangifera indica L.',
-        imageUrl: '/plant_images/Mangifera indica/fruit/Fig.36.jpg',
-        fallbackUrl: '/plant_images/Mangifera%20indica%20L./fruit/Fig.36.jpg',
-        caption: 'Fleshy drupe with woody endocarp enclosing a single seed (Mangifera indica L.)'
-      }
     ]
   },
 

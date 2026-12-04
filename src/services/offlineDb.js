@@ -4,7 +4,7 @@
  * Provides resilient, zero-config local persistent storage for FloraIndex profiles & users.
  * - Stores tables: 'profiles' and 'users' in browser persistent storage.
  * - Mirrors PostgreSQL public.profiles schema.
- * - Works 100% offline, in static deployments (Vercel, Netlify, Cloudflare), and syncs with Supabase.
+ * - Works 100% offline and in static deployments (Vercel, Netlify, Cloudflare).
  * - Allows live querying, table viewing, and JSON export/import.
  */
 
@@ -466,5 +466,56 @@ export function resetOfflineDatabaseToDefaults() {
     return true;
   } catch {
     return false;
+  }
+}
+
+/**
+ * Update a user's password in the offline database by email, mobile, or identifier.
+ */
+export function updateOfflineUserPassword(identifier, newPassword) {
+  if (!identifier || !newPassword) return false;
+  const user = findOfflineUserByIdentifier(identifier);
+  if (!user) return false;
+
+  try {
+    const users = getOfflineUsers().map((u) =>
+      u.id === user.id ? { ...u, password: String(newPassword).trim() } : u
+    );
+    localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+    notifyDatabaseChanged();
+    return true;
+  } catch (err) {
+    console.error('Failed to update offline user password:', err);
+    return false;
+  }
+}
+
+/**
+ * Persist, read, and clear the active user session in localStorage.
+ */
+export function getActiveOfflineSession() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setActiveOfflineSession(user) {
+  try {
+    if (user) {
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(user));
+    }
+  } catch (err) {
+    console.warn('Failed to persist active session:', err);
+  }
+}
+
+export function clearActiveOfflineSession() {
+  try {
+    localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+  } catch {
+    // ignore
   }
 }

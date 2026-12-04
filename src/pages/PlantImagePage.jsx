@@ -87,11 +87,11 @@ export default function PlantImagePage() {
           </div>
 
           {currentImageUrl && (
-            <a 
-              href={currentImageUrl} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="pill active" 
+            <a
+              href={currentImageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pill active"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1rem', textDecoration: 'none' }}
             >
               Open Full Resolution <ExternalLink size={16} />
@@ -120,9 +120,9 @@ export default function PlantImagePage() {
         {/* Main Display Image */}
         <div style={{ background: '#000', borderRadius: 'var(--radius-md)', overflow: 'hidden', textAlign: 'center', padding: '1rem', border: '1px solid rgba(255,255,255,0.1)' }}>
           {currentImageUrl ? (
-            <img 
-              src={currentImageUrl} 
-              alt="" 
+            <img
+              src={currentImageUrl}
+              alt=""
               style={{ maxWidth: '100%', maxHeight: '600px', objectFit: 'contain', borderRadius: 'var(--radius-sm)' }}
               onError={handleImageError}
             />
@@ -131,7 +131,7 @@ export default function PlantImagePage() {
               <Camera size={48} style={{ opacity: 0.5, marginBottom: '1rem' }} />
               <h3>No {categoryTitle} Images Uploaded Yet</h3>
               <p style={{ marginTop: '0.5rem', fontSize: '0.88rem' }}>
-                Upload image files into <code style={{ color: 'var(--primary-light)' }}>plant_images/{plant.name}/{currentCategoryKey}/</code> in Supabase Storage.
+                No specimen images are currently registered for <code style={{ color: 'var(--primary-light)' }}>{plant.name} ({currentCategoryKey})</code>.
               </p>
             </div>
           )}

@@ -746,8 +746,7 @@ export default function LoginPage() {
             }}>
               <strong>Default Database Accounts:</strong><br />
               • Student: <code>student@floraindex.org</code> (Mobile: <code>9876543210</code>) / Pass: <code>StudentPass123!</code><br />
-              • Botanist: <code>botanist@floraindex.org</code> (Mobile: <code>9876543211</code>) / Pass: <code>BotanistPass123!</code><br />
-              <span style={{ opacity: 0.85 }}>Run <code>tools/supabase-auth-schema.sql</code> in Supabase to sync these accounts into your <code>profiles</code> table.</span>
+              • Botanist: <code>botanist@floraindex.org</code> (Mobile: <code>9876543211</code>) / Pass: <code>BotanistPass123!</code>
             </div>
           </div>
         )}

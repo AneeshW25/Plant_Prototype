@@ -27,7 +27,7 @@ dist-ssr
 .env
 .env.*
 
-# Large media & plant photo directories (fetched directly from Supabase Storage)
+# Large media & plant photo directories
 public/plant_images/
 organized_photos/
 images_input/

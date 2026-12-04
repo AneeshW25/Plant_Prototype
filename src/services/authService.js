@@ -1,8 +1,10 @@
-import { supabase } from './supabaseClient.js';
 import {
   registerOfflineUser,
   verifyOfflineCredentials,
-  upsertOfflineProfile,
+  findOfflineProfileByIdentifier,
+  findOfflineUserByIdentifier,
+  updateOfflineUserPassword,
+  clearActiveOfflineSession,
 } from './offlineDb.js';
 
 // Pre-seeded default credentials for roles (student by default, botanist, and admin)
@@ -180,7 +182,7 @@ export async function backendSignUp({ fullName, email, mobile, password, role = 
   const cleanMobile = mobileVal.value;
   const chosenRole = (role || 'student').toLowerCase() === 'botanist' ? 'botanist' : 'student';
 
-  // 1. Guarantee registration and persistence in the local offline database first
+  // Guarantee registration and persistence in the local offline database
   const offlineResult = registerOfflineUser({
     fullName: cleanName,
     email: cleanEmail,
@@ -193,165 +195,16 @@ export async function backendSignUp({ fullName, email, mobile, password, role = 
     return { success: false, error: offlineResult.error };
   }
 
-  // 2. Attempt Supabase cloud sync in background (if configured)
-  if (supabase) {
-    try {
-      const authPayload = {
-        email: cleanEmail,
-        password: cleanPass,
-        options: {
-          data: {
-            full_name: cleanName,
-            display_name: cleanName,
-            email: cleanEmail,
-            mobile: cleanMobile,
-            identifier: cleanEmail,
-            role: chosenRole,
-          },
-        },
-      };
-
-      const { data, error } = await supabase.auth.signUp(authPayload);
-
-      if (data?.user && data?.session) {
-        await syncUserProfile(data.user, {
-          email: cleanEmail,
-          mobile: cleanMobile,
-          fullName: cleanName,
-          role: chosenRole,
-        });
-      }
-
-      if (error) {
-        console.warn('Supabase cloud background sync note:', error.message);
-      }
-    } catch (cloudErr) {
-      console.warn('Supabase cloud registration note:', cloudErr.message);
-    }
-  }
-
   return {
     success: true,
     user: offlineResult.user,
     profile: offlineResult.profile,
-    message: 'Account registered successfully! Profile saved in database.',
+    message: 'Account registered successfully! Profile saved in local database.',
   };
 }
 
 /**
- * Ensures user profile is synchronized and persisted in public.profiles.
- * Safely inserts or updates the profile without failing on missing columns or empty strings.
- */
-export async function syncUserProfile(user, fallbackMeta = {}) {
-  if (!supabase || !user?.id) return null;
-
-  const meta = user.user_metadata || {};
-  const emailVal = user.email || meta.email || fallbackMeta.email || null;
-
-  // Clean mobile: strictly 10 digits or null (never empty string '')
-  const rawMobile = meta.mobile || fallbackMeta.mobile || user.phone || '';
-  const digits = String(rawMobile).replace(/\D/g, '');
-  const cleanMobile = digits.length === 10 ? digits : digits.length > 10 ? digits.slice(-10) : null;
-
-  const rawName = meta.display_name || meta.full_name || fallbackMeta.fullName || fallbackMeta.displayName || '';
-  const cleanName = rawName.trim() || (emailVal ? emailVal.split('@')[0] : 'User');
-
-  const rawRole = meta.role || fallbackMeta.role || 'student';
-  const cleanRole = String(rawRole).toLowerCase() === 'botanist' ? 'botanist' : String(rawRole).toLowerCase() === 'admin' ? 'admin' : 'student';
-
-  // Guarantee sync to offline database table
-  upsertOfflineProfile({
-    id: user.id,
-    email: emailVal,
-    mobile: cleanMobile,
-    identifier: emailVal || cleanMobile || 'user',
-    display_name: cleanName,
-    role: cleanRole,
-  });
-
-  try {
-    // 1. Check if profile already exists in Supabase public.profiles
-    const { data: existing } = await supabase
-      .from('profiles')
-      .select('id, email, mobile, identifier, display_name, role')
-      .eq('id', user.id)
-      .maybeSingle();
-
-    if (existing) {
-      const updates = {};
-      let needsUpdate = false;
-
-      if (!existing.mobile && cleanMobile) {
-        updates.mobile = cleanMobile;
-        needsUpdate = true;
-      }
-      if (!existing.display_name && cleanName) {
-        updates.display_name = cleanName;
-        needsUpdate = true;
-      }
-      if (!existing.email && emailVal) {
-        updates.email = emailVal;
-        needsUpdate = true;
-      }
-
-      if (needsUpdate) {
-        await supabase
-          .from('profiles')
-          .update(updates)
-          .eq('id', user.id);
-        return { ...existing, ...updates };
-      }
-      return existing;
-    }
-
-    // 2. Profile does not exist yet: insert into public.profiles
-    const profilePayload = {
-      id: user.id,
-      email: emailVal,
-      mobile: cleanMobile,
-      identifier: emailVal || cleanMobile || 'user',
-      display_name: cleanName,
-      role: cleanRole,
-    };
-
-    const { data: inserted, error: insertErr } = await supabase
-      .from('profiles')
-      .upsert(profilePayload, { onConflict: 'id' })
-      .select('id, email, mobile, identifier, display_name, role')
-      .maybeSingle();
-
-    if (insertErr) {
-      console.warn('Primary profile upsert note:', insertErr.message);
-      // Fallback: upsert without role in case column permissions require it
-      const fallbackPayload = {
-        id: user.id,
-        email: emailVal,
-        mobile: cleanMobile,
-        identifier: emailVal || cleanMobile || 'user',
-        display_name: cleanName,
-      };
-
-      const { data: fbInserted, error: fbErr } = await supabase
-        .from('profiles')
-        .upsert(fallbackPayload, { onConflict: 'id' })
-        .select('id, email, mobile, identifier, display_name, role')
-        .maybeSingle();
-
-      if (fbErr) {
-        console.error('Fallback profile upsert failed:', fbErr.message);
-      }
-      return fbInserted || profilePayload;
-    }
-
-    return inserted || profilePayload;
-  } catch (err) {
-    console.error('Exception during syncUserProfile:', err);
-    return null;
-  }
-}
-
-/**
- * Backend Sign In: Authenticates via Supabase Auth and guarantees profile exists in public.profiles.
+ * Backend Sign In: Authenticates against the local offline database.
  */
 export async function backendSignIn({ identifier, password }) {
   const validation = validateIdentifier(identifier);
@@ -365,18 +218,8 @@ export async function backendSignIn({ identifier, password }) {
   }
 
   const cleanId = validation.value;
-
-  // 1. Check offline persistent database first (instant, works offline & hosted)
   const offlineCheck = verifyOfflineCredentials({ identifier: cleanId, password: cleanPass });
   if (offlineCheck.success) {
-    // Background cloud session attempt if Supabase is connected
-    if (supabase && offlineCheck.user.email) {
-      supabase.auth.signInWithPassword({
-        email: offlineCheck.user.email,
-        password: cleanPass,
-      }).catch(() => { });
-    }
-
     return {
       success: true,
       user: offlineCheck.user,
@@ -384,133 +227,17 @@ export async function backendSignIn({ identifier, password }) {
     };
   }
 
-  // 2. If not found in offline database, try live Supabase cloud auth
-  if (!supabase) {
-    return {
-      success: false,
-      error: 'Invalid email/mobile or password.',
-    };
-  }
-
-  try {
-    let authEmail = null;
-
-    if (validation.type === 'email') {
-      authEmail = cleanId;
-    } else {
-      // 10-digit mobile number: resolve to registered email
-      try {
-        const { data: resolvedEmail } = await supabase.rpc('get_auth_email_by_identifier', {
-          p_identifier: cleanId,
-        });
-        if (resolvedEmail && typeof resolvedEmail === 'string' && resolvedEmail.includes('@')) {
-          authEmail = resolvedEmail;
-        }
-      } catch (e) {
-        console.warn('RPC mobile-to-email resolution notice:', e.message);
-      }
-
-      // If RPC is pending execution, check default pre-seeded credentials
-      if (!authEmail) {
-        for (const roleKey of Object.keys(DEMO_CREDENTIALS)) {
-          if (DEMO_CREDENTIALS[roleKey].mobile === cleanId) {
-            authEmail = DEMO_CREDENTIALS[roleKey].email;
-            break;
-          }
-        }
-      }
-    }
-
-    let authResult = null;
-    if (authEmail) {
-      authResult = await supabase.auth.signInWithPassword({
-        email: authEmail,
-        password: cleanPass,
-      });
-    } else {
-      const phoneFormatted = cleanId.startsWith('+') ? cleanId : `+91${cleanId}`;
-      authResult = await supabase.auth.signInWithPassword({
-        phone: phoneFormatted,
-        password: cleanPass,
-      });
-    }
-
-    const { data, error } = authResult || {};
-
-    if (error) {
-      if (error.message?.toLowerCase().includes('fetch failed')) {
-        return {
-          success: false,
-          error: 'Unable to connect, please try again.',
-        };
-      }
-      if (error.message?.toLowerCase().includes('email not confirmed')) {
-        return {
-          success: false,
-          error: 'Email address not yet confirmed. Please verify your email inbox or disable "Confirm email" in Supabase Authentication settings.',
-        };
-      }
-      if (error.message?.toLowerCase().includes('database error querying schema')) {
-        return {
-          success: false,
-          error: 'Supabase auth schema conflict detected. Please run the updated tools/supabase-auth-schema.sql in your Supabase SQL Editor to restore clean auth tables.',
-        };
-      }
-      return {
-        success: false,
-        error: error.message || 'Invalid email/mobile or password.',
-      };
-    }
-
-    if (!data?.user) {
-      return {
-        success: false,
-        error: 'Unable to sign in. User record not returned.',
-      };
-    }
-
-    // Synchronize and verify profile in public.profiles table
-    const profile = await syncUserProfile(data.user, {
-      identifier: cleanId,
-      email: data.user.email || authEmail || (validation.type === 'email' ? cleanId : null),
-      mobile: validation.type === 'mobile' ? cleanId : null,
-    });
-
-    const userRole = (profile?.role || data.user.user_metadata?.role || 'student').toLowerCase();
-    const displayName = profile?.display_name || data.user.user_metadata?.display_name || data.user.user_metadata?.full_name || cleanId.split('@')[0];
-    const userEmail = profile?.email || data.user.email || authEmail || (validation.type === 'email' ? cleanId : '');
-    const userMobile = profile?.mobile || data.user.user_metadata?.mobile || (validation.type === 'mobile' ? cleanId : '');
-
-    const appUser = {
-      id: data.user.id,
-      identifier: cleanId,
-      email: userEmail,
-      mobile: userMobile,
-      role: userRole,
-      displayName,
-      loginTime: new Date().toISOString(),
-    };
-
-    return { success: true, user: appUser, session: data.session };
-  } catch {
-    return {
-      success: false,
-      error: 'Unable to connect, please try again.',
-    };
-  }
+  return {
+    success: false,
+    error: 'Invalid email/mobile or password.',
+  };
 }
 
 /**
  * Backend Sign Out
  */
 export async function backendSignOut() {
-  if (supabase) {
-    try {
-      await supabase.auth.signOut();
-    } catch (e) {
-      console.warn('Supabase sign-out notice:', e.message);
-    }
-  }
+  clearActiveOfflineSession();
 }
 
 // ========================================================
@@ -567,35 +294,17 @@ export async function initiateMfaPasswordReset(identifier) {
   let targetName = 'User';
   let userId = null;
 
-  // 1. Resolve user contact channels from Supabase or known session
-  if (supabase) {
-    try {
-      // Query profiles table
-      const query = supabase
-        .from('profiles')
-        .select('id, email, mobile, display_name');
-
-      if (validation.type === 'email') {
-        query.eq('email', cleanId);
-      } else {
-        const phoneClean = cleanId.replace(/[\s\-()]/g, '');
-        query.or(`mobile.eq.${phoneClean},mobile.eq.+91${phoneClean}`);
-      }
-
-      const { data: profile } = await query.maybeSingle();
-
-      if (profile) {
-        userId = profile.id;
-        targetEmail = profile.email || (validation.type === 'email' ? cleanId : '');
-        targetMobile = profile.mobile || (validation.type === 'mobile' ? cleanId : '');
-        targetName = profile.display_name || 'User';
-      }
-    } catch (e) {
-      console.warn('Profile resolution notice:', e.message);
-    }
+  // 1. Resolve user contact channels from local offline database
+  const profile = findOfflineProfileByIdentifier(cleanId);
+  const offlineUser = findOfflineUserByIdentifier(cleanId);
+  if (profile || offlineUser) {
+    userId = profile?.id || offlineUser?.id || null;
+    targetEmail = profile?.email || offlineUser?.email || (validation.type === 'email' ? cleanId : '');
+    targetMobile = profile?.mobile || offlineUser?.mobile || (validation.type === 'mobile' ? cleanId : '');
+    targetName = profile?.display_name || offlineUser?.fullName || 'User';
   }
 
-  // Fallbacks if user was registered locally or querying directly
+  // Fallbacks if querying directly
   if (!targetEmail && validation.type === 'email') {
     targetEmail = cleanId;
   }
@@ -618,18 +327,7 @@ export async function initiateMfaPasswordReset(identifier) {
   const resetToken = 'rst_' + Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
   const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes expiry
 
-  // 3. Trigger Supabase official email password reset if available
-  if (supabase && targetEmail && targetEmail.includes('@') && !targetEmail.endsWith('@floraindex.org')) {
-    try {
-      await supabase.auth.resetPasswordForEmail(targetEmail, {
-        redirectTo: window.location.origin + '/login',
-      });
-    } catch (emailErr) {
-      console.warn('Supabase reset email notice:', emailErr.message);
-    }
-  }
-
-  // 4. Save challenge state
+  // 3. Save challenge state
   mfaSessionStore.set(challengeId, {
     challengeId,
     userId,
@@ -695,15 +393,6 @@ export async function resendMfaCode({ challengeId, factor = 'both' }) {
   if (factor === 'email' || factor === 'both') {
     challenge.emailOtp = generate6DigitOtp();
     challenge.emailVerified = false;
-    if (supabase && challenge.email && !challenge.email.endsWith('@floraindex.org')) {
-      try {
-        await supabase.auth.resetPasswordForEmail(challenge.email, {
-          redirectTo: window.location.origin + '/login',
-        });
-      } catch (e) {
-        console.warn('Resend email notice:', e.message);
-      }
-    }
   }
 
   if (factor === 'mobile' || factor === 'both') {
@@ -846,19 +535,8 @@ export async function completeMfaPasswordReset({ challengeId, resetToken, newPas
     };
   }
 
-  // Update password in Supabase if session exists
-  if (supabase) {
-    try {
-      const { error: updateError } = await supabase.auth.updateUser({
-        password: cleanPass,
-      });
-      if (updateError) {
-        console.warn('Supabase updateUser notice:', updateError.message);
-      }
-    } catch (e) {
-      console.warn('Password update notice:', e.message);
-    }
-  }
+  // Update password in offline database
+  updateOfflineUserPassword(challenge.identifier || challenge.email || challenge.mobile, cleanPass);
 
   // Clean up challenge session
   mfaSessionStore.delete(challengeId);

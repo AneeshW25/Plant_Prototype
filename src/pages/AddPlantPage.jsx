@@ -122,6 +122,7 @@ export default function AddPlantPage() {
 
   // 4. Specimen Photos by Organ
   const [habitImages, setHabitImages] = useState([]);
+  const [stemImages, setStemImages] = useState([]);
   const [leafImages, setLeafImages] = useState([]);
   const [flowerImages, setFlowerImages] = useState([]);
   const [fruitImages, setFruitImages] = useState([]);
@@ -172,6 +173,7 @@ export default function AddPlantPage() {
     }
 
     if (organ === 'habit') setHabitImages(prev => [...prev, ...newUrls]);
+    if (organ === 'stem') setStemImages(prev => [...prev, ...newUrls]);
     if (organ === 'leaf') setLeafImages(prev => [...prev, ...newUrls]);
     if (organ === 'flower') setFlowerImages(prev => [...prev, ...newUrls]);
     if (organ === 'fruit') setFruitImages(prev => [...prev, ...newUrls]);
@@ -181,13 +183,14 @@ export default function AddPlantPage() {
 
   const handleRemovePhoto = (organ, index) => {
     if (organ === 'habit') setHabitImages(prev => prev.filter((_, i) => i !== index));
+    if (organ === 'stem') setStemImages(prev => prev.filter((_, i) => i !== index));
     if (organ === 'leaf') setLeafImages(prev => prev.filter((_, i) => i !== index));
     if (organ === 'flower') setFlowerImages(prev => prev.filter((_, i) => i !== index));
     if (organ === 'fruit') setFruitImages(prev => prev.filter((_, i) => i !== index));
   };
 
   // Final Form Submission
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     if (e) e.preventDefault();
     setErrorMessage('');
 
@@ -230,6 +233,14 @@ export default function AddPlantPage() {
       if (fruitDescription) traits.Fruit = { Description: fruitDescription };
       if (seedDescription) traits.Seed = { Description: seedDescription };
 
+      const organFolderImages = {
+        habit: habitImages,
+        stem: stemImages,
+        leaf: leafImages,
+        flower: flowerImages,
+        fruit: fruitImages
+      };
+
       // Build complete plant object
       const plantRecord = {
         id: slug,
@@ -248,24 +259,12 @@ export default function AddPlantPage() {
         fruitingSeason: fruitingSeason.trim(),
         description: overviewDescription.trim() || habitDescription.trim() || `${fullName} in family ${family.trim()}.`,
         traits: traits,
-        organFolderImages: {
-          habit: habitImages,
-          stem: [],
-          leaf: leafImages,
-          flower: flowerImages,
-          fruit: fruitImages
-        },
-        images: {
-          habit: habitImages,
-          stem: [],
-          leaf: leafImages,
-          flower: flowerImages,
-          fruit: fruitImages
-        },
+        organFolderImages,
+        images: organFolderImages,
         createdAt: new Date().toISOString()
       };
 
-      saveCustomPlant(plantRecord);
+      await saveCustomPlant(plantRecord);
       setSuccessMessage(`"${fullName}" has been published to the catalog!`);
 
       setTimeout(() => {
@@ -277,7 +276,7 @@ export default function AddPlantPage() {
     }
   };
 
-  const totalPhotosCount = habitImages.length + leafImages.length + flowerImages.length + fruitImages.length;
+  const totalPhotosCount = habitImages.length + stemImages.length + leafImages.length + flowerImages.length + fruitImages.length;
 
   return (
     <main className="page-container add-plant-page">
@@ -747,149 +746,48 @@ export default function AddPlantPage() {
             )}
 
             <div className="organ-photo-dropzones">
-              {/* Organ: Habit */}
-              <div className="organ-dropzone-card">
-                <div className="dropzone-head">
-                  <h3 className="dropzone-title">Habit Photos ({habitImages.length})</h3>
-                  <label className="btn-upload-photos">
-                    <Upload size={14} /> Add Photos
-                    <input
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      onChange={(e) => handlePhotoFilesSelected('habit', e.target.files)}
-                      style={{ display: 'none' }}
-                    />
-                  </label>
-                </div>
-                {habitImages.length === 0 ? (
-                  <div className="dropzone-empty-hint">No habit photos uploaded.</div>
-                ) : (
-                  <div className="photo-preview-grid">
-                    {habitImages.map((src, i) => (
-                      <div key={i} className="photo-thumb-wrap">
-                        <img src={src} alt={`Habit ${i + 1}`} className="photo-thumb" />
-                        <button
-                          type="button"
-                          onClick={() => handleRemovePhoto('habit', i)}
-                          className="btn-delete-thumb"
-                          title="Remove photo"
-                        >
-                          <X size={12} />
-                        </button>
-                      </div>
-                    ))}
+              {[
+                { key: 'habit', title: 'Habit Photos', list: habitImages, empty: 'No habit photos uploaded.' },
+                { key: 'stem', title: 'Stem & Bark Photos', list: stemImages, empty: 'No stem or bark photos uploaded.' },
+                { key: 'leaf', title: 'Leaf & Venation Photos', list: leafImages, empty: 'No leaf photos uploaded.' },
+                { key: 'flower', title: 'Flower & Dissection Photos', list: flowerImages, empty: 'No flower or dissection photos uploaded.' },
+                { key: 'fruit', title: 'Fruit & Seed Photos', list: fruitImages, empty: 'No fruit/seed photos uploaded.' }
+              ].map(({ key, title, list, empty }) => (
+                <div key={key} className="organ-dropzone-card">
+                  <div className="dropzone-head">
+                    <h3 className="dropzone-title">{title} ({list.length})</h3>
+                    <label className="btn-upload-photos">
+                      <Upload size={14} /> Add Photos
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        onChange={(e) => handlePhotoFilesSelected(key, e.target.files)}
+                        style={{ display: 'none' }}
+                      />
+                    </label>
                   </div>
-                )}
-              </div>
-
-              {/* Organ: Leaf */}
-              <div className="organ-dropzone-card">
-                <div className="dropzone-head">
-                  <h3 className="dropzone-title">Leaf & Venation Photos ({leafImages.length})</h3>
-                  <label className="btn-upload-photos">
-                    <Upload size={14} /> Add Photos
-                    <input
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      onChange={(e) => handlePhotoFilesSelected('leaf', e.target.files)}
-                      style={{ display: 'none' }}
-                    />
-                  </label>
+                  {list.length === 0 ? (
+                    <div className="dropzone-empty-hint">{empty}</div>
+                  ) : (
+                    <div className="photo-preview-grid">
+                      {list.map((src, i) => (
+                        <div key={i} className="photo-thumb-wrap">
+                          <img src={src} alt={`${title} ${i + 1}`} className="photo-thumb" />
+                          <button
+                            type="button"
+                            onClick={() => handleRemovePhoto(key, i)}
+                            className="btn-delete-thumb"
+                            title="Remove photo"
+                          >
+                            <X size={12} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                {leafImages.length === 0 ? (
-                  <div className="dropzone-empty-hint">No leaf photos uploaded.</div>
-                ) : (
-                  <div className="photo-preview-grid">
-                    {leafImages.map((src, i) => (
-                      <div key={i} className="photo-thumb-wrap">
-                        <img src={src} alt={`Leaf ${i + 1}`} className="photo-thumb" />
-                        <button
-                          type="button"
-                          onClick={() => handleRemovePhoto('leaf', i)}
-                          className="btn-delete-thumb"
-                          title="Remove photo"
-                        >
-                          <X size={12} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Organ: Flower & Dissection */}
-              <div className="organ-dropzone-card">
-                <div className="dropzone-head">
-                  <h3 className="dropzone-title">Flower & Dissection Photos ({flowerImages.length})</h3>
-                  <label className="btn-upload-photos">
-                    <Upload size={14} /> Add Photos
-                    <input
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      onChange={(e) => handlePhotoFilesSelected('flower', e.target.files)}
-                      style={{ display: 'none' }}
-                    />
-                  </label>
-                </div>
-                {flowerImages.length === 0 ? (
-                  <div className="dropzone-empty-hint">No flower or dissection photos uploaded.</div>
-                ) : (
-                  <div className="photo-preview-grid">
-                    {flowerImages.map((src, i) => (
-                      <div key={i} className="photo-thumb-wrap">
-                        <img src={src} alt={`Flower ${i + 1}`} className="photo-thumb" />
-                        <button
-                          type="button"
-                          onClick={() => handleRemovePhoto('flower', i)}
-                          className="btn-delete-thumb"
-                          title="Remove photo"
-                        >
-                          <X size={12} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Organ: Fruit & Seed */}
-              <div className="organ-dropzone-card">
-                <div className="dropzone-head">
-                  <h3 className="dropzone-title">Fruit & Seed Photos ({fruitImages.length})</h3>
-                  <label className="btn-upload-photos">
-                    <Upload size={14} /> Add Photos
-                    <input
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      onChange={(e) => handlePhotoFilesSelected('fruit', e.target.files)}
-                      style={{ display: 'none' }}
-                    />
-                  </label>
-                </div>
-                {fruitImages.length === 0 ? (
-                  <div className="dropzone-empty-hint">No fruit/seed photos uploaded.</div>
-                ) : (
-                  <div className="photo-preview-grid">
-                    {fruitImages.map((src, i) => (
-                      <div key={i} className="photo-thumb-wrap">
-                        <img src={src} alt={`Fruit ${i + 1}`} className="photo-thumb" />
-                        <button
-                          type="button"
-                          onClick={() => handleRemovePhoto('fruit', i)}
-                          className="btn-delete-thumb"
-                          title="Remove photo"
-                        >
-                          <X size={12} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              ))}
             </div>
 
             <div className="form-step-actions">
