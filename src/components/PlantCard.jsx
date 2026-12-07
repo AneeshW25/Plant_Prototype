@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { Link } from 'react-router-dom';
-import { Leaf, Calendar, Sparkles, Layers, Check } from 'lucide-react';
+import { Leaf, Calendar, Sparkles } from 'lucide-react';
 import { extractAllPlantImages, handleImageError } from '../services/plantService';
 
 export function HighlightMatch({ text = '', query = '' }) {
@@ -24,7 +24,7 @@ export function HighlightMatch({ text = '', query = '' }) {
   );
 }
 
-function PlantCard({ plant, isCompared = false, onToggleCompare, searchQuery = '', viewMode = 'grid' }) {
+function PlantCard({ plant, searchQuery = '', viewMode = 'grid' }) {
   const rawSanskrit = (plant.sanskritName || '').trim();
   const sanskritVal = (rawSanskrit && rawSanskrit !== '-' && rawSanskrit !== '- ') ? rawSanskrit : null;
 
@@ -44,7 +44,7 @@ function PlantCard({ plant, isCompared = false, onToggleCompare, searchQuery = '
                      null;
 
   return (
-    <div className={`plant-card-wrapper ${isCompared ? 'compared-active' : ''} ${viewMode === 'compact' ? 'is-compact' : ''}`}>
+    <div className={`plant-card-wrapper ${viewMode === 'compact' ? 'is-compact' : ''}`}>
       <Link
         to={`/plant/${encodeURIComponent(targetSlug)}`}
         className="plant-card-click-area"
@@ -131,26 +131,6 @@ function PlantCard({ plant, isCompared = false, onToggleCompare, searchQuery = '
               <p className="card-description-snippet">
                 <HighlightMatch text={plant.description} query={searchQuery} />
               </p>
-            )}
-
-            {/* Compare Action Button */}
-            {onToggleCompare && (
-              <div className="card-action-bar" style={{ marginTop: '0.75rem', display: 'flex', justifyContent: 'flex-end' }}>
-                <button
-                  type="button"
-                  className={`btn-card-compare ${isCompared ? 'active' : ''}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    onToggleCompare(plant);
-                  }}
-                  title={isCompared ? 'Remove from comparison' : 'Add to comparison'}
-                  aria-label={isCompared ? `Remove ${plant.name} from comparison` : `Add ${plant.name} to comparison`}
-                >
-                  {isCompared ? <Check size={13} /> : <Layers size={13} />}
-                  <span>{isCompared ? 'In Compare' : 'Compare'}</span>
-                </button>
-              </div>
             )}
           </div>
         </article>

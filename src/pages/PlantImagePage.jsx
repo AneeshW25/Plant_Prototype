@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Camera, ExternalLink, Image as ImageIcon } from 'lucide-react';
-import { fetchPlantBySlug, getOrganImagesMap, handleImageError } from '../services/plantService';
+import { fetchPlantBySlug, getOrganImagesMap, fetchPlantStorageImages, handleImageError } from '../services/plantService';
 
 export default function PlantImagePage() {
   const { slug, category } = useParams();
@@ -22,6 +22,13 @@ export default function PlantImagePage() {
       }
 
       setLoading(false);
+
+      if (data) {
+        const storageImages = await fetchPlantStorageImages(data, slug, 2000);
+        if (storageImages.length > 0) {
+          setOrganImagesMap(getOrganImagesMap(data, storageImages));
+        }
+      }
     }
 
     loadPlantAndImages();

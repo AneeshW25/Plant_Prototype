@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { fetchAllPlants } from '../services/plantService';
+import { useAuth } from '../context/AuthContext';
+import TaxonomicSuggestionModal from '../components/TaxonomicSuggestionModal';
 
 // Modular Compare Sub-Components
 import CompareHeader from '../components/compare/CompareHeader';
@@ -9,12 +11,14 @@ import CompareEmptyState from '../components/compare/CompareEmptyState';
 import CompareMatrixTable from '../components/compare/CompareMatrixTable';
 
 export default function ComparePage({ comparedPlantIds = [], onToggleCompare, onClearCompare }) {
+  const { canMail } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [allPlants, setAllPlants] = useState([]);
   const [loading, setLoading] = useState(true);
   const [rowFilter, setRowFilter] = useState('');
   const [selectedIds, setSelectedIds] = useState(comparedPlantIds);
   const [isCopied, setIsCopied] = useState(false);
+  const [isSuggestModalOpen, setIsSuggestModalOpen] = useState(false);
 
   // 1. Initial Load of all plants
   useEffect(() => {
@@ -126,8 +130,15 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
     window.print();
   };
 
+  // Handler: Suggest changes via Gmail to taxonomy.rari@gmail.com (Botanist only)
+  const handleEmailCompare = () => {
+    if (!canMail || selectedPlants.length === 0) return;
+    setIsSuggestModalOpen(true);
+  };
+
   // Handler: Share link
   const handleShare = async () => {
+    if (!canMail) return;
     try {
       const url = window.location.href;
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -147,15 +158,37 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
     }
   };
 
-  // All unique morphological trait sections
+  // All unique morphological trait sections in standard botanical order
   const allTraitSections = useMemo(() => {
+    const STANDARD_ORDER = [
+      'plant habit',
+      'stem & bark',
+      'foliage & leaf',
+      'inflorescence & position',
+      'flower',
+      'calyx',
+      'corolla',
+      'disk',
+      'androecium',
+      'gynoecium',
+      'fruit & seed',
+      'fruit',
+      'seed'
+    ];
     const sections = new Set();
     selectedPlants.forEach(plant => {
       if (plant.traits) {
         Object.keys(plant.traits).forEach(key => sections.add(key));
       }
     });
-    return Array.from(sections);
+    return Array.from(sections).sort((a, b) => {
+      const ia = STANDARD_ORDER.indexOf(a.toLowerCase().trim());
+      const ib = STANDARD_ORDER.indexOf(b.toLowerCase().trim());
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
   }, [selectedPlants]);
 
   if (loading) {
@@ -178,6 +211,8 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
         onClear={handleClear}
         onPrint={handlePrint}
         onShare={handleShare}
+        onEmail={handleEmailCompare}
+        canMail={canMail}
         isCopied={isCopied}
       />
 
@@ -213,6 +248,15 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
           rowFilter={rowFilter}
           onSelectPlant={handleSelectPlant}
           onRemovePlant={handleRemovePlant}
+        />
+      )}
+
+      {canMail && (
+        <TaxonomicSuggestionModal
+          isOpen={isSuggestModalOpen}
+          onClose={() => setIsSuggestModalOpen(false)}
+          defaultType="modify"
+          defaultSpecies={selectedPlants.map(p => p.name).join(' vs ')}
         />
       )}
     </main>

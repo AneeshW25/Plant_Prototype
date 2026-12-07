@@ -1,12 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, X, Layers, Printer, Share2, Check } from 'lucide-react';
+import { ArrowLeft, X, Layers, Printer, Share2, Mail, Check } from 'lucide-react';
 
 export default function CompareHeader({
   selectedCount = 0,
   onClear,
   onPrint,
   onShare,
+  onEmail,
+  canMail = false,
   isCopied = false
 }) {
   return (
@@ -34,17 +36,32 @@ export default function CompareHeader({
                 <span className="action-btn-text">Print / PDF</span>
               </button>
 
-              {/* Share / Copy Link Button */}
-              <button
-                type="button"
-                className={`btn-compare-action share-btn ${isCopied ? 'copied' : ''}`}
-                onClick={onShare}
-                title="Copy shareable link"
-                aria-label="Share comparison link"
-              >
-                {isCopied ? <Check size={15} /> : <Share2 size={15} />}
-                <span className="action-btn-text">{isCopied ? 'Link Copied!' : 'Share'}</span>
-              </button>
+              {/* Email & Share Actions (Botanist Mail Access) */}
+              {canMail && (
+                <>
+                  <button
+                    type="button"
+                    className="btn-compare-action share-btn"
+                    onClick={onEmail}
+                    title="Suggest plant, trait, or nomenclature changes via Gmail (taxonomy.rari@gmail.com)"
+                    aria-label="Suggest taxonomic changes"
+                  >
+                    <Mail size={15} />
+                    <span className="action-btn-text">Suggest Change</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    className={`btn-compare-action share-btn ${isCopied ? 'copied' : ''}`}
+                    onClick={onShare}
+                    title="Copy shareable link"
+                    aria-label="Share comparison link"
+                  >
+                    {isCopied ? <Check size={15} /> : <Share2 size={15} />}
+                    <span className="action-btn-text">{isCopied ? 'Link Copied!' : 'Share'}</span>
+                  </button>
+                </>
+              )}
             </>
           )}
 

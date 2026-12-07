@@ -8,7 +8,7 @@ import PlantCard from '../components/PlantCard';
 import GenusBanner from '../components/GenusBanner';
 import FamilyDiagnosticFeatures from '../components/FamilyDiagnosticFeatures';
 
-export default function FamilyDetailPage({ comparedPlantIds = [], onToggleCompare }) {
+export default function FamilyDetailPage() {
   const { familyName } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const genusParam = searchParams.get('genus');
@@ -239,8 +239,6 @@ export default function FamilyDetailPage({ comparedPlantIds = [], onToggleCompar
               <PlantCard
                 key={plant.id || plant.slug}
                 plant={plant}
-                isCompared={comparedPlantIds.includes(plant.id)}
-                onToggleCompare={() => onToggleCompare(plant)}
               />
             ))}
           </div>

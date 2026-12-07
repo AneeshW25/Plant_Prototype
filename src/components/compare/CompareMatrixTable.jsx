@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { X, ArrowRight, Camera, ZoomIn, Image as ImageIcon } from 'lucide-react';
+import { X, ArrowRight, Camera, ZoomIn, Image as ImageIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 import ImageLightboxModal from '../ImageLightboxModal';
+import GlossaryTooltip, { canonicalOrgan } from '../detail/GlossaryTooltip';
 import { extractAllPlantImages, getOrganImagesMap, handleImageError } from '../../services/plantService';
 
 function stripFigCitation(str) {
@@ -66,12 +67,28 @@ export default function CompareMatrixTable({
   onRemovePlant
 }) {
   const [showPhotos, setShowPhotos] = useState(true);
+  const [organPhotoIdxMap, setOrganPhotoIdxMap] = useState({});
   const [lightboxState, setLightboxState] = useState({
     isOpen: false,
     images: [],
     initialImage: null,
     plantName: ''
   });
+
+  const cycleOrganPhoto = (e, cellKey, delta, total) => {
+    e.stopPropagation();
+    if (!total || total <= 1) return;
+    setOrganPhotoIdxMap(prev => {
+      const curr = prev[cellKey] || 0;
+      const next = (curr + delta + total) % total;
+      return { ...prev, [cellKey]: next };
+    });
+  };
+
+  const selectOrganPhoto = (e, cellKey, idx) => {
+    e.stopPropagation();
+    setOrganPhotoIdxMap(prev => ({ ...prev, [cellKey]: idx }));
+  };
 
   const openLightbox = (images, initialUrl, plantName) => {
     if (!images || images.length === 0) return;
@@ -106,27 +123,21 @@ export default function CompareMatrixTable({
     return values.some(v => v && String(v).toLowerCase().includes(q));
   };
 
-  // 1. Organ photo rows: candidate organ photos, ONLY kept if EVERY plant has at least one photo
-  const candidatePhotoOrgans = [
-    { key: 'habit', label: 'Habit & Growth Form' },
-    { key: 'flower', label: 'Flower & Inflorescence' },
-    { key: 'leaf', label: 'Foliage & Leaf' },
-    { key: 'fruit', label: 'Fruit & Seed' },
-    { key: 'stem', label: 'Stem & Bark' }
-  ];
+  // Mapping from morphological section names to organ photo buckets
+  const ORGAN_PHOTO_CONFIG = {
+    'plant habit': { photoKey: 'habit', photoLabel: 'Habit Photos' },
+    'stem & bark': { photoKey: 'stem', photoLabel: 'Stem Photos' },
+    'foliage & leaf': { photoKey: 'leaf', photoLabel: 'Leaf Photos' },
+    'flower': { photoKey: 'flower', photoLabel: 'Flower Photos' },
+    'fruit & seed': { photoKey: 'fruit', photoLabel: 'Fruit Photos' },
+    'fruit': { photoKey: 'fruit', photoLabel: 'Fruit Photos' }
+  };
 
-  const photoRows = useMemo(() => {
-    if (!showPhotos || !selectedPlants || selectedPlants.length === 0) return [];
-    return candidatePhotoOrgans.filter(organ => {
-      // Must be present in EVERY selected plant (empty in either plant = removed)
-      const allHavePhoto = selectedPlants.every(p => {
-        const photos = plantImagesData.organMap[p.id]?.[organ.key] || [];
-        return photos.length > 0;
-      });
-      if (!allHavePhoto) return false;
-      return matchesRowFilter(`Photographs Specimen ${organ.label}`);
-    });
-  }, [showPhotos, selectedPlants, plantImagesData, rowFilter]);
+  // Helper: check if every selected plant has at least one photo for a given organ key
+  const allPlantsHaveOrganPhoto = (photoKey) => {
+    if (!showPhotos || !photoKey || !selectedPlants || selectedPlants.length === 0) return false;
+    return selectedPlants.every(p => (plantImagesData.organMap[p.id]?.[photoKey] || []).length > 0);
+  };
 
   // 2. Classification rows (must be present in all selected plants)
   const classificationRows = useMemo(() => {
@@ -155,11 +166,10 @@ export default function CompareMatrixTable({
     });
   }, [selectedPlants, rowFilter]);
 
-  // 4. Morphological organ trait sections (each trait must be present in all selected plants)
+  // 4. Morphological organ trait sections with their matching photo row nested underneath
   const organSectionsData = useMemo(() => {
     if (!selectedPlants || selectedPlants.length === 0) return [];
-    const results = [];
-    allTraitSections.forEach(organKey => {
+    const candidateSections = allTraitSections.map(organKey => {
       const traitKeys = [];
       const seen = new Set();
       selectedPlants.forEach(plant => {
@@ -182,51 +192,50 @@ export default function CompareMatrixTable({
         return matchesRowFilter(`${organKey} ${traitKey}`, ...vals);
       });
 
-      if (activeTraits.length > 0) {
-        results.push({ organKey, activeTraits });
+      const photoCfg = ORGAN_PHOTO_CONFIG[organKey.toLowerCase().trim()] || null;
+      return { organKey, activeTraits, photoCfg };
+    });
+
+    // Assign each photo organ bucket once, preferring sections with shared traits
+    const assignedPhotoKeys = new Set();
+    const photoHostMap = new Map();
+    for (const sec of candidateSections) {
+      if (!sec.photoCfg || assignedPhotoKeys.has(sec.photoCfg.photoKey)) continue;
+      if (sec.activeTraits.length > 0 && allPlantsHaveOrganPhoto(sec.photoCfg.photoKey)) {
+        assignedPhotoKeys.add(sec.photoCfg.photoKey);
+        photoHostMap.set(sec.organKey, sec.photoCfg);
+      }
+    }
+    for (const sec of candidateSections) {
+      if (!sec.photoCfg || assignedPhotoKeys.has(sec.photoCfg.photoKey)) continue;
+      if (allPlantsHaveOrganPhoto(sec.photoCfg.photoKey)) {
+        assignedPhotoKeys.add(sec.photoCfg.photoKey);
+        photoHostMap.set(sec.organKey, sec.photoCfg);
+      }
+    }
+
+    const results = [];
+    candidateSections.forEach(({ organKey, activeTraits }) => {
+      const hostedPhoto = photoHostMap.get(organKey) || null;
+      const showPhotoRow =
+        Boolean(hostedPhoto) &&
+        matchesRowFilter(`${organKey} ${hostedPhoto.photoLabel} photographs photos`);
+
+      if (activeTraits.length > 0 || showPhotoRow) {
+        results.push({
+          organKey,
+          activeTraits,
+          photoInfo: showPhotoRow ? hostedPhoto : null
+        });
       }
     });
     return results;
-  }, [allTraitSections, selectedPlants, rowFilter]);
-
-  // 5. Nomenclature rows (must be present in all selected plants)
-  const nomenclatureRows = useMemo(() => {
-    if (!selectedPlants || selectedPlants.length === 0) return [];
-    return [
-      {
-        key: 'synonyms',
-        label: 'Synonyms & Basionyms',
-        hasVal: plant => plant.synonyms && plant.synonyms.length > 0,
-        render: plant => (
-          <ul style={{ margin: 0, paddingLeft: '1rem' }}>
-            {plant.synonyms.map((syn, i) => {
-              const name = typeof syn === 'object' ? syn.name : syn;
-              return <li key={i} style={{ fontStyle: 'italic', wordBreak: 'break-word' }}>{name}</li>;
-            })}
-          </ul>
-        ),
-        matches: () => matchesRowFilter('Nomenclature Synonyms', ...selectedPlants.flatMap(p => p.synonyms || []))
-      },
-      {
-        key: 'etymology',
-        label: 'Etymology & Naming',
-        hasVal: plant => hasValue(plant.etymology),
-        render: plant => plant.etymology,
-        matches: () => matchesRowFilter('Nomenclature Etymology', ...selectedPlants.map(p => p.etymology || ''))
-      }
-    ].filter(r => {
-      const allHaveVal = selectedPlants.every(p => r.hasVal(p));
-      if (!allHaveVal) return false;
-      return r.matches();
-    });
-  }, [selectedPlants, rowFilter]);
+  }, [allTraitSections, selectedPlants, plantImagesData, showPhotos, rowFilter]);
 
   const totalTraitRowsCount =
-    (showPhotos ? photoRows.length : 0) +
     classificationRows.length +
     phenologyRows.length +
-    organSectionsData.reduce((acc, s) => acc + s.activeTraits.length, 0) +
-    nomenclatureRows.length;
+    organSectionsData.reduce((acc, s) => acc + s.activeTraits.length + (s.photoInfo ? 1 : 0), 0);
 
   const plantCount = Math.max(1, selectedPlants.length);
   // Guarantee exact 100% table width with proportional column distribution
@@ -354,13 +363,13 @@ export default function CompareMatrixTable({
                         style={{
                           position: 'relative',
                           width: '100%',
-                          aspectRatio: '16 / 10',
+                          aspectRatio: '4 / 3',
                           borderRadius: 'var(--radius-md)',
                           overflow: 'hidden',
                           marginBottom: '0.5rem',
                           cursor: 'pointer',
                           border: '1px solid var(--border-glass)',
-                          background: 'rgba(0, 0, 0, 0.4)',
+                          background: '#000',
                           boxShadow: '0 4px 10px rgba(0,0,0,0.3)'
                         }}
                         title={`Click to inspect ${plant.name} specimen photos (${plantImages.length} available)`}
@@ -371,7 +380,7 @@ export default function CompareMatrixTable({
                           style={{
                             width: '100%',
                             height: '100%',
-                            objectFit: 'cover',
+                            objectFit: 'contain',
                             display: 'block',
                             transition: 'transform 0.4s ease'
                           }}
@@ -505,138 +514,6 @@ export default function CompareMatrixTable({
               </tr>
             ) : (
               <>
-                {/* Specimen Photographs: Side-by-side visual organ comparison */}
-                {showPhotos && photoRows.length > 0 && photoRows.map((organ, idx) => (
-                  <tr key={`photo-${organ.key}`} style={{ background: idx % 2 === 0 ? 'var(--table-row-even)' : 'transparent', borderBottom: '1px solid var(--table-border)' }}>
-                    {idx === 0 && (
-                      <td
-                        rowSpan={photoRows.length}
-                        style={{
-                          padding: '0.65rem 0.65rem',
-                          fontWeight: 600,
-                          color: 'var(--accent-teal)',
-                          verticalAlign: 'top',
-                          borderRight: '1px solid var(--table-border)',
-                          borderBottom: '1px solid var(--table-border)',
-                          background: 'rgba(20, 184, 166, 0.04)',
-                          wordBreak: 'break-word'
-                        }}
-                      >
-                        <div style={{ position: 'sticky', top: '1rem' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-teal)', fontWeight: 600, fontSize: '0.84rem' }}>
-                            <Camera size={14} />
-                            <span>Photographs</span>
-                          </div>
-                          <div style={{ fontSize: '0.7rem', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', marginTop: '0.2rem' }}>
-                            {photoRows.length} shared {photoRows.length === 1 ? 'organ' : 'organs'}
-                          </div>
-                        </div>
-                      </td>
-                    )}
-                    <td
-                      style={{
-                        padding: '0.6rem 0.65rem',
-                        fontWeight: 600,
-                        color: 'var(--text-main)',
-                        borderRight: '1px solid var(--table-border)',
-                        borderLeft: '1px solid var(--table-border)',
-                        verticalAlign: 'top',
-                        fontSize: '0.82rem',
-                        wordBreak: 'break-word'
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                        <ImageIcon size={13} color="var(--accent-teal)" />
-                        <span>{organ.label}</span>
-                      </div>
-                    </td>
-                    {selectedPlants.map(plant => {
-                      const organPhotos = plantImagesData.organMap[plant.id]?.[organ.key] || [];
-                      const firstPhotoUrl = organPhotos[0];
-                      const plantAllImgs = plantImagesData.allMap[plant.id] || [];
-                      return (
-                        <td
-                          key={plant.id}
-                          style={{
-                            padding: '0.65rem 0.65rem',
-                            borderLeft: '1px solid var(--table-border)',
-                            verticalAlign: 'top'
-                          }}
-                        >
-                          <div
-                            onClick={() => openLightbox(plantAllImgs, firstPhotoUrl, plant.name)}
-                            className="compare-organ-photo-card"
-                            style={{
-                              position: 'relative',
-                              width: '100%',
-                              height: '115px',
-                              borderRadius: 'var(--radius-md)',
-                              overflow: 'hidden',
-                              cursor: 'pointer',
-                              border: '1px solid var(--border-glass)',
-                              background: 'rgba(0, 0, 0, 0.35)',
-                              boxShadow: '0 3px 8px rgba(0,0,0,0.2)'
-                            }}
-                            title={`Click to view ${organ.label} for ${plant.name} (${organPhotos.length} photo${organPhotos.length === 1 ? '' : 's'})`}
-                          >
-                            <img
-                              src={firstPhotoUrl}
-                              alt={`${plant.name} - ${organ.label}`}
-                              style={{
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'cover',
-                                display: 'block',
-                                transition: 'transform 0.4s ease'
-                              }}
-                              onError={handleImageError}
-                              loading="lazy"
-                            />
-                            <div
-                              style={{
-                                position: 'absolute',
-                                bottom: '4px',
-                                right: '4px',
-                                background: 'rgba(0, 0, 0, 0.75)',
-                                backdropFilter: 'blur(4px)',
-                                color: '#ecfdf5',
-                                padding: '1px 6px',
-                                borderRadius: '3px',
-                                fontSize: '0.68rem',
-                                fontWeight: 600,
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '3px'
-                              }}
-                            >
-                              <Camera size={10} />
-                              <span>{organPhotos.length}</span>
-                            </div>
-                            <div
-                              className="photo-hover-overlay"
-                              style={{
-                                position: 'absolute',
-                                inset: 0,
-                                background: 'rgba(5, 150, 105, 0.3)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                opacity: 0,
-                                transition: 'opacity 0.2s ease',
-                                color: '#ffffff'
-                              }}
-                            >
-                              <span style={{ background: 'rgba(0,0,0,0.7)', padding: '2px 6px', borderRadius: '4px', fontSize: '0.7rem', display: 'flex', alignItems: 'center', gap: '3px', fontWeight: 600 }}>
-                                <ZoomIn size={11} /> Zoom
-                              </span>
-                            </div>
-                          </div>
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-
                 {/* Classification: Family, Genus, Species */}
                 {classificationRows.map((rowItem, idx) => (
                   <tr key={`class-${rowItem.key}`} style={{ background: idx % 2 === 0 ? 'var(--table-row-even)' : 'transparent', borderBottom: '1px solid var(--table-border)' }}>
@@ -703,103 +580,290 @@ export default function CompareMatrixTable({
                   </tr>
                 ))}
 
-                {/* Morphological Organ & Specific Traits (Habit, Type of Stem, External Shape, etc.) */}
-                {organSectionsData.map(({ organKey, activeTraits }) =>
-                  activeTraits.map((traitKey, idx) => (
-                    <tr key={`${organKey}-${traitKey}`} style={{ background: idx % 2 === 0 ? 'var(--table-row-even)' : 'transparent', borderBottom: '1px solid var(--table-border)' }}>
-                      {idx === 0 && (
-                        <td
-                          rowSpan={activeTraits.length}
-                          style={{
-                            padding: '0.65rem 0.65rem',
-                            fontWeight: 600,
-                            verticalAlign: 'top',
-                            borderRight: '1px solid var(--table-border)',
-                            borderBottom: '1px solid var(--table-border)',
-                            background: 'rgba(255, 255, 255, 0.02)',
-                            wordBreak: 'break-word'
-                          }}
-                        >
-                          <div style={{ position: 'sticky', top: '1rem' }}>
-                            <div style={{ color: 'var(--primary-light)', fontWeight: 600, fontSize: '0.84rem' }}>
-                              {organKey}
-                            </div>
-                            <div style={{ fontSize: '0.7rem', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', marginTop: '0.2rem' }}>
-                              {activeTraits.length} shared {activeTraits.length === 1 ? 'trait' : 'traits'}
-                            </div>
-                          </div>
-                        </td>
-                      )}
-                      <td
-                        style={{
-                          padding: '0.6rem 0.65rem',
-                          fontWeight: 500,
-                          color: 'var(--text-main)',
-                          borderRight: '1px solid var(--table-border)',
-                          borderLeft: '1px solid var(--table-border)',
-                          verticalAlign: 'top',
-                          fontSize: '0.82rem',
-                          wordBreak: 'break-word'
-                        }}
-                      >
-                        {traitKey}
-                      </td>
-                      {selectedPlants.map(plant => {
-                        const val = getOrganTraitValue(plant, organKey, traitKey);
-                        const cleaned = val ? stripFigCitation(val) : '';
-                        return (
+                {/* Morphological Organ & Specific Traits + Organ Photos directly underneath each organ */}
+                {organSectionsData.map(({ organKey, activeTraits, photoInfo }) => {
+                  const totalOrganRows = activeTraits.length + (photoInfo ? 1 : 0);
+                  const renderCategoryCell = () => (
+                    <td
+                      rowSpan={totalOrganRows}
+                      style={{
+                        padding: '0.65rem 0.65rem',
+                        fontWeight: 600,
+                        verticalAlign: 'top',
+                        borderRight: '1px solid var(--table-border)',
+                        borderBottom: '1px solid var(--table-border)',
+                        background: 'rgba(255, 255, 255, 0.02)',
+                        wordBreak: 'break-word'
+                      }}
+                    >
+                      <div style={{ position: 'sticky', top: '1rem' }}>
+                        <div style={{ color: 'var(--primary-light)', fontWeight: 600, fontSize: '0.84rem' }}>
+                          {organKey}
+                        </div>
+                      </div>
+                    </td>
+                  );
+
+                  return (
+                    <React.Fragment key={organKey}>
+                      {activeTraits.map((traitKey, idx) => (
+                        <tr key={`${organKey}-${traitKey}`} style={{ background: idx % 2 === 0 ? 'var(--table-row-even)' : 'transparent', borderBottom: '1px solid var(--table-border)' }}>
+                          {idx === 0 && renderCategoryCell()}
                           <td
-                            key={plant.id}
                             style={{
                               padding: '0.6rem 0.65rem',
+                              fontWeight: 500,
+                              color: 'var(--text-main)',
+                              borderRight: '1px solid var(--table-border)',
                               borderLeft: '1px solid var(--table-border)',
                               verticalAlign: 'top',
                               fontSize: '0.82rem',
-                              color: 'var(--text-muted)',
-                              lineHeight: 1.45,
                               wordBreak: 'break-word'
                             }}
                           >
-                            <span>{cleaned}</span>
+                            {traitKey}
                           </td>
-                        );
-                      })}
-                    </tr>
-                  ))
-                )}
+                          {selectedPlants.map(plant => {
+                            const val = getOrganTraitValue(plant, organKey, traitKey);
+                            const plantAllImgs = plantImagesData.allMap[plant.id] || [];
+                            return (
+                              <td
+                                key={plant.id}
+                                style={{
+                                  padding: '0.6rem 0.65rem',
+                                  borderLeft: '1px solid var(--table-border)',
+                                  verticalAlign: 'top',
+                                  fontSize: '0.82rem',
+                                  color: 'var(--text-muted)',
+                                  lineHeight: 1.45,
+                                  wordBreak: 'break-word'
+                                }}
+                              >
+                                <GlossaryTooltip
+                                  text={val}
+                                  organKey={canonicalOrgan(organKey)}
+                                  traitName={traitKey}
+                                  subOrgan={organKey}
+                                  plant={plant}
+                                  allSpecimenImages={plantAllImgs}
+                                  onOpenLightbox={(img) => openLightbox(plantAllImgs, img?.url || img, plant.name)}
+                                />
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      ))}
 
-                {/* Nomenclature: Synonyms & Etymology */}
-                {nomenclatureRows.map((rowItem, idx) => (
-                  <tr key={`nomen-${rowItem.key}`} style={{ background: idx % 2 === 0 ? 'var(--table-row-even)' : 'transparent', borderBottom: '1px solid var(--table-border)' }}>
-                    {idx === 0 && (
-                      <td
-                        rowSpan={nomenclatureRows.length}
-                        style={{
-                          padding: '0.65rem 0.65rem',
-                          fontWeight: 600,
-                          color: 'var(--accent)',
-                          verticalAlign: 'top',
-                          borderRight: '1px solid var(--table-border)',
-                          borderBottom: '1px solid var(--table-border)',
-                          background: 'rgba(255, 255, 255, 0.02)',
-                          wordBreak: 'break-word'
-                        }}
-                      >
-                        <div style={{ color: 'var(--accent)', fontWeight: 600, fontSize: '0.84rem' }}>
-                          Nomenclature
-                        </div>
-                      </td>
-                    )}
-                    <td style={{ padding: '0.6rem 0.65rem', fontWeight: 500, color: 'var(--text-main)', borderRight: '1px solid var(--table-border)', borderLeft: '1px solid var(--table-border)', verticalAlign: 'top', fontSize: '0.82rem', wordBreak: 'break-word' }}>
-                      {rowItem.label}
-                    </td>
-                    {selectedPlants.map(plant => (
-                      <td key={plant.id} style={{ padding: '0.6rem 0.65rem', borderLeft: '1px solid var(--table-border)', fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.45, verticalAlign: 'top', wordBreak: 'break-word' }}>
-                        {rowItem.render(plant)}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
+                      {photoInfo && (
+                        <tr key={`${organKey}-photos`} style={{ background: activeTraits.length % 2 === 0 ? 'var(--table-row-even)' : 'transparent', borderBottom: '1px solid var(--table-border)' }}>
+                          {activeTraits.length === 0 && renderCategoryCell()}
+                          <td
+                            style={{
+                              padding: '0.6rem 0.65rem',
+                              fontWeight: 600,
+                              color: 'var(--accent-teal)',
+                              borderRight: '1px solid var(--table-border)',
+                              borderLeft: '1px solid var(--table-border)',
+                              verticalAlign: 'top',
+                              fontSize: '0.82rem',
+                              wordBreak: 'break-word'
+                            }}
+                          >
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                              <ImageIcon size={13} color="var(--accent-teal)" />
+                              <span>{photoInfo.photoLabel}</span>
+                            </div>
+                          </td>
+                          {selectedPlants.map(plant => {
+                            const organPhotos = plantImagesData.organMap[plant.id]?.[photoInfo.photoKey] || [];
+                            const cellKey = `${plant.id}:${photoInfo.photoKey}`;
+                            const activeIdx = organPhotos.length > 0 ? (organPhotoIdxMap[cellKey] || 0) % organPhotos.length : 0;
+                            const activePhotoUrl = organPhotos[activeIdx];
+                            const plantAllImgs = plantImagesData.allMap[plant.id] || [];
+                            return (
+                              <td
+                                key={plant.id}
+                                style={{
+                                  padding: '0.65rem 0.65rem',
+                                  borderLeft: '1px solid var(--table-border)',
+                                  verticalAlign: 'top'
+                                }}
+                              >
+                                <div
+                                  onClick={() => openLightbox(plantAllImgs, activePhotoUrl, plant.name)}
+                                  className="compare-organ-photo-card"
+                                  style={{
+                                    position: 'relative',
+                                    width: '100%',
+                                    aspectRatio: '4 / 3',
+                                    maxHeight: '230px',
+                                    borderRadius: 'var(--radius-md)',
+                                    overflow: 'hidden',
+                                    cursor: 'pointer',
+                                    border: '1px solid var(--border-glass)',
+                                    background: '#000',
+                                    boxShadow: '0 3px 8px rgba(0,0,0,0.25)'
+                                  }}
+                                  title={`Click to view ${photoInfo.photoLabel} for ${plant.name} (${activeIdx + 1} of ${organPhotos.length})`}
+                                >
+                                  <img
+                                    src={activePhotoUrl}
+                                    alt={`${plant.name} - ${photoInfo.photoLabel} #${activeIdx + 1}`}
+                                    style={{
+                                      width: '100%',
+                                      height: '100%',
+                                      objectFit: 'contain',
+                                      display: 'block',
+                                      transition: 'transform 0.35s ease'
+                                    }}
+                                    onError={handleImageError}
+                                    loading="lazy"
+                                  />
+                                  <div
+                                    style={{
+                                      position: 'absolute',
+                                      bottom: '6px',
+                                      right: '6px',
+                                      background: 'rgba(0, 0, 0, 0.78)',
+                                      backdropFilter: 'blur(4px)',
+                                      color: '#ecfdf5',
+                                      padding: '2px 7px',
+                                      borderRadius: '4px',
+                                      fontSize: '0.7rem',
+                                      fontFamily: 'var(--font-mono)',
+                                      fontWeight: 600,
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      gap: '4px',
+                                      zIndex: 2
+                                    }}
+                                  >
+                                    <Camera size={10} />
+                                    <span>{organPhotos.length > 1 ? `${activeIdx + 1}/${organPhotos.length}` : organPhotos.length}</span>
+                                  </div>
+                                  {organPhotos.length > 1 && (
+                                    <>
+                                      <button
+                                        type="button"
+                                        onClick={(e) => cycleOrganPhoto(e, cellKey, -1, organPhotos.length)}
+                                        title="Previous photo"
+                                        aria-label="Previous photo"
+                                        style={{
+                                          position: 'absolute',
+                                          left: '6px',
+                                          top: '50%',
+                                          transform: 'translateY(-50%)',
+                                          width: '26px',
+                                          height: '26px',
+                                          borderRadius: '50%',
+                                          background: 'rgba(15, 23, 42, 0.85)',
+                                          border: '1px solid rgba(255, 255, 255, 0.25)',
+                                          color: '#ffffff',
+                                          display: 'flex',
+                                          alignItems: 'center',
+                                          justifyContent: 'center',
+                                          cursor: 'pointer',
+                                          zIndex: 4
+                                        }}
+                                      >
+                                        <ChevronLeft size={14} />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={(e) => cycleOrganPhoto(e, cellKey, 1, organPhotos.length)}
+                                        title="Next photo"
+                                        aria-label="Next photo"
+                                        style={{
+                                          position: 'absolute',
+                                          right: '6px',
+                                          top: '50%',
+                                          transform: 'translateY(-50%)',
+                                          width: '26px',
+                                          height: '26px',
+                                          borderRadius: '50%',
+                                          background: 'rgba(15, 23, 42, 0.85)',
+                                          border: '1px solid rgba(255, 255, 255, 0.25)',
+                                          color: '#ffffff',
+                                          display: 'flex',
+                                          alignItems: 'center',
+                                          justifyContent: 'center',
+                                          cursor: 'pointer',
+                                          zIndex: 4
+                                        }}
+                                      >
+                                        <ChevronRight size={14} />
+                                      </button>
+                                    </>
+                                  )}
+                                  <div
+                                    className="photo-hover-overlay"
+                                    style={{
+                                      position: 'absolute',
+                                      inset: 0,
+                                      background: 'rgba(5, 150, 105, 0.25)',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'center',
+                                      opacity: 0,
+                                      transition: 'opacity 0.2s ease',
+                                      color: '#ffffff',
+                                      pointerEvents: 'none'
+                                    }}
+                                  >
+                                    <span style={{ background: 'rgba(0,0,0,0.75)', padding: '3px 8px', borderRadius: '4px', fontSize: '0.72rem', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
+                                      <ZoomIn size={11} /> Zoom
+                                    </span>
+                                  </div>
+                                </div>
+                                {organPhotos.length > 1 && (
+                                  <div
+                                    style={{
+                                      display: 'flex',
+                                      gap: '0.35rem',
+                                      marginTop: '0.4rem',
+                                      overflowX: 'auto',
+                                      paddingBottom: '2px'
+                                    }}
+                                  >
+                                    {organPhotos.map((url, tIdx) => (
+                                      <button
+                                        key={tIdx}
+                                        type="button"
+                                        onClick={(e) => selectOrganPhoto(e, cellKey, tIdx)}
+                                        title={`View photo ${tIdx + 1}`}
+                                        aria-label={`Select ${photoInfo.photoLabel} ${tIdx + 1}`}
+                                        style={{
+                                          flex: '0 0 auto',
+                                          width: '38px',
+                                          height: '30px',
+                                          padding: 0,
+                                          borderRadius: '4px',
+                                          overflow: 'hidden',
+                                          border: tIdx === activeIdx ? '2px solid var(--accent-teal)' : '1px solid rgba(255,255,255,0.18)',
+                                          background: '#000',
+                                          opacity: tIdx === activeIdx ? 1 : 0.6,
+                                          cursor: 'pointer'
+                                        }}
+                                      >
+                                        <img
+                                          src={url}
+                                          alt={`${plant.name} thumb ${tIdx + 1}`}
+                                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                                          loading="lazy"
+                                          onError={handleImageError}
+                                        />
+                                      </button>
+                                    ))}
+                                  </div>
+                                )}
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      )}
+                    </React.Fragment>
+                  );
+                })}
               </>
             )}
           </tbody>

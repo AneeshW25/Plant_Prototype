@@ -1,26 +1,33 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Sparkles, Layers, Tag, CheckSquare, Square, Share2, Printer, Calendar, Check, Download, Copy, X, MessageSquare, Smartphone, Mail, Leaf } from 'lucide-react';
-import { fetchPlantBySlug, extractAllPlantImages } from '../services/plantService';
+import { useParams, useNavigate, Link } from 'react-router-dom';
+import { ArrowLeft, Sparkles, Layers, Tag, CheckSquare, Square, Share2, Printer, Calendar, Check, Download, Copy, X, MessageSquare, Smartphone, Mail, Leaf, Edit3, Trash2 } from 'lucide-react';
+import { fetchPlantBySlug, extractAllPlantImages, fetchPlantStorageImages, deleteCustomPlant, isCustomOrModifiedPlant, isStaticCatalogPlant } from '../services/plantService';
+import { useAuth } from '../context/AuthContext';
 import { PlantProvider } from '../context/PlantContext';
 import ImageLightboxModal from '../components/ImageLightboxModal';
+import TaxonomicSuggestionModal from '../components/TaxonomicSuggestionModal';
 import TaxonomicDescriptionSection from '../components/detail/TaxonomicDescriptionSection';
 import MorphologyOrganSection from '../components/detail/MorphologyOrganSection';
 
 export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare }) {
   const { slug } = useParams();
+  const navigate = useNavigate();
+  const { canMail, canModify } = useAuth();
   const [plant, setPlant] = useState(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [isSuggestModalOpen, setIsSuggestModalOpen] = useState(false);
 
   // Interactive Specimen Lightbox Modal state
   const [lightboxImage, setLightboxImage] = useState(null);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [storageImages, setStorageImages] = useState([]);
 
   useEffect(() => {
     async function loadPlantData() {
       setLoading(true);
+      setStorageImages([]);
       const data = await fetchPlantBySlug(slug);
       setPlant(data);
       setLoading(false);
@@ -28,10 +35,27 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
     loadPlantData();
   }, [slug]);
 
+  useEffect(() => {
+    if (!plant) return;
+
+    let cancelled = false;
+    async function loadStorageImages() {
+      const fetchedImages = await fetchPlantStorageImages(plant, slug, 2500);
+      if (!cancelled && fetchedImages.length > 0) {
+        setStorageImages(fetchedImages);
+      }
+    }
+
+    loadStorageImages();
+    return () => {
+      cancelled = true;
+    };
+  }, [slug, plant]);
+
   const allSpecimenImages = useMemo(() => {
     if (!plant) return [];
-    return extractAllPlantImages(plant);
-  }, [plant]);
+    return extractAllPlantImages(plant, storageImages);
+  }, [plant, storageImages]);
 
   const handleOpenLightbox = (img) => {
     setLightboxImage(img);
@@ -170,10 +194,29 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
   };
 
   const handleEmailShare = () => {
-    const subject = `Botanical Taxonomy Record: ${plant.name}`;
-    const body = `${generateTaxonomyText()}\n\nView online at: ${window.location.href}`;
-    const mailUrl = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailUrl;
+    if (!canMail) return;
+    setIsShareModalOpen(false);
+    setIsSuggestModalOpen(true);
+  };
+
+  const targetKey = plant.slug || plant.id;
+  const hasCustomOverride = isCustomOrModifiedPlant(targetKey);
+  const isStaticPlant = isStaticCatalogPlant(targetKey);
+
+  const handleDeleteOrRevertPlant = async () => {
+    if (!canModify) return;
+    const promptMsg = isStaticPlant
+      ? `Revert custom modifications for "${plant.name}" back to catalog defaults?`
+      : `Delete "${plant.name}" from the catalog?`;
+    if (!window.confirm(promptMsg)) return;
+
+    deleteCustomPlant(targetKey);
+    if (isStaticPlant) {
+      const refreshed = await fetchPlantBySlug(slug);
+      setPlant(refreshed);
+    } else {
+      navigate('/');
+    }
   };
 
   const handleCopyLink = async () => {
@@ -207,7 +250,7 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
             <ArrowLeft size={18} /> Back to Botanical Catalog
           </Link>
 
-          <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
             {onToggleCompare && (
               <button
                 onClick={() => onToggleCompare(plant)}
@@ -230,25 +273,94 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
               </button>
             )}
 
-            <button
-              onClick={() => setIsShareModalOpen(true)}
-              style={{
-                background: 'linear-gradient(135deg, var(--primary), var(--accent-teal))',
-                color: '#042f2e',
-                border: 'none',
-                padding: '0.5rem 1rem',
-                borderRadius: 'var(--radius-md)',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                fontSize: '0.88rem',
-                fontWeight: 700,
-                boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)'
-              }}
-            >
-              <Share2 size={16} /> Share Record
-            </button>
+            {canModify && (
+              <>
+                <Link
+                  to={`/edit-plant/${encodeURIComponent(targetKey)}`}
+                  style={{
+                    background: 'linear-gradient(135deg, var(--primary), var(--accent-teal))',
+                    color: '#042f2e',
+                    border: 'none',
+                    padding: '0.5rem 1rem',
+                    borderRadius: 'var(--radius-md)',
+                    textDecoration: 'none',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontSize: '0.88rem',
+                    fontWeight: 700,
+                    boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)'
+                  }}
+                >
+                  <Edit3 size={16} /> Modify Plant
+                </Link>
+
+                {hasCustomOverride && (
+                  <button
+                    onClick={handleDeleteOrRevertPlant}
+                    style={{
+                      background: 'rgba(239, 68, 68, 0.12)',
+                      border: '1px solid rgba(239, 68, 68, 0.35)',
+                      color: '#f87171',
+                      padding: '0.5rem 0.9rem',
+                      borderRadius: 'var(--radius-md)',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      fontSize: '0.85rem',
+                      fontWeight: 600
+                    }}
+                  >
+                    <Trash2 size={15} /> {isStaticPlant ? 'Revert Changes' : 'Delete Plant'}
+                  </button>
+                )}
+              </>
+            )}
+
+            {canMail && (
+              <>
+                <button
+                  onClick={handleEmailShare}
+                  title="Suggest edits, new species, or nomenclature updates to taxonomy.rari@gmail.com"
+                  style={{
+                    background: 'linear-gradient(135deg, var(--primary), var(--accent-teal))',
+                    color: '#042f2e',
+                    border: 'none',
+                    padding: '0.5rem 1rem',
+                    borderRadius: 'var(--radius-md)',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontSize: '0.88rem',
+                    fontWeight: 700,
+                    boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)'
+                  }}
+                >
+                  <Mail size={16} /> Suggest Edit
+                </button>
+
+                <button
+                  onClick={() => setIsShareModalOpen(true)}
+                  style={{
+                    background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid var(--border-glass)',
+                    color: 'var(--text-main)',
+                    padding: '0.5rem 1rem',
+                    borderRadius: 'var(--radius-md)',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontSize: '0.88rem',
+                    fontWeight: 600
+                  }}
+                >
+                  <Share2 size={16} /> Share Record
+                </button>
+              </>
+            )}
 
             <button
               onClick={() => window.print()}
@@ -400,8 +512,8 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
           plantName={plant.name}
         />
 
-        {/* Mobile & Web Share Options Modal */}
-        {isShareModalOpen && (
+        {/* Mobile & Web Share Options Modal (Botanist Mail Access) */}
+        {canMail && isShareModalOpen && (
           <div
             style={{
               position: 'fixed',
@@ -519,9 +631,9 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
                 >
                   <Mail size={20} color="var(--accent-teal)" />
                   <div>
-                    <div style={{ fontSize: '0.95rem' }}>Share via Email</div>
+                    <div style={{ fontSize: '0.95rem' }}>Suggest Changes via Gmail</div>
                     <div style={{ fontSize: '0.78rem', color: 'var(--text-dim)' }}>
-                      Send full taxonomy record via email client
+                      Send edit or nomenclature request to taxonomy.rari@gmail.com
                     </div>
                   </div>
                 </button>
@@ -574,6 +686,16 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
               </div>
             </div>
           </div>
+        )}
+
+        {/* Suggest Changes / Add Species Modal -> taxonomy.rari@gmail.com */}
+        {canMail && (
+          <TaxonomicSuggestionModal
+            isOpen={isSuggestModalOpen}
+            onClose={() => setIsSuggestModalOpen(false)}
+            defaultType="modify"
+            plant={plant}
+          />
         )}
       </main>
     </PlantProvider>

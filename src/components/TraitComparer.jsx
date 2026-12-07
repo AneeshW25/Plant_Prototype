@@ -1,6 +1,8 @@
 import React from 'react';
 import { X, ArrowRight, Layers } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import GlossaryTooltip, { canonicalOrgan } from './detail/GlossaryTooltip';
+import { extractAllPlantImages } from '../services/plantService';
 
 function stripFigCitation(str) {
   if (str === null || str === undefined) return '';
@@ -57,7 +59,6 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
   const hasClassification = selectedPlants.length > 0 && selectedPlants.every(p => hasValue(p.classification?.genus) || hasValue(p.classification?.family));
   const hasFlowering = selectedPlants.length > 0 && selectedPlants.every(p => hasValue(p.floweringSeason));
   const hasFruiting = selectedPlants.length > 0 && selectedPlants.every(p => hasValue(p.fruitingSeason));
-  const hasEtymology = selectedPlants.length > 0 && selectedPlants.every(p => hasValue(p.etymology));
 
   // Filter organs to only those where EVERY selected plant has non-empty traits, and find shared sub-keys
   const validOrganSections = traitOrgans.map(organKey => {
@@ -317,6 +318,7 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                     </td>
                     {selectedPlants.map(plant => {
                       const organData = plant.traits?.[organKey] || {};
+                      const plantSpecimenImgs = extractAllPlantImages(plant);
                       return (
                         <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)', verticalAlign: 'top' }}>
                           <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-muted)' }}>
@@ -324,7 +326,15 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                               const val = organData[k] || Object.entries(organData).find(([ek]) => ek.toLowerCase().trim() === k.toLowerCase().trim())?.[1];
                               return (
                                 <li key={k} style={{ marginBottom: '0.3rem' }}>
-                                  <strong style={{ color: 'var(--text-main)' }}>{k}:</strong> {stripFigCitation(val)}
+                                  <strong style={{ color: 'var(--text-main)' }}>{k}:</strong>{' '}
+                                  <GlossaryTooltip
+                                    text={val}
+                                    organKey={canonicalOrgan(organKey)}
+                                    traitName={k}
+                                    subOrgan={organKey}
+                                    plant={plant}
+                                    allSpecimenImages={plantSpecimenImgs}
+                                  />
                                 </li>
                               );
                             })}
@@ -334,20 +344,6 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                     })}
                   </tr>
                 ))}
-
-                {/* Etymology Row */}
-                {hasEtymology && (
-                  <tr style={{ background: 'var(--table-row-even)', borderBottom: '1px solid var(--table-border)' }}>
-                    <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: 'var(--accent)' }}>
-                      Etymology
-                    </td>
-                    {selectedPlants.map(plant => (
-                      <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)', fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-                        {plant.etymology}
-                      </td>
-                    ))}
-                  </tr>
-                )}
               </tbody>
             </table>
           )}

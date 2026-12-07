@@ -234,10 +234,10 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
             </button>
             <button
               type="button"
-              className={`chip-btn ${selectedFamily === 'Solanaceae' ? 'active' : ''}`}
-              onClick={() => setSelectedFamily(selectedFamily === 'Solanaceae' ? null : 'Solanaceae')}
+              className={`chip-btn ${selectedFamily === 'Fabaceae' ? 'active' : ''}`}
+              onClick={() => setSelectedFamily(selectedFamily === 'Fabaceae' ? null : 'Fabaceae')}
             >
-              Solanaceae
+              Fabaceae
             </button>
             <button
               type="button"
@@ -448,8 +448,6 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
                 <PlantCard
                   key={plant.id || plant.slug}
                   plant={plant}
-                  isCompared={comparedPlantIds.includes(plant.id)}
-                  onToggleCompare={onToggleCompare}
                   searchQuery={searchQuery}
                   viewMode={viewMode}
                 />

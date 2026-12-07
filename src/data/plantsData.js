@@ -1,220 +1,5 @@
 export const staticPlantCatalog = [
   {
-    "id": "brugmansia-arborea",
-    "slug": "brugmansia-arborea",
-    "name": "Brugmansia arborea (L.) Sweet",
-    "sanskritName": " - ",
-    "commonName": "Angel's trumpet",
-    "etymology": "The genus Brugmansia is named after Sebald Justin Brugmans (1763 – 1819), Deutch Professor of natural history. (Reff.- Almeida, S. M., & Almeida, M. R. (2005). Dictionary of generic names of flowering plants and ferns in Maharashtra. Mumbai: Thomas Paul Almeida, Shreejee Interprises)\nThe species name arborea, meaning tree like (Reff.- Almeida, S. M., & Almeida, M. R. (2005). Dictionary of specific epithet of flowering plants and ferns in Maharashtra. Mumbai: Thomas Paul Almeida, Shreejee Interprises)",
-    "classification": {
-      "family": "Solanaceae Juss.",
-      "genus": "Brugmansia Pers.",
-      "species": "Brugmansia arborea (L.) Sweet"
-    },
-    "synonyms": [
-      {
-        "name": "Datura arborea L.",
-        "citation": "Sp. Pl.: 179 (1753)"
-      },
-      {
-        "name": "Datura speciosa Salisb.",
-        "citation": "Prodr. Stirp. Chap. Allerton: 131 (1796), nom. superfl."
-      },
-      {
-        "name": "Elisia formosissima Milano",
-        "citation": "New Orleans Med. Surg. J. 3: 614 (1847), nom. superfl."
-      },
-      {
-        "name": "Pseudodatura arborea (L.) Zijp",
-        "citation": "Natuurk. Tijdschr. Ned.-Indië 80(1): 24 (1920)"
-      },
-      {
-        "name": "Stramonium arboreum (L.) Moench",
-        "citation": "Suppl. Meth.: 173 (1802)"
-      }
-    ],
-    "floweringSeason": "May–June, December, January–March",
-    "fruitingSeason": "May–June, December, January–March",
-    "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
-    },
-    "traits": {
-      "Plant Habit": {
-        "Habit": "Large shrubs, or small trees, 2–3 m tall"
-      },
-      "Stem & Bark": {
-        "Type of Stem": "Solid",
-        "External Shape": "Cylindric",
-        "Surface": "Glabrous with lenticels on it",
-        "Colour of Stem": "Green to ash coloured"
-      },
-      "Foliage & Leaf": {
-        "Bearing of Leaves": "Cauline and ramal",
-        "Phyllotaxy": "Alternate",
-        "Types of Leaves": "Simple",
-        "Leaf Shape": "Leaves elliptic / ovate-lanceolate",
-        "Leaf Size": "19-30 x 7-10 cm",
-        "Leaf Margins": "Entire or obscurely lobed",
-        "Leaf Apices": "Apex acute",
-        "Leaf Base": "Base unequal",
-        "Leaf Surfaces/Lamina": "Glabrous above, hairy beneath",
-        "Venation": "Anastomosing",
-        "Texture": "Smooth"
-      },
-      "Inflorescence & Position": {
-        "Position": "Axillary",
-        "Type": "Racemose / Solitary",
-        "Peduncle": "2-3 cm"
-      },
-      "Flower": {
-        "Presence of Floral Whorls": "Pedicillate",
-        "Number of Floral Parts": "5",
-        "Color": "Flowers pale yellow or white with greenish nerves",
-        "Size of Flower": "30 cm"
-      },
-      "Calyx": {
-        "Number of Sepals": "5",
-        "Cohesion": "Gamosepalous",
-        "Shape of Sepal": "Tube, angular",
-        "Sepal Surface": "Glabrous",
-        "Size": "6-11 cm long",
-        "Apex of Sepal": "Acute",
-        "Base of Sepal": "Rounded"
-      },
-      "Corolla": {
-        "Number of Petals": "5",
-        "Cohesion": "Gamopetalous",
-        "Shape of Corolla": "Bell shaped",
-        "Colour of Corolla": "White",
-        "Size of Corolla/Petals": "27 cm long",
-        "Petals Surface": "Tube pubescent, plicate without"
-      },
-      "Androecium": {
-        "Number of Stamens": "5",
-        "Cohesion of Stamens": "Attached to corolla",
-        "Length of Filament": "20-25 cm"
-      },
-      "Gynoecium": {
-        "Style": "White",
-        "Stigma": "Capitate",
-        "Ovary": "Hairy"
-      },
-      "Fruit & Seed": {
-        "Fruit Type": "Capsules broadly ovoid"
-      }
-    },
-    "description": "Large shrubs or small trees, 2–3 m tall. Leaves ovate–lanceolate or elliptic, margins entire or obscurely lobed. Flowers pale yellow or white with greenish nerves, solitary, axillary, up to 30 cm long, 7–8 inches long and about 4 inches wide at mouth. Capsules are broadly ovoid.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": []
-  },
-  {
-    "id": "brugmansia-suaveolens",
-    "slug": "brugmansia-suaveolens",
-    "name": "Brugmansia suaveolens (Humb. & Bonpl. ex Willd.) Sweet",
-    "sanskritName": " - ",
-    "commonName": "Angel's trumpet",
-    "etymology": "The genus Brugmansia is named after Sebald Justin Brugmans (1763 – 1819), Deutch Professor of natural history. (Reff.- Almeida, S. M., & Almeida, M. R. (2005). Dictionary of generic names of flowering plants and ferns in Maharashtra. Mumbai: Thomas Paul Almeida, Shreejee Interprises)\nThe species name suaveolens, after resembling sweet smelling of flower (Reff.- Almeida, S. M., & Almeida, M. R. (2005). Dictionary of specific epithet of flowering plants and ferns in Maharashtra. Mumbai: Thomas Paul Almeida, Shreejee Interprises)",
-    "classification": {
-      "family": "Solanaceae Juss.",
-      "genus": "Brugmansia Pers.",
-      "species": "Brugmansia suaveolens (Humb. & Bonpl. ex Willd.) Sweet"
-    },
-    "synonyms": [
-      {
-        "name": "Datura suaveolens Humb. & Bonpl. ex Willd.",
-        "citation": "Enum. Pl.: 227 (1809)"
-      },
-      {
-        "name": "Pseudodatura suaveolens (Humb. & Bonpl. ex Willd.) Zijp",
-        "citation": "Natuurk. Tijdschr. Ned.-Indië 80(1): 24 (1920)"
-      }
-    ],
-    "floweringSeason": "January–March",
-    "fruitingSeason": "January–March",
-    "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
-    },
-    "traits": {
-      "Plant Habit": {
-        "Habit": "Herbs or shrubs, 1–2 m high"
-      },
-      "Stem & Bark": {
-        "Type of Stem": "Solid",
-        "External Shape": "Cylindric",
-        "Surface": "Glabrous with lenticels on it",
-        "Colour of Stem": "Green to ash coloured"
-      },
-      "Foliage & Leaf": {
-        "Bearing of Leaves": "Cauline and ramal",
-        "Phyllotaxy": "Alternate",
-        "Types of Leaves": "Simple",
-        "Leaf Shape": "Leaves elliptic",
-        "Leaf Size": "19-30 x 7-10 cm",
-        "Leaf Margins": "Entire",
-        "Leaf Apices": "Apex acute",
-        "Leaf Base": "Base unequal",
-        "Leaf Surfaces/Lamina": "Glabrous above, hairy beneath",
-        "Venation": "Anastomosing",
-        "Texture": "Smooth"
-      },
-      "Inflorescence & Position": {
-        "Position": "Axillary",
-        "Type": "Racemose",
-        "Peduncle": "2-3 cm"
-      },
-      "Flower": {
-        "Presence of Floral Whorls": "Pedicillate",
-        "Number of Floral Parts": "5",
-        "Color": "Flowers pale yellow, pink to white",
-        "Size of Flower": "30 cm"
-      },
-      "Calyx": {
-        "Number of Sepals": "5",
-        "Cohesion": "Gamosepalous",
-        "Shape of Sepal": "Tube, angular",
-        "Sepal Surface": "Glabrous",
-        "Size": "6-11 cm long",
-        "Apex of Sepal": "Acute",
-        "Base of Sepal": "Rounded"
-      },
-      "Corolla": {
-        "Number of Petals": "5",
-        "Cohesion": "Gamopetalous",
-        "Shape of Corolla": "Bell shaped",
-        "Colour of Corolla": "Pink to white",
-        "Size of Corolla/Petals": "27 cm long",
-        "Petals Surface": "Tube pubescent, plicate without"
-      },
-      "Androecium": {
-        "Number of Stamens": "5",
-        "Cohesion of Stamens": "Attached to corolla",
-        "Length of Filament": "20-25 cm"
-      },
-      "Gynoecium": {
-        "Style": "White",
-        "Stigma": "Capitate",
-        "Ovary": "Hairy"
-      }
-    },
-    "description": "Herbs or shrubs, 1–2 m high. Leaves 19–25 x 7–10 cm, elliptic, glabrous above, hairy beneath, apex acute, base unequal. Flowers pale yellow or white, pink to white; calyx tube 6–11 cm long, angular; corolla c. 27 cm long, tube pubescent, plicate without.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": []
-  },
-  {
     "id": "vitex-leucoxylon",
     "slug": "vitex-leucoxylon",
     "name": "Vitex leucoxylon L.f.",
@@ -239,11 +24,26 @@ export const staticPlantCatalog = [
     "floweringSeason": "February–April",
     "fruitingSeason": "April–June",
     "organFolderImages": {
-      "habit": [],
+      "habit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Habit/IMG_4645%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Habit/IMG_4651%20copy.jpg"
+      ],
       "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
+      "leaf": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Leaf/IMG_0234%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Leaf/IMG_2457%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Leaf/IMG_4699%20copy.jpg"
+      ],
+      "flower": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Flower/IMG_0240%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Flower/IMG_4633%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Flower/IMG_4640%20copy.jpg"
+      ],
+      "fruit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Fruit/IMG_5726%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Fruit/IMG_5749%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Fruit/WhatsApp%20Image%202025-07-01%20at%2014.51.01_8c2bf1de%20copy.jpg"
+      ]
     },
     "traits": {
       "Plant Habit": {
@@ -299,11 +99,26 @@ export const staticPlantCatalog = [
       }
     },
     "description": "Deciduous trees, 10–20 m tall; trunk thick, short with smooth, light-colored bark; young shoots pubescent. Leaves 3–5-foliolate; leaflets 5–10 x 2–4 cm, petiolulate, glabrous above, hairy beneath along midrib. Flowers fragrant, white with purple/purplish hairs in axillary lax corymbose cymes. Drupes succulent, obovoid/ovoid, 0.5–1.8 cm across, dark purple when ripe, supported on enlarged flattened persistent calyx.",
-    "habit_images": [],
+    "habit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Habit/IMG_4645%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Habit/IMG_4651%20copy.jpg"
+    ],
     "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": []
+    "leaf_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Leaf/IMG_0234%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Leaf/IMG_2457%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Leaf/IMG_4699%20copy.jpg"
+    ],
+    "flower_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Flower/IMG_0240%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Flower/IMG_4633%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Flower/IMG_4640%20copy.jpg"
+    ],
+    "fruit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Fruit/IMG_5726%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Fruit/IMG_5749%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Fruit/WhatsApp%20Image%202025-07-01%20at%2014.51.01_8c2bf1de%20copy.jpg"
+    ]
   },
   {
     "id": "vitex-negundo",
@@ -330,11 +145,31 @@ export const staticPlantCatalog = [
     "floweringSeason": "Throughout the year (Peak: January–June)",
     "fruitingSeason": "Throughout the year (Peak: January–June)",
     "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
+      "habit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Habit/IMG_6553%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Habit/IMG_7553%20copy.jpg"
+      ],
+      "stem": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Stem/IMG_1457%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Stem/IMG_6674%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Stem/IMG_6675%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Stem/IMG_6676%20copy.jpg"
+      ],
+      "leaf": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Leaf/IMG_1454%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Leaf/IMG_6689%20copy.jpg"
+      ],
+      "flower": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Flower/IMG_1446%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Flower/IMG_1448%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Flower/IMG_1612%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Flower/IMG_7175%20copy.jpg"
+      ],
+      "fruit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Fruit/IMG_0948-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Fruit/IMG_6677%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Fruit/IMG_7566%20copy.jpg"
+      ]
     },
     "traits": {
       "Plant Habit": {
@@ -382,11 +217,31 @@ export const staticPlantCatalog = [
       }
     },
     "description": "Erect shrubs or small slender trees, 2–5 m tall; branchlets quadrangular, greyish to white-tomentose. Leaves 3–5-foliolate; leaflets 3–15 x 1–4 cm, ovate-lanceolate to elliptic, acute to acuminate, densely white-tomentose beneath. Flowers bluish-purple to white in terminal compound pyramidal paniculate cymes 15–30 cm long. Drupes globose to subglobose, 0.2–0.5 cm across, purple to black when ripe, enclosed by campanulate fruiting calyx; seeds 2–4 in bony endocarp.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": []
+    "habit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Habit/IMG_6553%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Habit/IMG_7553%20copy.jpg"
+    ],
+    "stem_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Stem/IMG_1457%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Stem/IMG_6674%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Stem/IMG_6675%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Stem/IMG_6676%20copy.jpg"
+    ],
+    "leaf_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Leaf/IMG_1454%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Leaf/IMG_6689%20copy.jpg"
+    ],
+    "flower_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Flower/IMG_1446%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Flower/IMG_1448%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Flower/IMG_1612%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Flower/IMG_7175%20copy.jpg"
+    ],
+    "fruit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Fruit/IMG_0948-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Fruit/IMG_6677%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Fruit/IMG_7566%20copy.jpg"
+    ]
   },
   {
     "id": "anacardium-occidentale",
@@ -413,11 +268,44 @@ export const staticPlantCatalog = [
     "floweringSeason": "December–May",
     "fruitingSeason": "December–May",
     "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
+      "habit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Habit/Fig.10.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Habit/Fig.11.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Habit/Fig.13.jpg"
+      ],
+      "stem": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Stem/Fig.1.jpg"
+      ],
+      "leaf": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Leaf/Fig.9.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Leaf/Fig.21.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Leaf/Fig.22.jpg"
+      ],
+      "flower": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.2.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.15.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.16.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.17.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.18.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.19.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.20.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.23.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.24.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.25.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.26.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.27.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.28.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.29.jpg"
+      ],
+      "fruit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.3.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.4.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.5.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.7.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.8.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.12.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.14.jpg"
+      ]
     },
     "figures": [
       {
@@ -521,11 +409,44 @@ export const staticPlantCatalog = [
       }
     },
     "description": "Small evergreen trees, c. 4–8 m tall with a short, thick, crooked trunk and terete glabrous branches. Leaves coriaceous, 4–11 x 2.5–7.0 cm, obovate or elliptic to obovate-oblong, alternate, dorsal and ventral surface glabrous, apex rounded or obtuse-retuse, base cuneate. Flowers yellow with pink stripes, polygamous, pentamerous, borne in terminal compound panicles 15–25 cm long, with sepals, bracts, petals, androecium, and gynoecium. Fruit a kidney-shaped (reniform) nut ca. 2.5 cm long attached to a large, fleshy, pyriform dark-colored/yellow receptacle (cashew apple) 5–6 cm long with stalked reniform seeds.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": []
+    "habit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Habit/Fig.10.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Habit/Fig.11.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Habit/Fig.13.jpg"
+    ],
+    "stem_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Stem/Fig.1.jpg"
+    ],
+    "leaf_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Leaf/Fig.9.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Leaf/Fig.21.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Leaf/Fig.22.jpg"
+    ],
+    "flower_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.2.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.15.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.16.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.17.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.18.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.19.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.20.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.23.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.24.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.25.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.26.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.27.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.28.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.29.jpg"
+    ],
+    "fruit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.3.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.4.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.5.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.7.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.8.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.12.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.14.jpg"
+    ]
   },
   {
     "id": "mangifera-indica",
@@ -548,11 +469,63 @@ export const staticPlantCatalog = [
     "floweringSeason": "January–June",
     "fruitingSeason": "January–June",
     "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
+      "habit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Habit/Fig.1.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Habit/Fig.12.jpg"
+      ],
+      "stem": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Stem/Fig.2.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Stem/Fig.3.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Stem/Fig.4.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Stem/Fig.6.jpg"
+      ],
+      "leaf": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.4.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.5.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.7.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.8.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.9.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.10.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.11.jpg"
+      ],
+      "flower": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.12.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.13.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.14.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.15.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.16.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.17.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.18.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.19.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.20.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.21.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.22.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.23.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.24.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.25.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.26.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.27.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.28.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.29.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.30.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.31.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.32.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.33.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.34.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.35.jpg"
+      ],
+      "fruit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.36.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.37%20(2).jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.38%20(2).jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.39%20(2).jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.40%20(2).jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.41%20(2).jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.42.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.43.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.44.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.45.jpg"
+      ]
     },
     "traits": {
       "Plant Habit": {
@@ -709,11 +682,63 @@ export const staticPlantCatalog = [
       }
     },
     "description": "Tall, evergreen trees with dense crown of spreading branches; young parts pubescent. Leaves oblong-lanceolate, 8-20 x 4-6 cm, petiolate, coriaceous, glabrous, purplish green when young and dark green above, paler beneath when old. Inflorescence of large pubescent terminal panicles. Flowers small 0.5 cm across, off-white, odorous, polygamous, with 5 petals having 3 strong orange-colored ridges on the inner face and 1 fertile stamen upon a fleshy 5-lobed disk. Drupes 6-20 cm long, obliquely pyriform or obovoid, green when raw and yellow when ripe with a compressed fibrous hard stone.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": [],
+    "habit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Habit/Fig.1.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Habit/Fig.12.jpg"
+    ],
+    "stem_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Stem/Fig.2.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Stem/Fig.3.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Stem/Fig.4.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Stem/Fig.6.jpg"
+    ],
+    "leaf_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.4.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.5.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.7.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.8.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.9.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.10.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Leaf/Fig.11.jpg"
+    ],
+    "flower_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.12.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.13.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.14.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.15.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.16.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.17.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.18.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.19.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.20.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.21.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.22.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.23.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.24.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.25.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.26.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.27.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.28.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.29.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.30.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.31.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.32.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.33.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.34.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.35.jpg"
+    ],
+    "fruit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.36.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.37%20(2).jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.38%20(2).jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.39%20(2).jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.40%20(2).jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.41%20(2).jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.42.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.43.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.44.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.45.jpg"
+    ],
     "figures": [
       {
         "figure": "Plate 1",
@@ -801,11 +826,40 @@ export const staticPlantCatalog = [
     "floweringSeason": "September–December",
     "fruitingSeason": "September–December",
     "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
+      "habit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Habit/IMG_0560%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Habit/IMG_2566%20copy.jpg"
+      ],
+      "stem": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Stem/IMG_2442%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Stem/IMG_2511%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Stem/IMG_2512%20copy.jpg"
+      ],
+      "leaf": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/dfglk%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/fyuifuyiuyi%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/fyuifyuifyuifyui%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/hflg%3B%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/IMG_2442%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/IMG_2511%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/IMG_2512%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/xfgjxfjxfj%20copy.jpg"
+      ],
+      "flower": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/gdgsdfgag%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/Image022%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/Image026%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/Image028%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/IMG_0280%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/IMG_0580%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/IMG_0598%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/IMG_0607%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/IMG_0612%20copy.jpg"
+      ],
+      "fruit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Fruit/IMG_2508%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Fruit/IMG_2571%20copy.jpg"
+      ]
     },
     "traits": {
       "Plant Habit": {
@@ -930,11 +984,40 @@ export const staticPlantCatalog = [
       }
     },
     "description": "Evergreen, glabrous trees up to 6–10 m high with scanty latex and slender branches with grey bark. Leaves simple, in whorls of 3–4 crowded at branch tips, 15–30 x 3–6 cm, oblanceolate to oblong or elliptic-lanceolate, upper surface glabrous and shining, lower surface paler and softly pubescent on nerves. Inflorescence subterminal corymbose cymes with angular peduncles. Flowers white, actinomorphic, bisexual, salver-shaped, corolla-tube 0.5–0.6 cm long, lobes hairy at throat. Fruit linear pendulous follicles 20–50 cm long, glabrous and narrowly winged on one suture, containing oblong brown tomentose seeds with long brown hairs.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": []
+    "habit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Habit/IMG_0560%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Habit/IMG_2566%20copy.jpg"
+    ],
+    "stem_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Stem/IMG_2442%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Stem/IMG_2511%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Stem/IMG_2512%20copy.jpg"
+    ],
+    "leaf_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/dfglk%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/fyuifuyiuyi%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/fyuifyuifyuifyui%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/hflg%3B%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/IMG_2442%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/IMG_2511%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/IMG_2512%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/xfgjxfjxfj%20copy.jpg"
+    ],
+    "flower_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/gdgsdfgag%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/Image022%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/Image026%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/Image028%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/IMG_0280%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/IMG_0580%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/IMG_0598%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/IMG_0607%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/IMG_0612%20copy.jpg"
+    ],
+    "fruit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Fruit/IMG_2508%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Fruit/IMG_2571%20copy.jpg"
+    ]
   },
   {
     "id": "alstonia-scholaris",
@@ -961,11 +1044,38 @@ export const staticPlantCatalog = [
     "floweringSeason": "December–March",
     "fruitingSeason": "December–March",
     "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
+      "habit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Habit/IMG_1393.JPG",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Habit/IMG_1397%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Habit/IMG_6665%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Habit/IMG_6677%20copy.jpg"
+      ],
+      "stem": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Stem/IMG_6687%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Stem/IMG_6690%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Stem/IMG_8524%20copy.jpg"
+      ],
+      "leaf": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Leaf/IMG_8517%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Leaf/IMG_8524%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Leaf/IMG_8526%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Leaf/IMG_8529%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Leaf/IMG_8530%20copy.jpg"
+      ],
+      "flower": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5898.JPG",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5921%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5945%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5946%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5947%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5956%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_6684%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_6696%20copy.jpg"
+      ],
+      "fruit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Fruit/IMG_6902%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Fruit/IMG_6909%20copy.jpg"
+      ]
     },
     "traits": {
       "Plant Habit": {
@@ -1110,11 +1220,38 @@ export const staticPlantCatalog = [
       }
     },
     "description": "Large, evergreen trees 13–20 m tall with a buttressed trunk, whorled branches, grey rough bark, and bitter milky juice. Leaves simple, arranged in whorls of 4–7, 5–15 x 2.5–6 cm, obovate to oblanceolate, dark green glossy above and pale whitish beneath with 30–60 pairs of horizontal lateral nerves. Inflorescence terminal, compact, strongly fragrant umbellately branched cymes. Flowers greenish-white or creamy-white, small, 4–5 mm long, with villous corolla throat. Fruit pendulous, slender, cylindric follicles 20–50 cm long in clusters, containing flattened oblong seeds 6–8 mm long with tufts of brown hairs at both ends.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": []
+    "habit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Habit/IMG_1393.JPG",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Habit/IMG_1397%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Habit/IMG_6665%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Habit/IMG_6677%20copy.jpg"
+    ],
+    "stem_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Stem/IMG_6687%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Stem/IMG_6690%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Stem/IMG_8524%20copy.jpg"
+    ],
+    "leaf_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Leaf/IMG_8517%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Leaf/IMG_8524%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Leaf/IMG_8526%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Leaf/IMG_8529%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Leaf/IMG_8530%20copy.jpg"
+    ],
+    "flower_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5898.JPG",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5921%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5945%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5946%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5947%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5956%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_6684%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_6696%20copy.jpg"
+    ],
+    "fruit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Fruit/IMG_6902%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Fruit/IMG_6909%20copy.jpg"
+    ]
   },
   {
     "id": "ipomoea-cairica",
@@ -1137,11 +1274,42 @@ export const staticPlantCatalog = [
     "floweringSeason": "November–January",
     "fruitingSeason": "November–January",
     "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
+      "habit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Habit/habit%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Habit/flowers%20twig%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Habit/g.jpg"
+      ],
+      "stem": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Stem/stem%201%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Stem/stem%202%20copy.jpg"
+      ],
+      "leaf": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Leaf/Leaf%20apex%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Leaf/Leaf%20dorsal%20white%201%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Leaf/leaf%20lobes%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Leaf/Leaf%20v%20copy.jpg"
+      ],
+      "flower": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/Corolla%20backside%20%202%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/Corolla%20front%20side%20white%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/Dessected%20flower%20white%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/dessected%20flower%20white%201%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/flower%20front%20view%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/flower%20side%20view%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/IMG_5377%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/nectarines.tif",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/pseudostipule%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/sepal.tif",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/stages.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/stigma.tif"
+      ],
+      "fruit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Fruit/IMG_1780%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Fruit/IMG_1787%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Fruit/IMG_1789%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Fruit/IMG_1791%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Fruit/IMG_1793%20copy.jpg"
+      ]
     },
     "traits": {
       "Plant Habit": {
@@ -1296,11 +1464,42 @@ export const staticPlantCatalog = [
       }
     },
     "description": "Perennial or annual glabrous twining herbs with tuberous roots and slender, trailing, semi-woody stems often rough with lenticels. Leaves simple, alternate, 3–10 cm long and broad, ovate-orbicular in outline, cordate at base, palmately 5–7 lobed with pseudo-stipules at base. Inflorescence axillary 1–few flowered cymes with angular peduncles. Flowers blue, purple or pale pink, large, 4–6 cm long, funnel-shaped. Fruit a subglobose 2-celled 4-valved capsule 10–12 mm in diameter containing 2–4 ovoid grey tomentose seeds 4–6 mm long.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": []
+    "habit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Habit/habit%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Habit/flowers%20twig%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Habit/g.jpg"
+    ],
+    "stem_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Stem/stem%201%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Stem/stem%202%20copy.jpg"
+    ],
+    "leaf_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Leaf/Leaf%20apex%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Leaf/Leaf%20dorsal%20white%201%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Leaf/leaf%20lobes%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Leaf/Leaf%20v%20copy.jpg"
+    ],
+    "flower_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/Corolla%20backside%20%202%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/Corolla%20front%20side%20white%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/Dessected%20flower%20white%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/dessected%20flower%20white%201%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/flower%20front%20view%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/flower%20side%20view%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/IMG_5377%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/nectarines.tif",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/pseudostipule%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/sepal.tif",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/stages.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/stigma.tif"
+    ],
+    "fruit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Fruit/IMG_1780%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Fruit/IMG_1787%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Fruit/IMG_1789%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Fruit/IMG_1791%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Fruit/IMG_1793%20copy.jpg"
+    ]
   },
   {
     "id": "ipomoea-muricata",
@@ -1335,11 +1534,36 @@ export const staticPlantCatalog = [
     "floweringSeason": "August–March",
     "fruitingSeason": "August–March",
     "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
+      "habit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Habit/DSC03184%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Habit/DSC03187%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Habit/DSC03190%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Habit/IMG_3521%20copy.jpg"
+      ],
+      "stem": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Stem/DSC03278%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Stem/DSC03279%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Stem/IMG_3513%20copy.jpg"
+      ],
+      "leaf": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Leaf/DSC03213%20copy.jpg"
+      ],
+      "flower": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03172%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03175%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03181%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03182%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03193%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03194%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03198%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03204%20copy.jpg"
+      ],
+      "fruit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Fruit/DSC03273%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Fruit/IMG_3510%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Fruit/IMG_3524%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Fruit/IMG_3528%20copy.jpg"
+      ]
     },
     "traits": {
       "Plant Habit": {
@@ -1478,11 +1702,36 @@ export const staticPlantCatalog = [
       }
     },
     "description": "Large annual twiners with a white milky juice and herbaceous, terete or angular muricated stems. Leaves simple, alternate, 7–18 x 6.5–15 cm, orbicular or broadly ovate, cordate at base with rounded lobes, apex acuminate with a mucronulate column. Inflorescence axillary 1–5 flowered cymes with muricated peduncles. Flowers rose-purple or pale blue/white, 5–8 cm long, funnel-to-salver shaped with a narrow cylindric tube 3–5 cm long hairy within, stamens exserted. Fruit an ovoid or globose apiculate 2-celled 4-valved capsule 18–20 mm long containing 4 smooth black or brown seeds 9–10 mm long.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": []
+    "habit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Habit/DSC03184%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Habit/DSC03187%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Habit/DSC03190%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Habit/IMG_3521%20copy.jpg"
+    ],
+    "stem_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Stem/DSC03278%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Stem/DSC03279%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Stem/IMG_3513%20copy.jpg"
+    ],
+    "leaf_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Leaf/DSC03213%20copy.jpg"
+    ],
+    "flower_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03172%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03175%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03181%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03182%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03193%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03194%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03198%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Flower/DSC03204%20copy.jpg"
+    ],
+    "fruit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Fruit/DSC03273%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Fruit/IMG_3510%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Fruit/IMG_3524%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Fruit/IMG_3528%20copy.jpg"
+    ]
   },
   {
     "id": "cassia-fistula",
@@ -1509,11 +1758,42 @@ export const staticPlantCatalog = [
     "floweringSeason": "April–October",
     "fruitingSeason": "April–October",
     "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
+      "habit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Habit/IMG_0190-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Habit/IMG_2916%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Habit/IMG_5977%20copy.jpg"
+      ],
+      "stem": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Stem/IMG_0207-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Stem/IMG_0209-Recovered.jpg"
+      ],
+      "leaf": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/IMG_0267-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/IMG_0292-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/Image1522%20copy.tif",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/Image1523%20copy.tif",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/Image1525%20copy.tif",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/Image1526%20copy.tif"
+      ],
+      "flower": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0195-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0214-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0260-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0272-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0274-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0281-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0283-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0286-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0287-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0290-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_4517-Recovered.jpg"
+      ],
+      "fruit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Fruit/IMG_2897%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Fruit/IMG_2922%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Fruit/IMG_2924%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Fruit/IMG_2927%20copy.jpg"
+      ]
     },
     "traits": {
       "Plant Habit": {
@@ -1667,11 +1947,42 @@ export const staticPlantCatalog = [
       }
     },
     "description": "Deciduous, moderate-sized trees 5–10 m tall with smooth pale-grey bark when young, becoming rough and dark-brown in age. Leaves compound, alternate, 15–30 cm long with 4–8 pairs of opposite ovate leaflets 5–12.5 x 2.9–7.5 cm, bright-green above and paler pubescent beneath. Inflorescence axillary, long lax drooping racemes 20–40 cm long. Flowers bright yellow, zygomorphic, 2.5–3.5 cm across, with 10 stamens (3 longest with curved filaments dehiscing by longitudinal slits, 4 lateral with short straight filaments opening by pores, 3 smaller indehiscent). Fruit a pendulous cylindric indehiscent black pod 30–60 cm long containing 40–100 polished dark-brown oblong seeds embedded in sweetish dark pulp.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": []
+    "habit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Habit/IMG_0190-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Habit/IMG_2916%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Habit/IMG_5977%20copy.jpg"
+    ],
+    "stem_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Stem/IMG_0207-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Stem/IMG_0209-Recovered.jpg"
+    ],
+    "leaf_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/IMG_0267-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/IMG_0292-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/Image1522%20copy.tif",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/Image1523%20copy.tif",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/Image1525%20copy.tif",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/Image1526%20copy.tif"
+    ],
+    "flower_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0195-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0214-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0260-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0272-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0274-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0281-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0283-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0286-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0287-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0290-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_4517-Recovered.jpg"
+    ],
+    "fruit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Fruit/IMG_2897%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Fruit/IMG_2922%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Fruit/IMG_2924%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Fruit/IMG_2927%20copy.jpg"
+    ]
   },
   {
     "id": "uraria-picta",
@@ -1698,11 +2009,35 @@ export const staticPlantCatalog = [
     "floweringSeason": "August–September",
     "fruitingSeason": "August–September",
     "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
+      "habit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Habit/IMG_7257-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Habit/IMG_8461%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Habit/IMG_8463%20copy.jpg"
+      ],
+      "stem": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Stem/IMG_5712%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Stem/IMG_5713%20copy.jpg"
+      ],
+      "leaf": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Leaf/IMG_1721%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Leaf/IMG_5696%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Leaf/IMG_9111%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Leaf/IMG_9112%20copy.jpg"
+      ],
+      "flower": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_8210%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_8812%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_8815%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_9064%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_9067%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_9084%20copy.jpg"
+      ],
+      "fruit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Fruit/IMG_0586%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Fruit/IMG_6617-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Fruit/Image043-Recovered.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Fruit/Image053-Recovered.jpg"
+      ]
     },
     "traits": {
       "Plant Habit": {
@@ -1848,11 +2183,35 @@ export const staticPlantCatalog = [
       }
     },
     "description": "Suffruticose erect undershrubs 1–1.5 m tall with stout stems downy with hooked hairs. Leaves imparipinnate, 15–30 cm long with 5–7 (rarely 9) subcoriaceous linear-oblong to linear-lanceolate leaflets 6–20 x 1–2 cm, green blotched with white and glabrous above, minutely pubescent beneath. Inflorescence terminal, dense spicate cylindric racemes 10–30 cm long with rachis and pedicels hooked-hairy. Flowers pink or purple, 5–6 mm long, papilionaceous with plumose calyx teeth. Fruit glabrous pale lead-colored 3–6 jointed pods folded one above the other, containing light brown ovate/reniform seeds 2 mm long.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": []
+    "habit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Habit/IMG_7257-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Habit/IMG_8461%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Habit/IMG_8463%20copy.jpg"
+    ],
+    "stem_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Stem/IMG_5712%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Stem/IMG_5713%20copy.jpg"
+    ],
+    "leaf_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Leaf/IMG_1721%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Leaf/IMG_5696%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Leaf/IMG_9111%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Leaf/IMG_9112%20copy.jpg"
+    ],
+    "flower_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_8210%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_8812%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_8815%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_9064%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_9067%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_9084%20copy.jpg"
+    ],
+    "fruit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Fruit/IMG_0586%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Fruit/IMG_6617-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Fruit/Image043-Recovered.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Fruit/Image053-Recovered.jpg"
+    ]
   },
   {
     "id": "catunaregam-spinosa",
@@ -1887,11 +2246,44 @@ export const staticPlantCatalog = [
     "floweringSeason": "March–November",
     "fruitingSeason": "March–November",
     "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
-      "fruit": []
+      "habit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Habit/IMG_0441%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Habit/IMG_2905%20copy.jpg"
+      ],
+      "stem": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Stem/IMG_0409%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Stem/IMG_0435%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Stem/IMG_8908%20copy.jpg"
+      ],
+      "leaf": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/IMG_2937%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image234%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image235%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image1375%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image1376%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image1377%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image1378%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image1379%20copy.jpg"
+      ],
+      "flower": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0405%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0406%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0493%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0497%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0501%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0506%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/Image196%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/Image200%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/Image220%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/Image224%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/Image227%20copy.jpg"
+      ],
+      "fruit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Fruit/IMG_4065%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Fruit/IMG_8254%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Fruit/IMG_9351%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Fruit/IMG_9354%20copy.jpg"
+      ]
     },
     "traits": {
       "Plant Habit": {
@@ -2046,11 +2438,44 @@ export const staticPlantCatalog = [
       }
     },
     "description": "Large shrubs or small trees 5–6 m tall armed with strong, straight, nearly horizontal decussate spines 1.5–3.5 cm long. Leaves simple, fascicled from suppressed branches, 2.5–5 x 2–3 cm, obovate or ovate, cuneate at base, obtuse at apex, pubescent on both surfaces. Flowers axillary at ends of short leaf-bearing branchlets, 2 cm across, fragrant, white turning pale yellow at maturity. Fruit a yellowish, ovoid or globose, leathery, 2-locular berry 2.5–3.5 cm long crowned with the persistent calyx limb, containing many flat brown seeds embedded in pulp.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
-    "fruit_images": []
+    "habit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Habit/IMG_0441%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Habit/IMG_2905%20copy.jpg"
+    ],
+    "stem_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Stem/IMG_0409%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Stem/IMG_0435%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Stem/IMG_8908%20copy.jpg"
+    ],
+    "leaf_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/IMG_2937%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image234%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image235%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image1375%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image1376%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image1377%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image1378%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/Image1379%20copy.jpg"
+    ],
+    "flower_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0405%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0406%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0493%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0497%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0501%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0506%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/Image196%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/Image200%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/Image220%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/Image224%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/Image227%20copy.jpg"
+    ],
+    "fruit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Fruit/IMG_4065%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Fruit/IMG_8254%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Fruit/IMG_9351%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Fruit/IMG_9354%20copy.jpg"
+    ]
   },
   {
     "id": "paederia-foetida",
@@ -2077,10 +2502,25 @@ export const staticPlantCatalog = [
     "floweringSeason": "July–October",
     "fruitingSeason": "November–February",
     "organFolderImages": {
-      "habit": [],
-      "stem": [],
-      "leaf": [],
-      "flower": [],
+      "habit": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Habit/IMG_0825%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Habit/IMG_0830%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Habit/IMG_2591%20copy.jpg"
+      ],
+      "stem": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Stem/IMG_2610%20copy.jpg"
+      ],
+      "leaf": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Leaf/IMG_1224%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Leaf/IMG_1257%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Leaf/IMG_1269%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Leaf/IMG_2648%20copy.jpg"
+      ],
+      "flower": [
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Flower/IMG_1238%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Flower/IMG_1239%20copy.jpg",
+        "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Flower/IMG_1246%20copy.jpg"
+      ],
       "fruit": []
     },
     "traits": {
@@ -2181,10 +2621,25 @@ export const staticPlantCatalog = [
       }
     },
     "description": "Prostrate or twining foul-smelling vines with semi-woody reddish-brown cylindrical stems. Leaves simple, opposite, 5–15 x 2–6 cm, ovate or lanceolate, long-petioled (1.5–2.5 cm) with interpetiolar wedge-shaped stipules. Inflorescence terminal and axillary puberulous cymose panicles 5–15 cm long. Flowers white to cream with a dark purplish-red throat inside, 1.5–1.7 cm long, tomentose, funnel-shaped. Fruit a shiny pale brown to reddish-brown, broadly elliptic compressed drupe 0.4–0.6 cm in diameter with thin brittle wall, containing semi-ellipsoid black hairy seeds with broad pale wings.",
-    "habit_images": [],
-    "stem_images": [],
-    "leaf_images": [],
-    "flower_images": [],
+    "habit_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Habit/IMG_0825%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Habit/IMG_0830%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Habit/IMG_2591%20copy.jpg"
+    ],
+    "stem_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Stem/IMG_2610%20copy.jpg"
+    ],
+    "leaf_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Leaf/IMG_1224%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Leaf/IMG_1257%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Leaf/IMG_1269%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Leaf/IMG_2648%20copy.jpg"
+    ],
+    "flower_images": [
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Flower/IMG_1238%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Flower/IMG_1239%20copy.jpg",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Flower/IMG_1246%20copy.jpg"
+    ],
     "fruit_images": []
   }
 ];

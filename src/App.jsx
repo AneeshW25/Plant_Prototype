@@ -10,17 +10,31 @@ import AddPlantPage from './pages/AddPlantPage';
 import LoginPage from './pages/LoginPage';
 import TraitComparer from './components/TraitComparer';
 import ProtectedRoute from './components/auth/ProtectedRoute';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { staticPlantCatalog } from './data/plantsData';
+import { PERMISSIONS } from './utils/rbac';
 
-function PortalDisplay({
-  comparedPlantIds,
-  handleToggleCompare,
-  handleClearCompare,
-  isCompareModalOpen,
-  setIsCompareModalOpen,
-  selectedPlants,
-}) {
+function PortalDisplay() {
+  const [comparedPlantIds, setComparedPlantIds] = useState([]);
+  const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
+
+  const handleToggleCompare = (plant) => {
+    setComparedPlantIds((prev) => {
+      if (prev.includes(plant.id)) {
+        return prev.filter((id) => id !== plant.id);
+      }
+      return [...prev, plant.id];
+    });
+  };
+
+  const handleClearCompare = () => {
+    setComparedPlantIds([]);
+    setIsCompareModalOpen(false);
+  };
+
+  const selectedPlants = staticPlantCatalog.filter((p) =>
+    comparedPlantIds.includes(p.id)
+  );
   return (
     <>
       <Header
@@ -74,7 +88,15 @@ function PortalDisplay({
         <Route
           path="/add-plant"
           element={
-            <ProtectedRoute adminOnly>
+            <ProtectedRoute requiredPermission={PERMISSIONS.MODIFY}>
+              <AddPlantPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/edit-plant/:slug"
+          element={
+            <ProtectedRoute requiredPermission={PERMISSIONS.MODIFY}>
               <AddPlantPage />
             </ProtectedRoute>
           }
@@ -93,54 +115,34 @@ function PortalDisplay({
   );
 }
 
-export default function App() {
-  const [comparedPlantIds, setComparedPlantIds] = useState([]);
-  const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
-
-  const handleToggleCompare = (plant) => {
-    setComparedPlantIds((prev) => {
-      if (prev.includes(plant.id)) {
-        return prev.filter((id) => id !== plant.id);
-      } else {
-        return [...prev, plant.id];
-      }
-    });
-  };
-
-  const handleClearCompare = () => {
-    setComparedPlantIds([]);
-    setIsCompareModalOpen(false);
-  };
-
-  const selectedPlants = staticPlantCatalog.filter((p) =>
-    comparedPlantIds.includes(p.id)
-  );
+function AppRoutes() {
+  const { user, sessionVersion } = useAuth();
+  const portalSessionKey = `${user?.id || 'guest'}-${sessionVersion}`;
 
   return (
-    <AuthProvider>
-      <Router>
-        <Routes>
-          {/* Public Login Gateway */}
-          <Route path="/login" element={<LoginPage />} />
+    <Router>
+      <Routes>
+        {/* Public Login Gateway */}
+        <Route path="/login" element={<LoginPage />} />
 
-          {/* Protected Botanical Research Portal */}
-          <Route
-            path="/*"
-            element={
-              <ProtectedRoute>
-                <PortalDisplay
-                  comparedPlantIds={comparedPlantIds}
-                  handleToggleCompare={handleToggleCompare}
-                  handleClearCompare={handleClearCompare}
-                  isCompareModalOpen={isCompareModalOpen}
-                  setIsCompareModalOpen={setIsCompareModalOpen}
-                  selectedPlants={selectedPlants}
-                />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
-      </Router>
+        {/* Protected Botanical Research Portal */}
+        <Route
+          path="/*"
+          element={
+            <ProtectedRoute>
+              <PortalDisplay key={portalSessionKey} />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+    </Router>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppRoutes />
     </AuthProvider>
   );
 }

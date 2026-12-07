@@ -1,13 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Leaf, Layers, BookOpen, Search, LogOut, LogIn, PlusCircle } from 'lucide-react';
+import { Leaf, Layers, BookOpen, Search, LogOut, LogIn, PlusCircle, Mail } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import TaxonomicSuggestionModal from './TaxonomicSuggestionModal';
 import { useAuth } from '../context/AuthContext';
+import { ROLE_DESCRIPTIONS } from '../utils/rbac';
 
 export default function Header({ compareCount = 0 }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, userRole, isAuthenticated, isAdmin, logout } = useAuth();
+  const { user, userRole, isAuthenticated, isAdmin, canModify, canMail, logout } = useAuth();
+  const [isSuggestModalOpen, setIsSuggestModalOpen] = useState(false);
 
   const handleQuickSearchClick = () => {
     if (location.pathname === '/') {
@@ -82,16 +85,30 @@ export default function Header({ compareCount = 0 }) {
               )}
             </Link>
 
-            {isAdmin && (
+            {canModify && (
               <Link
                 to="/add-plant"
                 className={`nav-tab-link nav-add-plant-tab ${location.pathname === '/add-plant' ? 'active' : ''}`}
-                title="Admin Specimen Pipeline: Add New Plant"
+                title="Admin Specimen Pipeline: Add or Modify Plant"
                 aria-current={location.pathname === '/add-plant' ? 'page' : undefined}
               >
                 <PlusCircle size={16} className="nav-tab-icon" style={{ color: 'var(--primary-light, #10b981)' }} />
                 <span>Add Plant</span>
               </Link>
+            )}
+
+            {canMail && (
+              <button
+                type="button"
+                className="nav-tab-link"
+                onClick={() => setIsSuggestModalOpen(true)}
+                title="Suggest new species, plant edits, or nomenclature changes via Gmail (taxonomy.rari@gmail.com)"
+                aria-label="Suggest species or taxonomic changes"
+                style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+              >
+                <Mail size={16} className="nav-tab-icon" style={{ color: 'var(--accent-teal, #14b8a6)' }} />
+                <span>Suggest Species</span>
+              </button>
             )}
           </nav>
 
@@ -101,12 +118,15 @@ export default function Header({ compareCount = 0 }) {
           {isAuthenticated ? (
             <div className="nav-user-profile-badge">
               {isAdmin && (
-                <span className="user-role-tag admin" title="System Administrator">
+                <span className="user-role-tag admin" title={`Admin (${ROLE_DESCRIPTIONS.admin})`}>
                   Admin
                 </span>
               )}
               {userRole && !isAdmin && (
-                <span className={`user-role-tag ${userRole.toLowerCase()}`}>
+                <span
+                  className={`user-role-tag ${userRole.toLowerCase()}`}
+                  title={ROLE_DESCRIPTIONS[userRole.toLowerCase()] || userRole}
+                >
                   {userRole}
                 </span>
               )}
@@ -134,6 +154,14 @@ export default function Header({ compareCount = 0 }) {
           <ThemeToggle />
         </div>
       </div>
+
+      {canMail && (
+        <TaxonomicSuggestionModal
+          isOpen={isSuggestModalOpen}
+          onClose={() => setIsSuggestModalOpen(false)}
+          defaultType="add-species"
+        />
+      )}
     </header>
   );
 }

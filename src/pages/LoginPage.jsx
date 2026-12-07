@@ -117,6 +117,12 @@ export default function LoginPage() {
     }
   };
 
+  const DEFAULT_ROLE_OPTIONS = [
+    { role: 'student', label: 'Login as Student', icon: GraduationCap },
+    { role: 'botanist', label: 'Login as Botanist', icon: Leaf },
+    { role: 'admin', label: 'Login as Admin', icon: ShieldAlert },
+  ];
+
   const handleModeSwitch = (newMode) => {
     setMode(newMode);
     setAuthError('');
@@ -572,13 +578,10 @@ export default function LoginPage() {
                       onChange={(e) => setRegRole(e.target.value)}
                       className="gateway-input gateway-select"
                     >
-                      <option value="student">Student (Default Viewer & Explorer)</option>
-                      <option value="botanist">Botanist (Taxonomy & Morphology Contributor)</option>
+                      <option value="student">Student</option>
+                      <option value="botanist">Botanist</option>
                     </select>
                   </div>
-                  <span className="field-helper-text">
-                    By default, accounts are created as Student. Select Botanist for research contributions.
-                  </span>
                 </div>
               </>
             )}
@@ -668,85 +671,31 @@ export default function LoginPage() {
           </form>
         )}
 
-        {/* Instant Role Access (Student or Botanist by default, Admin option) */}
+        {/* Default Role Login Options */}
         {mode === 'signin' && (
           <div className="quick-access-section">
             <div className="login-quick-access-divider">
-              <span>Instant Login • Choose Default Role</span>
+              <span>Instant Login • Default Role</span>
             </div>
 
             <div className="quick-roles-container">
-              {/* Default Option: Student */}
-              <button
-                type="button"
-                onClick={() => handleQuickRoleLogin('student')}
-                className="btn-quick-role student"
-                title="Default: 1-Click Login as Student (Explore catalog & morphology)"
-              >
-                <div className="quick-role-main">
-                  <div className="quick-role-icon-box student">
-                    <GraduationCap size={18} />
+              {DEFAULT_ROLE_OPTIONS.map(({ role, label, icon: RoleIcon }) => (
+                <button
+                  key={role}
+                  type="button"
+                  onClick={() => handleQuickRoleLogin(role)}
+                  className={`btn-quick-role ${role}`}
+                >
+                  <div className="quick-role-main">
+                    <div className={`quick-role-icon-box ${role}`}>
+                      <RoleIcon size={18} />
+                    </div>
+                    <div className="quick-role-text-group">
+                      <span className="quick-role-name">{label}</span>
+                    </div>
                   </div>
-                  <div className="quick-role-text-group">
-                    <span className="quick-role-name">Login as Student</span>
-                    <span className="quick-role-desc">Default Viewer & Taxonomy Explorer</span>
-                  </div>
-                </div>
-                <span className="quick-role-tag student">Default</span>
-              </button>
-
-              {/* Botanist Option */}
-              <button
-                type="button"
-                onClick={() => handleQuickRoleLogin('botanist')}
-                className="btn-quick-role botanist"
-                title="1-Click Login as Botanist (Taxonomy and morphology contributor)"
-              >
-                <div className="quick-role-main">
-                  <div className="quick-role-icon-box botanist">
-                    <Leaf size={18} />
-                  </div>
-                  <div className="quick-role-text-group">
-                    <span className="quick-role-name">Login as Botanist</span>
-                    <span className="quick-role-desc">Morphology & Plant Data Contributor</span>
-                  </div>
-                </div>
-                <span className="quick-role-tag botanist">Botanist</span>
-              </button>
-
-              {/* Admin Option */}
-              <button
-                type="button"
-                onClick={() => handleQuickRoleLogin('admin')}
-                className="btn-quick-role admin"
-                title="1-Click Login as Administrator"
-              >
-                <div className="quick-role-main">
-                  <div className="quick-role-icon-box admin">
-                    <ShieldAlert size={17} />
-                  </div>
-                  <div className="quick-role-text-group">
-                    <span className="quick-role-name">Login as Admin</span>
-                    <span className="quick-role-desc">Full System Administration</span>
-                  </div>
-                </div>
-                <span className="quick-role-tag admin">Admin</span>
-              </button>
-            </div>
-
-            <div style={{
-              marginTop: '12px',
-              padding: '10px 14px',
-              borderRadius: '8px',
-              fontSize: '11px',
-              background: 'var(--color-surface-sunken, rgba(0,0,0,0.03))',
-              border: '1px solid var(--color-border-subtle, rgba(0,0,0,0.08))',
-              color: 'var(--color-text-muted, #666)',
-              lineHeight: 1.5
-            }}>
-              <strong>Default Database Accounts:</strong><br />
-              • Student: <code>student@floraindex.org</code> (Mobile: <code>9876543210</code>) / Pass: <code>StudentPass123!</code><br />
-              • Botanist: <code>botanist@floraindex.org</code> (Mobile: <code>9876543211</code>) / Pass: <code>BotanistPass123!</code>
+                </button>
+              ))}
             </div>
           </div>
         )}

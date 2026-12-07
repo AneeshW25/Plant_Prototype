@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useParams, Link } from 'react-router-dom';
 import {
   ArrowLeft,
   Sparkles,
@@ -11,13 +11,10 @@ import {
   AlertCircle,
   Eye,
   Camera,
-  Layers,
-  FileText,
-  Calendar,
   X,
   BookOpen
 } from 'lucide-react';
-import { saveCustomPlant } from '../services/plantService';
+import { saveCustomPlant, fetchPlantBySlug, uploadPlantImageToSupabase } from '../services/plantService';
 
 /**
  * Utility to generate a clean URL slug from botanical scientific name.
@@ -83,11 +80,15 @@ function compressImageFile(file, maxWidth = 1600, quality = 0.85) {
 
 export default function AddPlantPage() {
   const navigate = useNavigate();
+  const { slug: editSlug } = useParams();
+  const isEditMode = Boolean(editSlug);
 
   // Active form section tab
   const [activeTab, setActiveTab] = useState('taxonomy'); // 'taxonomy' | 'morphology' | 'photos' | 'review'
 
   // Submission & status
+  const [isLoadingRecord, setIsLoadingRecord] = useState(isEditMode);
+  const [existingPlant, setExistingPlant] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
@@ -127,6 +128,89 @@ export default function AddPlantPage() {
   const [flowerImages, setFlowerImages] = useState([]);
   const [fruitImages, setFruitImages] = useState([]);
   const [isProcessingPhotos, setIsProcessingPhotos] = useState(false);
+
+  // Load existing plant record when in Modify mode (/edit-plant/:slug)
+  useEffect(() => {
+    let active = true;
+    async function loadPlantForEdit() {
+      if (!editSlug) {
+        setIsLoadingRecord(false);
+        return;
+      }
+      setIsLoadingRecord(true);
+      const record = await fetchPlantBySlug(editSlug);
+      if (!active) return;
+
+      if (!record) {
+        setErrorMessage(`Plant "${editSlug}" was not found.`);
+        setIsLoadingRecord(false);
+        return;
+      }
+
+      setExistingPlant(record);
+      const fullName = record.name || '';
+      const words = fullName.trim().split(/\s+/);
+      const binomial = words.slice(0, 2).join(' ');
+      const restAuthor = words.slice(2).join(' ');
+
+      setScientificName(binomial || fullName);
+      setAuthorCitation(restAuthor);
+      setCommonName(record.commonName || '');
+      setSanskritName(record.sanskritName || '');
+      setFamily(record.classification?.family || '');
+      setGenus(record.classification?.genus || '');
+      setSpeciesEpithet(words[1] || '');
+      setEtymology(record.etymology || '');
+      setSynonyms(
+        Array.isArray(record.synonyms)
+          ? record.synonyms.map((s) =>
+            typeof s === 'object' && s !== null
+              ? { name: s.name || '', citation: s.citation || '' }
+              : { name: String(s), citation: '' }
+          )
+          : []
+      );
+      setFloweringSeason(record.floweringSeason || '');
+      setFruitingSeason(record.fruitingSeason || '');
+      setOverviewDescription(record.description || '');
+
+      const t = record.traits || {};
+      const readOrganDesc = (keys) => {
+        for (const k of keys) {
+          if (t[k] && typeof t[k] === 'object') {
+            if (t[k].Description) return t[k].Description;
+            const firstVal = Object.values(t[k]).find((v) => v && String(v).trim());
+            if (firstVal) return String(firstVal);
+          }
+        }
+        return '';
+      };
+
+      setHabitDescription(readOrganDesc(['Habit', 'Plant Habit']));
+      setStemDescription(readOrganDesc(['Stem', 'Stem & Bark']));
+      setLeafDescription(readOrganDesc(['Leaf', 'Foliage & Leaf']));
+      setInflorescenceDescription(readOrganDesc(['Inflorescence', 'Inflorescence & Position']));
+      setCalyxDescription(readOrganDesc(['Calyx']));
+      setCorollaDescription(readOrganDesc(['Corolla']));
+      setAndroeciumDescription(readOrganDesc(['Androecium']));
+      setGynoeciumDescription(readOrganDesc(['Gynoecium']));
+      setFruitDescription(readOrganDesc(['Fruit', 'Fruit & Seed']));
+      setSeedDescription(readOrganDesc(['Seed']));
+
+      const imgs = record.organFolderImages || record.images || {};
+      setHabitImages(Array.isArray(imgs.habit) ? imgs.habit : []);
+      setStemImages(Array.isArray(imgs.stem) ? imgs.stem : []);
+      setLeafImages(Array.isArray(imgs.leaf) ? imgs.leaf : []);
+      setFlowerImages(Array.isArray(imgs.flower) ? imgs.flower : []);
+      setFruitImages(Array.isArray(imgs.fruit) ? imgs.fruit : []);
+
+      setIsLoadingRecord(false);
+    }
+    loadPlantForEdit();
+    return () => {
+      active = false;
+    };
+  }, [editSlug]);
 
   // Auto-generate species epithet & genus when scientific name changes
   const handleScientificNameChange = (val) => {
@@ -217,33 +301,68 @@ export default function AddPlantPage() {
       const fullName = authorCitation
         ? `${scientificName.trim()} ${authorCitation.trim()}`
         : scientificName.trim();
-      
-      const slug = generateSlug(scientificName);
 
-      // Build traits structure matching botanical taxonomy schema
-      const traits = {};
-      if (habitDescription) traits.Habit = { Description: habitDescription };
-      if (stemDescription) traits.Stem = { Description: stemDescription };
-      if (leafDescription) traits.Leaf = { Description: leafDescription };
-      if (inflorescenceDescription) traits.Inflorescence = { Description: inflorescenceDescription };
-      if (calyxDescription) traits.Calyx = { Description: calyxDescription };
-      if (corollaDescription) traits.Corolla = { Description: corollaDescription };
-      if (androeciumDescription) traits.Androecium = { Description: androeciumDescription };
-      if (gynoeciumDescription) traits.Gynoecium = { Description: gynoeciumDescription };
-      if (fruitDescription) traits.Fruit = { Description: fruitDescription };
-      if (seedDescription) traits.Seed = { Description: seedDescription };
+      const slug = existingPlant?.slug || generateSlug(scientificName);
+
+      // Build traits structure, preserving existing trait sections when modifying
+      const traits = existingPlant?.traits ? { ...existingPlant.traits } : {};
+      const mergeOrganTrait = (primaryKey, altKey, val) => {
+        if (!val) return;
+        const targetKey = traits[altKey] ? altKey : primaryKey;
+        traits[targetKey] = { ...(traits[targetKey] || {}), Description: val };
+      };
+      mergeOrganTrait('Habit', 'Plant Habit', habitDescription);
+      mergeOrganTrait('Stem', 'Stem & Bark', stemDescription);
+      mergeOrganTrait('Leaf', 'Foliage & Leaf', leafDescription);
+      mergeOrganTrait('Inflorescence', 'Inflorescence & Position', inflorescenceDescription);
+      if (calyxDescription) traits.Calyx = { ...(traits.Calyx || {}), Description: calyxDescription };
+      if (corollaDescription) traits.Corolla = { ...(traits.Corolla || {}), Description: corollaDescription };
+      if (androeciumDescription) traits.Androecium = { ...(traits.Androecium || {}), Description: androeciumDescription };
+      if (gynoeciumDescription) traits.Gynoecium = { ...(traits.Gynoecium || {}), Description: gynoeciumDescription };
+      mergeOrganTrait('Fruit', 'Fruit & Seed', fruitDescription);
+      if (seedDescription) traits.Seed = { ...(traits.Seed || {}), Description: seedDescription };
+
+      // Upload new specimen photos to Supabase Storage `Taxoproject` bucket when available,
+      // keeping existing remote URLs or falling back to inline data URIs if storage is unavailable.
+      const uploadOrganBatch = async (organ, sources) => {
+        if (!sources.length) return [];
+        const stamp = Date.now();
+        return Promise.all(
+          sources.map(async (src, idx) => {
+            if (typeof src === 'string' && /^https?:\/\//i.test(src)) {
+              return src;
+            }
+            const uploadedUrl = await uploadPlantImageToSupabase(
+              src,
+              fullName,
+              organ,
+              `${slug}-${organ}-${stamp}-${idx + 1}`
+            );
+            return uploadedUrl || src;
+          })
+        );
+      };
+
+      const [uploadedHabit, uploadedStem, uploadedLeaf, uploadedFlower, uploadedFruit] = await Promise.all([
+        uploadOrganBatch('habit', habitImages),
+        uploadOrganBatch('stem', stemImages),
+        uploadOrganBatch('leaf', leafImages),
+        uploadOrganBatch('flower', flowerImages),
+        uploadOrganBatch('fruit', fruitImages)
+      ]);
 
       const organFolderImages = {
-        habit: habitImages,
-        stem: stemImages,
-        leaf: leafImages,
-        flower: flowerImages,
-        fruit: fruitImages
+        habit: uploadedHabit,
+        stem: uploadedStem,
+        leaf: uploadedLeaf,
+        flower: uploadedFlower,
+        fruit: uploadedFruit
       };
 
       // Build complete plant object
       const plantRecord = {
-        id: slug,
+        ...(existingPlant || {}),
+        id: existingPlant?.id || slug,
         slug: slug,
         name: fullName,
         commonName: commonName.trim(),
@@ -261,11 +380,16 @@ export default function AddPlantPage() {
         traits: traits,
         organFolderImages,
         images: organFolderImages,
-        createdAt: new Date().toISOString()
+        createdAt: existingPlant?.createdAt || new Date().toISOString(),
+        updatedAt: new Date().toISOString()
       };
 
       await saveCustomPlant(plantRecord);
-      setSuccessMessage(`"${fullName}" has been published to the catalog!`);
+      setSuccessMessage(
+        isEditMode
+          ? `"${fullName}" has been updated!`
+          : `"${fullName}" has been published to the catalog!`
+      );
 
       setTimeout(() => {
         navigate(`/plant/${slug}`);
@@ -278,20 +402,34 @@ export default function AddPlantPage() {
 
   const totalPhotosCount = habitImages.length + stemImages.length + leafImages.length + flowerImages.length + fruitImages.length;
 
+  if (isLoadingRecord) {
+    return (
+      <main className="page-container add-plant-page">
+        <div style={{ padding: '4rem 1rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+          Loading plant monograph for editing...
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="page-container add-plant-page">
       {/* Top Breadcrumb & Header */}
       <div className="add-plant-header-wrap">
-        <Link to="/" className="back-nav">
-          <ArrowLeft size={16} /> Back to Catalog
+        <Link to={isEditMode ? `/plant/${encodeURIComponent(editSlug)}` : '/'} className="back-nav">
+          <ArrowLeft size={16} /> {isEditMode ? 'Back to Plant Profile' : 'Back to Catalog'}
         </Link>
         <div className="add-plant-title-row">
           <div className="add-plant-title-icon">
             <Sparkles size={22} />
           </div>
           <div>
-            <div className="add-plant-badge">Admin Specimen Pipeline</div>
-            <h1 className="add-plant-page-title">Add New Botanical Monograph</h1>
+            <div className="add-plant-badge">
+              {isEditMode ? 'Admin Modify Access' : 'Admin Specimen Pipeline'}
+            </div>
+            <h1 className="add-plant-page-title">
+              {isEditMode ? 'Modify Botanical Monograph' : 'Add New Botanical Monograph'}
+            </h1>
             <p className="add-plant-page-subtitle">
               Enter structured taxonomic classifications, morphological organ descriptions, and specimen dissection photos.
             </p>
@@ -379,7 +517,7 @@ export default function AddPlantPage() {
                   id="sc-name"
                   type="text"
                   className="form-input"
-                  placeholder="e.g. Brugmansia arborea"
+                  placeholder="e.g. Cassia fistula"
                   value={scientificName}
                   onChange={(e) => handleScientificNameChange(e.target.value)}
                   required
@@ -412,7 +550,7 @@ export default function AddPlantPage() {
                   id="family-name"
                   type="text"
                   className="form-input"
-                  placeholder="e.g. Solanaceae Juss."
+                  placeholder="e.g. Fabaceae Lindl."
                   value={family}
                   onChange={(e) => setFamily(e.target.value)}
                   required
@@ -427,7 +565,7 @@ export default function AddPlantPage() {
                   id="genus-name"
                   type="text"
                   className="form-input"
-                  placeholder="e.g. Brugmansia Pers."
+                  placeholder="e.g. Cassia L."
                   value={genus}
                   onChange={(e) => setGenus(e.target.value)}
                   required
@@ -442,7 +580,7 @@ export default function AddPlantPage() {
                   id="species-ep"
                   type="text"
                   className="form-input"
-                  placeholder="e.g. arborea"
+                  placeholder="e.g. fistula"
                   value={speciesEpithet}
                   onChange={(e) => setSpeciesEpithet(e.target.value)}
                 />
@@ -458,7 +596,7 @@ export default function AddPlantPage() {
                   id="common-name"
                   type="text"
                   className="form-input"
-                  placeholder="e.g. Angel's Trumpet, Thorn Apple"
+                  placeholder="e.g. Golden Shower, Bahava"
                   value={commonName}
                   onChange={(e) => setCommonName(e.target.value)}
                 />
@@ -472,7 +610,7 @@ export default function AddPlantPage() {
                   id="sanskrit-name"
                   type="text"
                   className="form-input"
-                  placeholder="e.g. Dhattura or - if none"
+                  placeholder="e.g. Aragwadhah or - if none"
                   value={sanskritName}
                   onChange={(e) => setSanskritName(e.target.value)}
                 />
@@ -487,7 +625,7 @@ export default function AddPlantPage() {
                 id="etymology"
                 className="form-textarea"
                 rows="3"
-                placeholder="The genus Brugmansia is named after Sebald Justin Brugmans (1763–1819)..."
+                placeholder="The genus Cassia is derived from..."
                 value={etymology}
                 onChange={(e) => setEtymology(e.target.value)}
               />
@@ -891,11 +1029,11 @@ export default function AddPlantPage() {
                 >
                   {isSubmitting ? (
                     <>
-                      <Sparkles size={16} className="spin-icon" /> Publishing Plant...
+                      <Sparkles size={16} className="spin-icon" /> {isEditMode ? 'Saving Changes...' : 'Publishing Plant...'}
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 size={16} /> Publish to Catalog
+                      <CheckCircle2 size={16} /> {isEditMode ? 'Save Changes' : 'Publish to Catalog'}
                     </>
                   )}
                 </button>

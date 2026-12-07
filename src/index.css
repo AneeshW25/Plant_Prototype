@@ -1493,7 +1493,7 @@ img {
   display: grid;
   grid-template-columns: minmax(320px, 420px) 1fr;
   gap: 2rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (max-width: 960px) {
@@ -1506,12 +1506,19 @@ img {
 .organ-photos-col {
   position: relative;
   width: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .organ-active-photo-box {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+}
+
+.organ-active-photo-box.stretch-to-traits {
+  flex: 1;
+  height: 100%;
 }
 
 .organ-main-photo-card {
@@ -1524,6 +1531,19 @@ img {
   background: #000;
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.organ-main-photo-card.fill-height {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 210px;
+}
+
+@media (max-width: 960px) {
+  .organ-main-photo-card.fill-height {
+    aspect-ratio: 4 / 3;
+    flex: none;
+  }
 }
 
 .organ-main-photo-card img {
@@ -1628,6 +1648,12 @@ img {
   gap: 0.4rem;
 }
 
+.organ-thumb-strip-below {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-glass);
+}
+
 .thumb-strip-header {
   display: flex;
   justify-content: space-between;
@@ -1726,6 +1752,7 @@ img {
   flex-direction: column;
   gap: 1.35rem;
   width: 100%;
+  align-self: start;
 }
 
 .sub-organ-title {

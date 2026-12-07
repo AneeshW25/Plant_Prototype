@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
-import { Share2, Printer, X, Smartphone, MessageSquare, Check, Copy, Download } from 'lucide-react';
+import { Share2, Printer, X, Smartphone, MessageSquare, Mail, Check, Copy, Download } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+import TaxonomicSuggestionModal from '../TaxonomicSuggestionModal';
 
 export default function PlantActionBar({ plant, generateTaxonomyText }) {
+  const { canMail } = useAuth();
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [isSuggestModalOpen, setIsSuggestModalOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
@@ -84,17 +88,36 @@ export default function PlantActionBar({ plant, generateTaxonomyText }) {
     window.open(waUrl, '_blank');
   };
 
+  const handleEmailShare = () => {
+    if (!canMail) return;
+    setIsShareModalOpen(false);
+    setIsSuggestModalOpen(true);
+  };
+
   return (
     <>
       {/* Action Buttons Toolbar */}
       <div className="detail-action-bar">
-        <button
-          className="btn-action-primary"
-          onClick={() => setIsShareModalOpen(true)}
-          aria-label="Share botanical taxonomy record"
-        >
-          <Share2 size={16} /> Share Record
-        </button>
+        {canMail && (
+          <>
+            <button
+              className="btn-action-primary"
+              onClick={handleEmailShare}
+              aria-label="Suggest edits or nomenclature changes via Gmail"
+              title="Suggest changes or nomenclature updates to taxonomy.rari@gmail.com"
+            >
+              <Mail size={16} /> Suggest Edit
+            </button>
+
+            <button
+              className="btn-action-secondary"
+              onClick={() => setIsShareModalOpen(true)}
+              aria-label="Share botanical taxonomy record"
+            >
+              <Share2 size={16} /> Share Record
+            </button>
+          </>
+        )}
 
         <button
           className="btn-action-secondary"
@@ -114,7 +137,7 @@ export default function PlantActionBar({ plant, generateTaxonomyText }) {
       )}
 
       {/* Share Modal */}
-      {isShareModalOpen && (
+      {canMail && isShareModalOpen && (
         <div className="share-modal-overlay" onClick={() => setIsShareModalOpen(false)}>
           <div className="share-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="share-modal-header">
@@ -137,6 +160,14 @@ export default function PlantActionBar({ plant, generateTaxonomyText }) {
                 <div>
                   <div className="option-title">Share via Mobile Apps</div>
                   <div className="option-desc">Share file directly via WhatsApp, Mail, or Files</div>
+                </div>
+              </button>
+
+              <button className="share-option-btn" onClick={handleEmailShare}>
+                <Mail size={20} color="var(--accent-teal)" />
+                <div>
+                  <div className="option-title">Suggest Changes via Gmail</div>
+                  <div className="option-desc">Email taxonomy.rari@gmail.com to modify plant or nomenclature</div>
                 </div>
               </button>
 
@@ -163,6 +194,16 @@ export default function PlantActionBar({ plant, generateTaxonomyText }) {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Suggest Changes / Add Species Modal -> taxonomy.rari@gmail.com */}
+      {canMail && (
+        <TaxonomicSuggestionModal
+          isOpen={isSuggestModalOpen}
+          onClose={() => setIsSuggestModalOpen(false)}
+          defaultType="modify"
+          plant={plant}
+        />
       )}
     </>
   );
