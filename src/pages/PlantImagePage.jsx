@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Camera, ExternalLink, Image as ImageIcon } from 'lucide-react';
-import { fetchPlantBySlug, getOrganImagesMap, getFolderCandidates, handleImageError, resolveImageUrl } from '../services/plantService';
-import { supabase } from '../services/supabaseClient';
+import { fetchPlantBySlug, getOrganImagesMap, fetchPlantStorageImages, handleImageError } from '../services/plantService';
 
 export default function PlantImagePage() {
   const { slug, category } = useParams();
@@ -20,72 +19,16 @@ export default function PlantImagePage() {
       if (data) {
         const initialMap = getOrganImagesMap(data, []);
         setOrganImagesMap(initialMap);
-
-        if (supabase) {
-          const bucketName = 'plant_images';
-          const candidates = getFolderCandidates(data, slug);
-          const storageImages = [];
-
-          try {
-            const timeoutPromise = new Promise((_, reject) =>
-              setTimeout(() => reject(new Error('Storage query timeout')), 2000)
-            );
-
-            const queryTask = (async () => {
-              for (const folderCandidate of candidates) {
-                const { data: subfolders, error: listErr } = await supabase.storage
-                  .from(bucketName)
-                  .list(folderCandidate);
-
-                if (!listErr && subfolders && subfolders.length > 0) {
-                  const organFolders = subfolders.filter(sub => sub.name && !sub.name.startsWith('.'));
-                  const targetFolders = organFolders.length > 0
-                    ? organFolders
-                    : ['habit', 'stem', 'leaf', 'flower', 'fruit'].map(name => ({ name }));
-
-                  await Promise.all(targetFolders.map(async (sub) => {
-                    const rawFolderName = sub.name;
-                    const organKey = rawFolderName.toLowerCase();
-
-                    const { data: files } = await supabase.storage
-                      .from(bucketName)
-                      .list(`${folderCandidate}/${rawFolderName}`);
-
-                    if (files && files.length > 0) {
-                      files.forEach(file => {
-                        if (file.name && !file.name.startsWith('.') && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(file.name)) {
-                          const { data: publicData } = supabase.storage
-                            .from(bucketName)
-                            .getPublicUrl(`${folderCandidate}/${rawFolderName}/${file.name}`);
-
-                          if (publicData?.publicUrl) {
-                            storageImages.push({
-                              organ: organKey,
-                              url: resolveImageUrl(publicData.publicUrl)
-                            });
-                          }
-                        }
-                      });
-                    }
-                  }));
-
-                  if (storageImages.length > 0) break;
-                }
-              }
-            })();
-
-            await Promise.race([queryTask, timeoutPromise]);
-          } catch (e) {
-            // Non-blocking timeout fallback
-          }
-
-          if (storageImages.length > 0) {
-            setOrganImagesMap(getOrganImagesMap(data, storageImages));
-          }
-        }
       }
 
       setLoading(false);
+
+      if (data) {
+        const storageImages = await fetchPlantStorageImages(data, slug, 2000);
+        if (storageImages.length > 0) {
+          setOrganImagesMap(getOrganImagesMap(data, storageImages));
+        }
+      }
     }
 
     loadPlantAndImages();
@@ -151,11 +94,11 @@ export default function PlantImagePage() {
           </div>
 
           {currentImageUrl && (
-            <a 
-              href={currentImageUrl} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="pill active" 
+            <a
+              href={currentImageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pill active"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1rem', textDecoration: 'none' }}
             >
               Open Full Resolution <ExternalLink size={16} />
@@ -184,9 +127,9 @@ export default function PlantImagePage() {
         {/* Main Display Image */}
         <div style={{ background: '#000', borderRadius: 'var(--radius-md)', overflow: 'hidden', textAlign: 'center', padding: '1rem', border: '1px solid rgba(255,255,255,0.1)' }}>
           {currentImageUrl ? (
-            <img 
-              src={currentImageUrl} 
-              alt="" 
+            <img
+              src={currentImageUrl}
+              alt=""
               style={{ maxWidth: '100%', maxHeight: '600px', objectFit: 'contain', borderRadius: 'var(--radius-sm)' }}
               onError={handleImageError}
             />
@@ -195,7 +138,7 @@ export default function PlantImagePage() {
               <Camera size={48} style={{ opacity: 0.5, marginBottom: '1rem' }} />
               <h3>No {categoryTitle} Images Uploaded Yet</h3>
               <p style={{ marginTop: '0.5rem', fontSize: '0.88rem' }}>
-                Upload image files into <code style={{ color: 'var(--primary-light)' }}>plant_images/{plant.name}/{currentCategoryKey}/</code> in Supabase Storage.
+                No specimen images are currently registered for <code style={{ color: 'var(--primary-light)' }}>{plant.name} ({currentCategoryKey})</code>.
               </p>
             </div>
           )}

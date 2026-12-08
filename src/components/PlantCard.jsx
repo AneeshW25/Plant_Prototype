@@ -24,7 +24,7 @@ export function HighlightMatch({ text = '', query = '' }) {
   );
 }
 
-function PlantCard({ plant, isCompared = false, onToggleCompare, searchQuery = '', viewMode = 'grid' }) {
+function PlantCard({ plant, searchQuery = '', viewMode = 'grid' }) {
   const rawSanskrit = (plant.sanskritName || '').trim();
   const sanskritVal = (rawSanskrit && rawSanskrit !== '-' && rawSanskrit !== '- ') ? rawSanskrit : null;
 
@@ -44,7 +44,7 @@ function PlantCard({ plant, isCompared = false, onToggleCompare, searchQuery = '
                      null;
 
   return (
-    <div className={`plant-card-wrapper ${isCompared ? 'compared-active' : ''} ${viewMode === 'compact' ? 'is-compact' : ''}`}>
+    <div className={`plant-card-wrapper ${viewMode === 'compact' ? 'is-compact' : ''}`}>
       <Link
         to={`/plant/${encodeURIComponent(targetSlug)}`}
         className="plant-card-click-area"

@@ -1,42 +1,33 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import { createClient } from '@supabase/supabase-js';
 import { staticPlantCatalog } from '../src/data/plantsData.js';
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+dotenv.config({ path: path.join(__dirname, '../.env') });
 
 async function seedSupabase() {
   const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || 
-                     process.env.SUPABASE_SECRET_KEY || 
-                     process.env.VITE_SUPABASE_ANON_KEY || 
-                     process.env.SUPABASE_PUBLISHABLE_KEY;
+  const supabaseKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.VITE_SUPABASE_ANON_KEY ||
+    process.env.SUPABASE_PUBLISHABLE_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
-    console.error('❌ Error: Supabase URL or Key environment variable is missing.');
+    console.error('Error: VITE_SUPABASE_URL or key environment variable is missing.');
     process.exit(1);
   }
 
-  console.log('🚀 Connecting to Supabase at:', supabaseUrl);
+  console.log('Connecting to Supabase at:', supabaseUrl);
   const supabase = createClient(supabaseUrl, supabaseKey);
 
-  // Sync: Remove records not in current static plant catalog
-  const catalogIds = staticPlantCatalog.map(p => p.id);
-  console.log(`🧹 Syncing database: Keeping only ${catalogIds.length} plant(s)...`);
-  
-  if (catalogIds.length > 0) {
-    const { error: delError } = await supabase
-      .from('plants')
-      .delete()
-      .not('id', 'in', `(${catalogIds.map(id => `"${id}"`).join(',')})`);
-    
-    if (delError) {
-      console.warn('⚠️ Delete sync warning:', delError.message);
-    }
-  }
-
-  console.log(`🌱 Seeding ${staticPlantCatalog.length} botanical plant record(s) into Supabase...`);
+  console.log(`Seeding ${staticPlantCatalog.length} botanical plant record(s) into Supabase...`);
 
   for (const plant of staticPlantCatalog) {
+    const organImages = plant.organFolderImages || plant.images || {};
     const record = {
       id: plant.id,
       slug: plant.slug,
@@ -51,21 +42,24 @@ async function seedSupabase() {
       fruiting_season: plant.fruitingSeason || '',
       description: plant.description || '',
       traits: plant.traits || {},
-      synonyms: plant.synonyms || []
+      synonyms: plant.synonyms || [],
+      habit_images: JSON.stringify(Array.isArray(organImages.habit) ? organImages.habit : []),
+      stem_images: JSON.stringify(Array.isArray(organImages.stem) ? organImages.stem : []),
+      leaf_images: JSON.stringify(Array.isArray(organImages.leaf) ? organImages.leaf : []),
+      flower_images: JSON.stringify(Array.isArray(organImages.flower) ? organImages.flower : []),
+      fruit_images: JSON.stringify(Array.isArray(organImages.fruit) ? organImages.fruit : [])
     };
 
-    const { data, error } = await supabase
-      .from('plants')
-      .upsert(record, { onConflict: 'id' });
+    const { error } = await supabase.from('plants').upsert(record, { onConflict: 'id' });
 
     if (error) {
-      console.error(`❌ Error upserting ${plant.name}:`, error.message);
+      console.error(`Error upserting ${plant.name}:`, error.message);
     } else {
-      console.log(`  ✓ Successfully upserted: ${plant.name} (${plant.slug})`);
+      console.log(`  Upserted: ${plant.name} (${plant.slug})`);
     }
   }
 
-  console.log('🎉 Supabase database sync complete!');
+  console.log('Supabase database seed complete.');
 }
 
 seedSupabase();

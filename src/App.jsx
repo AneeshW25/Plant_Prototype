@@ -1,25 +1,29 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header';
 import CatalogPage from './pages/CatalogPage';
 import PlantDetailPage from './pages/PlantDetailPage';
 import PlantImagePage from './pages/PlantImagePage';
 import ComparePage from './pages/ComparePage';
 import FamilyDetailPage from './pages/FamilyDetailPage';
+import AddPlantPage from './pages/AddPlantPage';
+import LoginPage from './pages/LoginPage';
 import TraitComparer from './components/TraitComparer';
+import ProtectedRoute from './components/auth/ProtectedRoute';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { staticPlantCatalog } from './data/plantsData';
+import { PERMISSIONS } from './utils/rbac';
 
-export default function App() {
+function PortalDisplay() {
   const [comparedPlantIds, setComparedPlantIds] = useState([]);
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
 
   const handleToggleCompare = (plant) => {
-    setComparedPlantIds(prev => {
+    setComparedPlantIds((prev) => {
       if (prev.includes(plant.id)) {
-        return prev.filter(id => id !== plant.id);
-      } else {
-        return [...prev, plant.id];
+        return prev.filter((id) => id !== plant.id);
       }
+      return [...prev, plant.id];
     });
   };
 
@@ -28,58 +32,76 @@ export default function App() {
     setIsCompareModalOpen(false);
   };
 
-  const selectedPlants = staticPlantCatalog.filter(p => comparedPlantIds.includes(p.id));
-
+  const selectedPlants = staticPlantCatalog.filter((p) =>
+    comparedPlantIds.includes(p.id)
+  );
   return (
-    <Router>
-      <Header 
-        compareCount={comparedPlantIds.length} 
+    <>
+      <Header
+        compareCount={comparedPlantIds.length}
         onOpenCompare={() => setIsCompareModalOpen(true)}
       />
 
       <Routes>
-        <Route 
-          path="/" 
+        <Route
+          path="/"
           element={
-            <CatalogPage 
+            <CatalogPage
               comparedPlantIds={comparedPlantIds}
               onToggleCompare={handleToggleCompare}
               onClearCompare={handleClearCompare}
             />
-          } 
+          }
         />
-        <Route 
-          path="/family/:familyName" 
+        <Route
+          path="/family/:familyName"
           element={
-            <FamilyDetailPage 
+            <FamilyDetailPage
               comparedPlantIds={comparedPlantIds}
               onToggleCompare={handleToggleCompare}
             />
-          } 
+          }
         />
-        <Route 
-          path="/plant/:slug" 
+        <Route
+          path="/plant/:slug"
           element={
-            <PlantDetailPage 
+            <PlantDetailPage
               comparedPlantIds={comparedPlantIds}
               onToggleCompare={handleToggleCompare}
             />
-          } 
+          }
         />
-        <Route 
-          path="/plant/:slug/image/:category" 
-          element={<PlantImagePage />} 
+        <Route
+          path="/plant/:slug/image/:category"
+          element={<PlantImagePage />}
         />
-        <Route 
-          path="/compare" 
+        <Route
+          path="/compare"
           element={
-            <ComparePage 
+            <ComparePage
               comparedPlantIds={comparedPlantIds}
               onToggleCompare={handleToggleCompare}
               onClearCompare={handleClearCompare}
             />
-          } 
+          }
         />
+        <Route
+          path="/add-plant"
+          element={
+            <ProtectedRoute requiredPermission={PERMISSIONS.MODIFY}>
+              <AddPlantPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/edit-plant/:slug"
+          element={
+            <ProtectedRoute requiredPermission={PERMISSIONS.MODIFY}>
+              <AddPlantPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       <TraitComparer
@@ -89,6 +111,34 @@ export default function App() {
         onClose={() => setIsCompareModalOpen(false)}
         isOpen={isCompareModalOpen}
       />
+    </>
+  );
+}
+
+function AppRoutes() {
+  const { user, sessionVersion } = useAuth();
+  const portalSessionKey = `${user?.id || 'guest'}-${sessionVersion}`;
+
+  return (
+    <Router>
+      <Routes>
+        {/* Public Login Page */}
+        <Route path="/login" element={<LoginPage />} />
+
+        {/* Botanical Research Portal (direct public view access; modify routes remain protected) */}
+        <Route
+          path="/*"
+          element={<PortalDisplay key={portalSessionKey} />}
+        />
+      </Routes>
     </Router>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
   );
 }

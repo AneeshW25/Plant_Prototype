@@ -87,7 +87,7 @@ export function canonicalOrgan(raw) {
 }
 
 /**
- * Resolves a specimen photo from Supabase storage / plant images matching a figure number or tag.
+ * Resolves a specimen photo from plant specimen images matching a figure number or tag.
  * Guaranteed to NEVER return a habit photo for floral, leaf, stem, or fruit organs.
  */
 function resolveFigureImage(figNum, specimenImages = [], plant = null, targetOrgan = '', subOrgan = '', traitName = '') {
@@ -107,10 +107,10 @@ function resolveFigureImage(figNum, specimenImages = [], plant = null, targetOrg
   const plantCandidates = plant ? getFolderCandidates(plant, plant?.slug || '') : [];
   const plantSpecimenImages = plantCandidates.length > 0
     ? specimenImages.filter(img => {
-        if (!img || !img.url) return false;
-        const decoded = decodeURIComponent(img.url).toLowerCase();
-        return plantCandidates.some(cand => decoded.includes(cand.toLowerCase()));
-      })
+      if (!img || !img.url) return false;
+      const decoded = decodeURIComponent(img.url).toLowerCase();
+      return plantCandidates.some(cand => decoded.includes(cand.toLowerCase()));
+    })
     : specimenImages;
 
   // Candidate images: prioritize images matching this organ category (or folder path)
@@ -319,7 +319,7 @@ function resolveFigureImage(figNum, specimenImages = [], plant = null, targetOrg
 /**
  * GlossaryTooltip Component:
  * - Strips out visible blue/teal (Fig X) capsule badges.
- * - Embeds the figure specimen image from Supabase storage directly into the glossary hover tooltip
+ * - Embeds the figure specimen image directly into the glossary hover tooltip
  *   of the word / description that is being illustrated by that figure.
  */
 export default function GlossaryTooltip({
@@ -389,7 +389,7 @@ export default function GlossaryTooltip({
 
 /**
  * Interactive Botanical Word Tooltip:
- * Displays botanical definition alongside the exact specimen photo from Supabase storage.
+ * Displays botanical definition alongside the exact specimen photo.
  * Rendered via createPortal to float freely over all cards and parent containers without clipping.
  */
 function InteractiveGlossaryWord({
@@ -653,4 +653,3 @@ function InteractiveGlossaryWord({
     </>
   );
 }
-

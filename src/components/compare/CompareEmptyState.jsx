@@ -1,4 +1,5 @@
 import React from 'react';
+import { extractAllPlantImages, handleImageError } from '../../services/plantService';
 
 export default function CompareEmptyState({
   allPlants = [],
@@ -33,11 +34,26 @@ export default function CompareEmptyState({
               </option>
             ))}
           </select>
-          {selectedPlants[0] && (
-            <div className="selector-current-info">
-              Selected: <em>{selectedPlants[0].name}</em>
-            </div>
-          )}
+          {selectedPlants[0] && (() => {
+            const imgs = extractAllPlantImages(selectedPlants[0]);
+            const thumb = imgs.find(img => (img.organ || '').toLowerCase() === 'habit')?.url || imgs[0]?.url;
+            return (
+              <div className="selector-current-info" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginTop: '0.5rem' }}>
+                {thumb && (
+                  <img
+                    src={thumb}
+                    alt={selectedPlants[0].name}
+                    style={{ width: '44px', height: '44px', objectFit: 'cover', borderRadius: '4px', border: '1px solid var(--border-glass)', flexShrink: 0 }}
+                    onError={handleImageError}
+                  />
+                )}
+                <div>
+                  <div style={{ fontWeight: 600, color: 'var(--primary-light)' }}><em>{selectedPlants[0].name}</em></div>
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{selectedPlants[0].commonName || selectedPlants[0].classification?.family}</div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         <div className="selector-vs-text">vs</div>
@@ -57,11 +73,26 @@ export default function CompareEmptyState({
               </option>
             ))}
           </select>
-          {selectedPlants[1] && (
-            <div className="selector-current-info">
-              Selected: <em>{selectedPlants[1].name}</em>
-            </div>
-          )}
+          {selectedPlants[1] && (() => {
+            const imgs = extractAllPlantImages(selectedPlants[1]);
+            const thumb = imgs.find(img => (img.organ || '').toLowerCase() === 'habit')?.url || imgs[0]?.url;
+            return (
+              <div className="selector-current-info" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginTop: '0.5rem' }}>
+                {thumb && (
+                  <img
+                    src={thumb}
+                    alt={selectedPlants[1].name}
+                    style={{ width: '44px', height: '44px', objectFit: 'cover', borderRadius: '4px', border: '1px solid var(--border-glass)', flexShrink: 0 }}
+                    onError={handleImageError}
+                  />
+                )}
+                <div>
+                  <div style={{ fontWeight: 600, color: 'var(--primary-light)' }}><em>{selectedPlants[1].name}</em></div>
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{selectedPlants[1].commonName || selectedPlants[1].classification?.family}</div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </div>
 

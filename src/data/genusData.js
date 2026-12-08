@@ -1,23 +1,6 @@
 import { cleanTaxonName, getAuthority } from '../utils/taxonomy.js';
 
 export const botanicalGeneraData = {
-  brugmansia: {
-    name: 'Brugmansia Pers.',
-    cleanName: 'Brugmansia',
-    authority: 'Pers.',
-    commonName: "Angel's Trumpet",
-    family: 'Solanaceae Juss.',
-    cleanFamily: 'Solanaceae',
-    description:
-      "Brugmansia, commonly known as Angel's Trumpet, is a genus of woody flowering shrubs and small sub-arborescent trees in the nightshade family (Solanaceae). Plants reach 3 to 11 meters in height with alternately arranged, large, ovate or elliptic leaves often possessing coarsely toothed or repand margins and pubescent surfaces. The genus is universally renowned for its enormous, pendulous (hanging downward), trumpet- or funnel-shaped flowers that emit a powerful sweet fragrance in the evening to attract sphingid hawkmoth pollinators. The calyx is tubular, spathaceous, or 2–5 lobed, often persisting around the base of the fruit. The sympetalous corolla is large (14–50 cm long), 5-lobed, with recurved or flared apical teeth (acuminate lobes) ranging in color from white and yellow to pink and peach. The androecium consists of 5 epipetalous stamens with distinct filaments and linear anthers dehiscing by longitudinal slits. The ovary is superior, bicarpellary, bilocular, giving rise to an elongated, smooth or furrowed, unarmed, indehiscent berry containing numerous large, corky seeds. Phytochemically, Brugmansia synthesizes exceptionally high concentrations of tropane alkaloids—predominantly scopolamine (hyoscine), atropine, and nor-hyoscine—imparting potent anticholinergic pharmacological properties.",
-    diagnosticTraits: [
-      'Woody arborescent habit with huge pendulous trumpet-shaped flowers',
-      'Large tubular calyx and flared 5-lobed corolla with recurved points',
-      'Smooth, unarmed, indehiscent berry fruit with corky seeds',
-      'Rich in anticholinergic tropane alkaloids (scopolamine and atropine)'
-    ]
-  },
-
   vitex: {
     name: 'Vitex L.',
     cleanName: 'Vitex',

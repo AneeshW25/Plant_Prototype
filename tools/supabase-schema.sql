@@ -1,6 +1,6 @@
 -- ========================================================
 -- Supabase Schema for Botanical Taxonomy Portal
--- Run this in your Supabase SQL Editor (https://app.supabase.com)
+-- Run this in your Supabase SQL Editor
 -- ========================================================
 
 -- 1. Create the plants table
@@ -19,10 +19,15 @@ CREATE TABLE IF NOT EXISTS public.plants (
     description TEXT,
     traits JSONB DEFAULT '{}'::jsonb,
     synonyms JSONB DEFAULT '[]'::jsonb,
+    habit_images JSONB DEFAULT '[]'::jsonb,
+    stem_images JSONB DEFAULT '[]'::jsonb,
+    leaf_images JSONB DEFAULT '[]'::jsonb,
+    flower_images JSONB DEFAULT '[]'::jsonb,
+    fruit_images JSONB DEFAULT '[]'::jsonb,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 2. Create index on slug, family, and name for fast queries
+-- 2. Indexes for fast queries
 CREATE INDEX IF NOT EXISTS idx_plants_slug ON public.plants(slug);
 CREATE INDEX IF NOT EXISTS idx_plants_family ON public.plants(family);
 CREATE INDEX IF NOT EXISTS idx_plants_name ON public.plants(name);
@@ -30,18 +35,82 @@ CREATE INDEX IF NOT EXISTS idx_plants_name ON public.plants(name);
 -- 3. Enable Row Level Security (RLS)
 ALTER TABLE public.plants ENABLE ROW LEVEL SECURITY;
 
--- 4. Drop existing policies to prevent conflict errors when re-running
 DROP POLICY IF EXISTS "Allow public read access on plants" ON public.plants;
-DROP POLICY IF EXISTS "Allow public insert access on plants" ON public.plants;
-DROP POLICY IF EXISTS "Allow public update access on plants" ON public.plants;
-DROP POLICY IF EXISTS "Allow service role full access on plants" ON public.plants;
+DROP POLICY IF EXISTS "Allow admin insert access on plants" ON public.plants;
+DROP POLICY IF EXISTS "Allow admin update access on plants" ON public.plants;
+DROP POLICY IF EXISTS "Allow admin delete access on plants" ON public.plants;
 
--- 5. Create Policies for Public SELECT, INSERT, and UPDATE
-CREATE POLICY "Allow public read access on plants" 
-ON public.plants FOR SELECT TO public USING (true);
+-- Anyone can read plant records
+CREATE POLICY "Allow public read access on plants"
+ON public.plants FOR SELECT TO public
+USING (true);
 
-CREATE POLICY "Allow public insert access on plants" 
-ON public.plants FOR INSERT TO public WITH CHECK (true);
+-- Only authenticated admin users (or service role) can modify plant records
+CREATE POLICY "Allow admin insert access on plants"
+ON public.plants FOR INSERT TO authenticated
+WITH CHECK (
+    EXISTS (
+        SELECT 1 FROM public.profiles
+        WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
+    )
+);
 
-CREATE POLICY "Allow public update access on plants" 
-ON public.plants FOR UPDATE TO public USING (true);
+CREATE POLICY "Allow admin update access on plants"
+ON public.plants FOR UPDATE TO authenticated
+USING (
+    EXISTS (
+        SELECT 1 FROM public.profiles
+        WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
+    )
+);
+
+CREATE POLICY "Allow admin delete access on plants"
+ON public.plants FOR DELETE TO authenticated
+USING (
+    EXISTS (
+        SELECT 1 FROM public.profiles
+        WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
+    )
+);
+
+-- ========================================================
+-- 4. Supabase Storage Bucket & Policies ('Taxoproject' & 'plant_images')
+-- ========================================================
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('Taxoproject', 'Taxoproject', true)
+ON CONFLICT (id) DO UPDATE SET public = true;
+
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('plant_images', 'plant_images', true)
+ON CONFLICT (id) DO UPDATE SET public = true;
+
+DROP POLICY IF EXISTS "Public read access for plant_images" ON storage.objects;
+DROP POLICY IF EXISTS "Allow admin upload to plant_images" ON storage.objects;
+DROP POLICY IF EXISTS "Allow admin update on plant_images" ON storage.objects;
+DROP POLICY IF EXISTS "Public read access for Taxoproject" ON storage.objects;
+DROP POLICY IF EXISTS "Allow admin upload to Taxoproject" ON storage.objects;
+DROP POLICY IF EXISTS "Allow admin update on Taxoproject" ON storage.objects;
+
+CREATE POLICY "Public read access for Taxoproject"
+ON storage.objects FOR SELECT TO public
+USING (bucket_id IN ('Taxoproject', 'plant_images'));
+
+CREATE POLICY "Allow admin upload to Taxoproject"
+ON storage.objects FOR INSERT TO authenticated
+WITH CHECK (
+    bucket_id IN ('Taxoproject', 'plant_images')
+    AND EXISTS (
+        SELECT 1 FROM public.profiles
+        WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
+    )
+);
+
+CREATE POLICY "Allow admin update on Taxoproject"
+ON storage.objects FOR UPDATE TO authenticated
+USING (
+    bucket_id IN ('Taxoproject', 'plant_images')
+    AND EXISTS (
+        SELECT 1 FROM public.profiles
+        WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
+    )
+);
