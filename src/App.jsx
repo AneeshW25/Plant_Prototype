@@ -122,17 +122,13 @@ function AppRoutes() {
   return (
     <Router>
       <Routes>
-        {/* Public Login Gateway */}
+        {/* Public Login Page */}
         <Route path="/login" element={<LoginPage />} />
 
-        {/* Protected Botanical Research Portal */}
+        {/* Botanical Research Portal (direct public view access; modify routes remain protected) */}
         <Route
           path="/*"
-          element={
-            <ProtectedRoute>
-              <PortalDisplay key={portalSessionKey} />
-            </ProtectedRoute>
-          }
+          element={<PortalDisplay key={portalSessionKey} />}
         />
       </Routes>
     </Router>

@@ -341,11 +341,13 @@ export function AuthProvider({ children }) {
   const isAdmin = normalizedRole === ROLES.ADMIN;
   const isBotanist = normalizedRole === ROLES.BOTANIST;
   const isStudent = normalizedRole === ROLES.STUDENT;
-  const canView = isAuthenticated && hasRolePermission(normalizedRole, PERMISSIONS.VIEW);
+  const canView = true;
   const canMail = isAuthenticated && hasRolePermission(normalizedRole, PERMISSIONS.MAIL);
   const canModify = isAuthenticated && hasRolePermission(normalizedRole, PERMISSIONS.MODIFY);
-  const hasPermission = (permission) =>
-    isAuthenticated && hasRolePermission(normalizedRole, permission);
+  const hasPermission = (permission) => {
+    if (permission === PERMISSIONS.VIEW) return true;
+    return isAuthenticated && hasRolePermission(normalizedRole, permission);
+  };
 
   return (
     <AuthContext.Provider
