@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Info, Search, X, Leaf, Maximize2, ChevronLeft, ChevronRight, Tag, Camera } from 'lucide-react';
-import { handleImageError } from '../../services/plantService';
+import { Info, Search, X, Leaf, Maximize2, ChevronLeft, ChevronRight, ChevronDown, Tag } from 'lucide-react';
+import { handleImageError, getImageAnnotations } from '../../services/plantService';
 import GlossaryTooltip from './GlossaryTooltip';
+import AnnotatedImage from '../AnnotatedImage';
 
 const ORGAN_CATEGORIES = [
   { key: 'habit', title: 'Habit & Growth Form', color: 'var(--accent-teal)' },
@@ -25,12 +26,11 @@ function computeStackedPhotoCount(totalImages, traitsHeight, isDesktop) {
   return Math.min(totalImages, Math.max(1, fitCount));
 }
 
-function OrganSectionCard({
+function OrganContentBlock({
   cat,
   catTraits,
   catImages,
   plant,
-  allSpecimenImages,
   selectedIdx,
   onSelectPhoto,
   onPrevPhoto,
@@ -66,7 +66,6 @@ function OrganSectionCard({
     return () => observer.disconnect();
   }, [catTraits]);
 
-  const totalTraitPairs = catTraits.reduce((acc, curr) => acc + curr.pairs.length, 0);
   const stackCount = computeStackedPhotoCount(catImages.length, traitsHeight, isDesktop);
   const shouldStretchLeft = isDesktop && traitsHeight >= 260;
 
@@ -76,29 +75,7 @@ function OrganSectionCard({
   });
 
   return (
-    <div key={cat.key} id={`organ-section-${cat.key}`} className="organ-side-by-side-card">
-      {/* Organ Section Card Header */}
-      <div className="organ-header-row">
-        <div className="organ-header-title">
-          <span className="organ-category-icon">{cat.icon}</span>
-          <span className="organ-category-name">{cat.title}</span>
-        </div>
-
-        <div className="organ-header-badges">
-          <span className="organ-trait-count-badge">
-            {totalTraitPairs} {totalTraitPairs === 1 ? 'Trait' : 'Traits'}
-          </span>
-          {catImages.length > 0 ? (
-            <span className="organ-photo-count-badge">
-              <Camera size={14} /> {catImages.length} {catImages.length === 1 ? 'Photo' : 'Photos'}
-            </span>
-          ) : (
-            <span className="organ-photo-count-badge empty">
-              No Photos
-            </span>
-          )}
-        </div>
-      </div>
+    <>
 
       {/* Side-by-Side Grid: Stacked Photos (Left, up to description height) | Characteristics Table (Right) */}
       <div className="organ-side-by-side-grid">
@@ -109,21 +86,26 @@ function OrganSectionCard({
         >
           {stackedPhotos.length > 0 ? (
             <div className={`organ-active-photo-box ${shouldStretchLeft ? 'stretch-to-traits' : ''}`}>
-              {stackedPhotos.map(({ img, idx, isPrimary }) => (
+              {stackedPhotos.map(({ img, idx, isPrimary }) => {
+                const imgAnnotations = getImageAnnotations(plant?.annotations, img.url);
+                const hasPins = Array.isArray(imgAnnotations) && imgAnnotations.length > 0;
+                return (
                 <div
                   key={`${idx}-${isPrimary ? 'primary' : 'stack'}`}
-                  className={`organ-main-photo-card ${shouldStretchLeft ? 'fill-height' : ''}`}
+                  className={`organ-main-photo-card ${shouldStretchLeft ? 'fill-height' : ''} ${hasPins ? 'has-annotations' : ''}`}
                   onClick={() => handleOpenLightbox && handleOpenLightbox(img)}
                   title={`Click to view full screen ${cat.title} photo`}
                   tabIndex={0}
                   role="button"
                   aria-label={`Open fullscreen view of ${cat.title} photo ${idx + 1}`}
                 >
-                  <img
+                  <AnnotatedImage
                     src={img.url}
                     alt={`${plant.name} - ${cat.title} #${idx + 1}`}
-                    loading="lazy"
-                    decoding="async"
+                    annotations={imgAnnotations}
+                    objectFit="contain"
+                    style={{ width: '100%', height: '100%' }}
+                    imgStyle={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
                     onError={handleImageError}
                   />
 
@@ -165,7 +147,8 @@ function OrganSectionCard({
                     </>
                   )}
                 </div>
-              ))}
+                );
+              })}
             </div>
           ) : (
             /* Empty State when no photos exist for this organ */
@@ -203,9 +186,6 @@ function OrganSectionCard({
                             organKey={cat.key}
                             traitName={char}
                             subOrgan={organ}
-                            plant={plant}
-                            allSpecimenImages={allSpecimenImages}
-                            onOpenLightbox={handleOpenLightbox}
                           />
                         </td>
                       </tr>
@@ -249,6 +229,59 @@ function OrganSectionCard({
           </div>
         </div>
       )}
+    </>
+  );
+}
+
+function OrganSectionCard({
+  cat,
+  catTraits,
+  catImages,
+  plant,
+  selectedIdx,
+  onSelectPhoto,
+  onPrevPhoto,
+  onNextPhoto,
+  onClose,
+  handleOpenLightbox
+}) {
+  return (
+    <div key={cat.key} id={`organ-section-${cat.key}`} className="organ-side-by-side-card">
+      <div className="organ-header-row">
+        <div className="organ-header-title">
+          <span
+            className="organ-category-dot"
+            style={{ backgroundColor: cat.color }}
+          />
+          <span className="organ-category-name">{cat.title}</span>
+        </div>
+
+        <div className="organ-header-badges">
+          {typeof onClose === 'function' && (
+            <button
+              type="button"
+              className="organ-close-btn"
+              onClick={onClose}
+              title={`Close ${cat.title}`}
+              aria-label={`Close ${cat.title}`}
+            >
+              <X size={15} />
+            </button>
+          )}
+        </div>
+      </div>
+
+      <OrganContentBlock
+        cat={cat}
+        catTraits={catTraits}
+        catImages={catImages}
+        plant={plant}
+        selectedIdx={selectedIdx}
+        onSelectPhoto={onSelectPhoto}
+        onPrevPhoto={onPrevPhoto}
+        onNextPhoto={onNextPhoto}
+        handleOpenLightbox={handleOpenLightbox}
+      />
     </div>
   );
 }
@@ -259,7 +292,7 @@ export default function MorphologyOrganSection({
   handleOpenLightbox
 }) {
   const [traitSearchQuery, setTraitSearchQuery] = useState('');
-  const [activeOrganTab, setActiveOrganTab] = useState('ALL');
+  const [selectedOrganKey, setSelectedOrganKey] = useState(null);
   const [selectedPhotoMap, setSelectedPhotoMap] = useState({});
 
   if (!plant) return null;
@@ -389,63 +422,206 @@ export default function MorphologyOrganSection({
         </div>
       </div>
 
-      {/* Organ Navigation Filter Pills */}
-      <div className="filter-pills" style={{ justifyContent: 'flex-start', margin: '1.25rem 0 1.75rem 0' }}>
-        <button
-          className={`pill ${activeOrganTab === 'ALL' ? 'active' : ''}`}
-          onClick={() => setActiveOrganTab('ALL')}
-        >
-          All Organs
-        </button>
-        {allCategories.map(cat => {
-          const hasTraits = validOrgans.some(o => getOrganCategory(o.organ) === cat.key);
-          const organImgs = allSpecimenImages.filter(img => getOrganCategory(img.organ) === cat.key);
-          if (!hasTraits && organImgs.length === 0) return null;
+      {/* Clickable Cards for Plant Parts + One Card for All Characters */}
+      {(() => {
+        const visibleCategories = allCategories.filter(cat => {
+          const catTraits = validOrgans.filter(o => getOrganCategory(o.organ) === cat.key);
+          const catImages = allSpecimenImages.filter(img => getOrganCategory(img.organ) === cat.key);
+          return catTraits.length > 0 || catImages.length > 0;
+        });
 
-          return (
-            <button
-              key={cat.key}
-              className={`pill ${activeOrganTab === cat.key ? 'active' : ''}`}
-              onClick={() => setActiveOrganTab(cat.key)}
-            >
-              {cat.title}
-              {organImgs.length > 0 && (
-                <span className="pill-count-sub">({organImgs.length})</span>
+        const isAllSelected = selectedOrganKey === 'ALL';
+        const firstPreviewUrl = allSpecimenImages[0]?.url || null;
+
+        return (
+          <>
+            <div className="morph-organ-selector-grid" role="tablist" aria-label="Plant morphological parts">
+              {visibleCategories.length > 0 && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isAllSelected}
+                  className={`morph-organ-selector-card ${isAllSelected ? 'is-selected' : ''}`}
+                  style={{ '--organ-accent': 'var(--accent-teal)' }}
+                  onClick={() =>
+                    setSelectedOrganKey(prev => (prev === 'ALL' ? null : 'ALL'))
+                  }
+                >
+                  <div className="morph-organ-card-thumb">
+                    {firstPreviewUrl ? (
+                      <img
+                        src={firstPreviewUrl}
+                        alt={`${plant.name} - All Characters`}
+                        loading="lazy"
+                        onError={handleImageError}
+                      />
+                    ) : (
+                      <div className="morph-organ-card-thumb-empty">
+                        <Info size={24} color="var(--accent-teal)" />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="morph-organ-card-body">
+                    <div className="morph-organ-card-head">
+                      <span
+                        className="organ-category-dot"
+                        style={{ backgroundColor: 'var(--accent-teal)' }}
+                      />
+                      <span className="morph-organ-card-title">All Characters</span>
+                      <ChevronDown
+                        size={16}
+                        className={`morph-organ-card-chevron ${isAllSelected ? 'is-open' : ''}`}
+                      />
+                    </div>
+                  </div>
+                </button>
               )}
-            </button>
-          );
-        })}
-      </div>
 
-      {/* Organ-by-Organ Side-by-Side Section Cards */}
-      <div className="organ-cards-container">
-        {allCategories
-          .filter(cat => activeOrganTab === 'ALL' || activeOrganTab === cat.key)
-          .map(cat => {
-            const catTraits = validOrgans.filter(o => getOrganCategory(o.organ) === cat.key);
-            const catImages = allSpecimenImages.filter(img => getOrganCategory(img.organ) === cat.key);
+              {visibleCategories.map(cat => {
+                const catImages = allSpecimenImages.filter(img => getOrganCategory(img.organ) === cat.key);
+                const isSelected = selectedOrganKey === cat.key;
+                const previewUrl = catImages[0]?.url || null;
 
-            if (catTraits.length === 0 && catImages.length === 0) return null;
+                return (
+                  <button
+                    key={cat.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`morph-organ-selector-card ${isSelected ? 'is-selected' : ''}`}
+                    style={{ '--organ-accent': cat.color }}
+                    onClick={() =>
+                      setSelectedOrganKey(prev => (prev === cat.key ? null : cat.key))
+                    }
+                  >
+                    <div className="morph-organ-card-thumb">
+                      {previewUrl ? (
+                        <img
+                          src={previewUrl}
+                          alt={`${plant.name} - ${cat.title}`}
+                          loading="lazy"
+                          onError={handleImageError}
+                        />
+                      ) : (
+                        <div className="morph-organ-card-thumb-empty">
+                          <Leaf size={24} color={cat.color} />
+                        </div>
+                      )}
+                    </div>
 
-            const selectedIdx = Math.min(selectedPhotoMap[cat.key] || 0, Math.max(0, catImages.length - 1));
+                    <div className="morph-organ-card-body">
+                      <div className="morph-organ-card-head">
+                        <span
+                          className="organ-category-dot"
+                          style={{ backgroundColor: cat.color }}
+                        />
+                        <span className="morph-organ-card-title">{cat.title}</span>
+                        <ChevronDown
+                          size={16}
+                          className={`morph-organ-card-chevron ${isSelected ? 'is-open' : ''}`}
+                        />
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
 
-            return (
-              <OrganSectionCard
-                key={cat.key}
-                cat={cat}
-                catTraits={catTraits}
-                catImages={catImages}
-                plant={plant}
-                allSpecimenImages={allSpecimenImages}
-                selectedIdx={selectedIdx}
-                onSelectPhoto={handleSelectPhoto}
-                onPrevPhoto={handlePrevPhoto}
-                onNextPhoto={handleNextPhoto}
-                handleOpenLightbox={handleOpenLightbox}
-              />
-            );
-          })}
-      </div>
+            {/* Unified Single Card for All Characters (when 'ALL' card clicked) */}
+            {selectedOrganKey === 'ALL' && visibleCategories.length > 0 && (
+              <div className="organ-cards-container">
+                <div className="organ-side-by-side-card">
+                  <div className="organ-header-row">
+                    <div className="organ-header-title">
+                      <span
+                        className="organ-category-dot"
+                        style={{ backgroundColor: 'var(--accent-teal)' }}
+                      />
+                      <span className="organ-category-name">All Morphological Characteristics</span>
+                    </div>
+
+                    <div className="organ-header-badges">
+                      <button
+                        type="button"
+                        className="organ-close-btn"
+                        onClick={() => setSelectedOrganKey(null)}
+                        title="Close All Morphological Characteristics"
+                        aria-label="Close All Morphological Characteristics"
+                      >
+                        <X size={15} />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="organ-all-unified-body">
+                    {visibleCategories.map((cat, cIdx) => {
+                      const catTraits = validOrgans.filter(o => getOrganCategory(o.organ) === cat.key);
+                      const catImages = allSpecimenImages.filter(img => getOrganCategory(img.organ) === cat.key);
+                      const selectedIdx = Math.min(selectedPhotoMap[cat.key] || 0, Math.max(0, catImages.length - 1));
+
+                      return (
+                        <div
+                          key={cat.key}
+                          className={`organ-all-subsection ${cIdx > 0 ? 'has-divider' : ''}`}
+                        >
+                          <div className="organ-all-subhead">
+                            <span
+                              className="organ-category-dot"
+                              style={{ backgroundColor: cat.color }}
+                            />
+                            <span>{cat.title}</span>
+                          </div>
+                          <OrganContentBlock
+                            cat={cat}
+                            catTraits={catTraits}
+                            catImages={catImages}
+                            plant={plant}
+                            selectedIdx={selectedIdx}
+                            onSelectPhoto={handleSelectPhoto}
+                            onPrevPhoto={handlePrevPhoto}
+                            onNextPhoto={handleNextPhoto}
+                            handleOpenLightbox={handleOpenLightbox}
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Single Selected Part Detail View */}
+            {selectedOrganKey && selectedOrganKey !== 'ALL' && (
+              <div className="organ-cards-container">
+                {visibleCategories
+                  .filter(cat => cat.key === selectedOrganKey)
+                  .map(cat => {
+                    const catTraits = validOrgans.filter(o => getOrganCategory(o.organ) === cat.key);
+                    const catImages = allSpecimenImages.filter(img => getOrganCategory(img.organ) === cat.key);
+                    const selectedIdx = Math.min(selectedPhotoMap[cat.key] || 0, Math.max(0, catImages.length - 1));
+
+                    return (
+                      <OrganSectionCard
+                        key={cat.key}
+                        cat={cat}
+                        catTraits={catTraits}
+                        catImages={catImages}
+                        plant={plant}
+                        selectedIdx={selectedIdx}
+                        onSelectPhoto={handleSelectPhoto}
+                        onPrevPhoto={handlePrevPhoto}
+                        onNextPhoto={handleNextPhoto}
+                        onClose={() => setSelectedOrganKey(null)}
+                        handleOpenLightbox={handleOpenLightbox}
+                      />
+                    );
+                  })}
+              </div>
+            )}
+          </>
+        );
+      })()}
     </div>
   );
 }

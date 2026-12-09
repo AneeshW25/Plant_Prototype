@@ -1,11 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, X, Layers, Printer, Share2, Mail, Check } from 'lucide-react';
+import { ArrowLeft, X, Layers, Share2, Mail, Check } from 'lucide-react';
 
 export default function CompareHeader({
   selectedCount = 0,
   onClear,
-  onPrint,
   onShare,
   onEmail,
   canMail = false,
@@ -24,18 +23,6 @@ export default function CompareHeader({
         <div className="compare-top-actions">
           {selectedCount >= 2 && (
             <>
-              {/* Print / Export Report Button */}
-              <button
-                type="button"
-                className="btn-compare-action print-btn"
-                onClick={onPrint}
-                title="Print textual comparison matrix"
-                aria-label="Print comparison report"
-              >
-                <Printer size={15} />
-                <span className="action-btn-text">Print / PDF</span>
-              </button>
-
               {/* Email & Share Actions (Botanist Mail Access) */}
               {canMail && (
                 <>

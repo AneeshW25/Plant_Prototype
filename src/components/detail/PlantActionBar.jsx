@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Share2, Printer, X, Smartphone, MessageSquare, Mail, Check, Copy, Download } from 'lucide-react';
+import { Share2, X, Smartphone, MessageSquare, Mail, Check, Copy, Download } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import TaxonomicSuggestionModal from '../TaxonomicSuggestionModal';
 
@@ -118,14 +118,6 @@ export default function PlantActionBar({ plant, generateTaxonomyText }) {
             </button>
           </>
         )}
-
-        <button
-          className="btn-action-secondary"
-          onClick={() => window.print()}
-          aria-label="Print record to A4 PDF"
-        >
-          <Printer size={16} /> Print (A4)
-        </button>
       </div>
 
       {/* Toast Feedback Notification */}

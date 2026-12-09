@@ -24,8 +24,11 @@ CREATE TABLE IF NOT EXISTS public.plants (
     leaf_images JSONB DEFAULT '[]'::jsonb,
     flower_images JSONB DEFAULT '[]'::jsonb,
     fruit_images JSONB DEFAULT '[]'::jsonb,
+    annotations JSONB DEFAULT '{}'::jsonb,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+ALTER TABLE public.plants ADD COLUMN IF NOT EXISTS annotations JSONB DEFAULT '{}'::jsonb;
 
 -- 2. Indexes for fast queries
 CREATE INDEX IF NOT EXISTS idx_plants_slug ON public.plants(slug);

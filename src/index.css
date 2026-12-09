@@ -9,8 +9,8 @@
   --accent: #a3e635;
   --accent-teal: #14b8a6;
   --text-main: #ecfdf5;
-  --text-muted: #91a89c;
-  --text-dim: #6b8778;
+  --text-muted: #b0c7ba;
+  --text-dim: #94b0a2;
   --card-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
   --header-bg: rgba(6, 11, 8, 0.85);
   --modal-bg: rgba(10, 19, 14, 0.96);
@@ -634,17 +634,18 @@ main {
   width: 100%;
   overflow: hidden;
   position: relative;
+  background: #000;
 }
 
 .card-img-wrapper img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+  object-fit: contain;
+  display: block;
 }
 
 .plant-card:hover .card-img-wrapper img {
-  transform: scale(1.06);
+  transform: none;
 }
 
 .family-tag {
@@ -768,13 +769,15 @@ main {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-glass);
+  background: #000;
   box-shadow: var(--card-shadow);
 }
 
 .featured-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  display: block;
 }
 
 .detail-header {
@@ -891,14 +894,18 @@ main {
 img {
   color: transparent;
   font-size: 0;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .gallery-item img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   color: transparent;
   font-size: 0;
-  background: rgba(255, 255, 255, 0.03);
+  background: #000;
 }
 .gallery-caption {
   position: absolute;
@@ -1134,7 +1141,7 @@ img {
 .traits-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.88rem;
+  font-size: 0.94rem;
 }
 
 .traits-table tr.odd-row {
@@ -1150,19 +1157,22 @@ img {
 }
 
 .trait-key-cell {
-  padding: 0.65rem 0.95rem;
-  color: var(--text-dim);
-  font-weight: 500;
-  width: 40%;
+  padding: 0.78rem 1rem;
+  color: var(--primary-light);
+  font-weight: 600;
+  font-size: 0.92rem;
+  width: 38%;
   vertical-align: top;
+  line-height: 1.5;
 }
 
 .trait-val-cell {
-  padding: 0.65rem 0.95rem;
+  padding: 0.78rem 1rem;
   color: var(--text-main);
   font-weight: 400;
+  font-size: 0.95rem;
   vertical-align: top;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 /* Detail Page Dynamic Description & Content Card Boxes */
@@ -1311,12 +1321,12 @@ img {
 .organ-desc-img-card img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s ease;
+  object-fit: contain;
+  display: block;
 }
 
 .organ-desc-img-card:hover img {
-  transform: scale(1.08);
+  transform: none;
 }
 
 .organ-desc-img-badge {
@@ -1549,12 +1559,12 @@ img {
 .organ-main-photo-card img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  object-fit: contain;
+  display: block;
 }
 
 .organ-main-photo-card:hover img {
-  transform: scale(1.05);
+  transform: none;
 }
 
 .image-organ-badge {
@@ -1703,7 +1713,8 @@ img {
 .organ-thumb-btn img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  display: block;
 }
 
 .organ-no-photos {
@@ -1952,85 +1963,6 @@ img {
   gap: 0.75rem;
 }
 
-.tooltip-body-grid.has-image {
-  display: grid;
-  grid-template-columns: 82px 1fr;
-  gap: 0.75rem;
-  align-items: start;
-}
-
-.tooltip-image-wrapper {
-  position: relative;
-  width: 82px;
-  height: 82px;
-  border-radius: var(--radius-sm, 6px);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  cursor: pointer;
-  background: #000;
-  flex-shrink: 0;
-}
-
-.tooltip-image-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.25s ease;
-}
-
-.tooltip-image-wrapper:hover img {
-  transform: scale(1.1);
-}
-
-.tooltip-organ-badge {
-  position: absolute;
-  bottom: 3px;
-  left: 3px;
-  right: 3px;
-  background: rgba(15, 23, 42, 0.88);
-  color: #ffffff;
-  font-size: 0.6rem;
-  font-weight: 600;
-  padding: 0.12rem 0.35rem;
-  border-radius: 3px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  text-transform: capitalize;
-}
-
-.tooltip-image-column {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.tooltip-multi-tabs {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  flex-wrap: wrap;
-}
-
-.tooltip-sub-thumb {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #e2e8f0;
-  font-size: 0.62rem;
-  font-weight: 600;
-  padding: 0.12rem 0.35rem;
-  border-radius: 3px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.tooltip-sub-thumb:hover,
-.tooltip-sub-thumb.active {
-  background: var(--accent-teal, #14b8a6);
-  color: #042f2e;
-  border-color: var(--accent-teal, #14b8a6);
-}
-
 .tooltip-text-wrapper {
   display: flex;
   flex-direction: column;
@@ -2041,13 +1973,6 @@ img {
   color: #cbd5e1;
   font-size: 0.84rem;
   line-height: 1.45;
-}
-
-.tooltip-plant-subtitle {
-  font-size: 0.72rem;
-  color: var(--accent-teal, #14b8a6);
-  font-weight: 500;
-  margin-top: 0.2rem;
 }
 
 /* ==========================================================================
@@ -2190,7 +2115,7 @@ img {
   height: 190px;
   border-radius: var(--radius-sm, 8px);
   overflow: hidden;
-  background: #040906;
+  background: #000;
   border: 1px solid rgba(20, 184, 166, 0.25);
   cursor: pointer;
   display: block;
@@ -2199,12 +2124,12 @@ img {
 .figure-preview-img-container img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  object-fit: contain;
+  display: block;
 }
 
 .figure-preview-img-container:hover img {
-  transform: scale(1.05);
+  transform: none;
 }
 
 .figure-preview-overlay {
@@ -2630,8 +2555,9 @@ select option {
   overflow: hidden;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-glass);
+  background: #000;
   aspect-ratio: 4/3;
-  transition: transform 0.25 ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   margin: 0;
 }
@@ -2645,7 +2571,8 @@ select option {
 .gallery-item img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #000;
   display: block;
 }
 
@@ -3548,18 +3475,18 @@ select option {
   aspect-ratio: 16 / 10;
   position: relative;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.35);
+  background: #000;
 }
 
 .card-thumb-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  object-fit: contain;
+  display: block;
 }
 
 .plant-card:hover .card-thumb-img {
-  transform: scale(1.08);
+  transform: none;
 }
 
 .card-thumb-placeholder {
@@ -6216,20 +6143,19 @@ select option {
   height: 165px;
   overflow: hidden;
   border-radius: 11px 11px 0 0;
-  background: #090d16;
+  background: #000;
   cursor: pointer;
 }
 
 .family-feature-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  object-fit: contain;
   display: block;
 }
 
 .family-feature-card:hover .family-feature-img {
-  transform: scale(1.05);
+  transform: none;
 }
 
 .family-feature-img-overlay {
@@ -8259,4 +8185,905 @@ select option {
 [data-theme="light"] .btn-step-prev:hover {
   background: #f1f5f9;
   color: #0f172a;
+}
+
+/* =========================================================
+   SPECIMEN IMAGE ANNOTATIONS (OVERLAY & ADMIN EDITOR)
+========================================================= */
+
+.annotated-image-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.annotated-image-wrap.fit-cover {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.annotated-image-overlay {
+  position: absolute;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.annotated-pins-indicator {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid rgba(45, 212, 191, 0.5);
+  color: #5eead4;
+  font-size: 0.7rem;
+  font-weight: 700;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+.annotated-pin-node {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.annotated-pin-node.is-revealed {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media print {
+  .annotated-pins-indicator {
+    display: none !important;
+  }
+
+  .annotated-pin-node {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Keep organ cards steady and uncover pins when annotated */
+.organ-main-photo-card.has-annotations:hover img {
+  transform: none;
+}
+
+.organ-main-photo-card.has-annotations .image-zoom-overlay {
+  inset: auto 8px 8px auto;
+  border-radius: 6px;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.74rem;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  z-index: 7;
+}
+
+.organ-main-photo-card.has-annotations .photo-nav-arrow {
+  z-index: 7;
+}
+
+.annotation-pin {
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  cursor: pointer;
+  z-index: 2;
+  outline: none;
+}
+
+.annotation-pin:hover,
+.annotation-pin.is-active,
+.annotation-pin.is-editing {
+  z-index: 10;
+}
+
+.annotation-pin-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #14b8a6;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(20, 184, 166, 0.38);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #042f2e;
+  line-height: 1;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.annotation-pin:hover .annotation-pin-dot,
+.annotation-pin.is-active .annotation-pin-dot,
+.annotation-pin.is-editing .annotation-pin-dot {
+  transform: translate(-50%, -50%) scale(1.18);
+  background: #2dd4bf;
+}
+
+.annotation-pin.is-draft .annotation-pin-dot {
+  width: 18px;
+  height: 18px;
+  background: #f59e0b;
+  color: #1f2937;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(245, 158, 11, 0.35);
+}
+
+.annotation-pin-chip {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  transform: translateY(-50%);
+  background: rgba(9, 15, 24, 0.96);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  border: 1.5px solid rgba(45, 212, 191, 0.72);
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+  pointer-events: auto;
+}
+
+.annotation-pin.flip-left .annotation-pin-chip {
+  left: auto;
+  right: 14px;
+}
+
+.annotation-pin.is-draft .annotation-pin-chip {
+  border-color: rgba(245, 158, 11, 0.7);
+  color: #fef3c7;
+}
+
+.annotated-pin-glossary-def {
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(148, 163, 184, 0.3);
+  font-size: 0.8rem;
+  opacity: 0.92;
+}
+
+/* AddPlantPage thumbnail annotate pill */
+.photo-thumb-wrap.is-annotating {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+.btn-annotate-thumb {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #e2e8f0;
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-annotate-thumb:hover,
+.btn-annotate-thumb.is-active {
+  background: var(--accent-teal);
+  color: #042f2e;
+  border-color: var(--accent-teal);
+}
+
+/* AnnotationEditor fullscreen modal layout */
+.annotation-editor-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  background: rgba(2, 6, 12, 0.95);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.annotation-editor-root.is-fullscreen {
+  margin-top: 0;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.annotation-editor-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.9rem;
+  flex-shrink: 0;
+}
+
+.annotation-editor-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.85rem;
+  font-weight: 700;
+  color: #5eead4;
+  font-size: 1.05rem;
+}
+
+.annotation-editor-hint {
+  font-size: 0.86rem;
+  font-weight: 400;
+  color: #cbd5e1;
+}
+
+.annotation-editor-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-annotation-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--accent-teal);
+  color: #042f2e;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-annotation-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.annotation-editor-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 1.25rem;
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+}
+
+@media (max-width: 960px) {
+  .annotation-editor-fullscreen {
+    overflow-y: auto;
+  }
+
+  .annotation-editor-root.is-fullscreen {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  .annotation-editor-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.annotation-editor-stage {
+  background: #000000;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  display: flex;
+  min-height: 0;
+}
+
+.annotation-editor-img-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.annotation-editor-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
+.annotation-editor-overlay {
+  position: absolute;
+  cursor: crosshair;
+  z-index: 3;
+}
+
+.annotation-editor-pin .annotation-pin-dot {
+  width: 20px;
+  height: 20px;
+  font-size: 10px;
+  cursor: grab;
+}
+
+.annotation-editor-pin.is-dragging .annotation-pin-dot {
+  cursor: grabbing;
+}
+
+.annotation-editor-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  overflow-y: auto;
+  max-height: 100%;
+  padding-right: 0.15rem;
+}
+
+.annotation-empty-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(148, 163, 184, 0.4);
+  color: #e2e8f0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.annotation-pin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+}
+
+.annotation-pin-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: #f8fafc;
+}
+
+.annotation-pin-coords {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #5eead4;
+}
+
+.annotation-pin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.annotation-pin-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.annotation-pin-field input,
+.annotation-pin-field textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.annotation-glossary-match {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
+.annotation-glossary-match.is-matched {
+  color: #34d399;
+}
+
+.annotation-pin-form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+
+.btn-annotation-add,
+.btn-annotation-cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-annotation-add {
+  background: var(--accent-teal);
+  color: #042f2e;
+}
+
+.btn-annotation-add:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-annotation-cancel {
+  background: transparent;
+  border-color: var(--border-glass);
+  color: var(--text-muted);
+}
+
+.annotation-pin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.annotation-pin-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.annotation-drag-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.annotation-pin-list-empty {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+}
+
+.annotation-pin-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.annotation-pin-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.annotation-pin-item.is-selected {
+  border-color: var(--accent-teal);
+}
+
+.annotation-pin-item-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.annotation-pin-index {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(20, 184, 166, 0.25);
+  color: #5eead4;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.annotation-pin-item-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f8fafc;
+  line-height: 1.35;
+}
+
+.annotation-pin-item-note {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+
+.annotation-pin-item-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  color: #94a3b8;
+}
+
+.annotation-term-tag {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.annotation-pin-item-actions {
+  display: flex;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.annotation-pin-item-actions button {
+  background: transparent;
+  border: 1px solid var(--border-glass);
+  border-radius: 4px;
+  color: var(--text-muted);
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.annotation-pin-item-actions button:hover {
+  color: var(--accent-teal);
+  border-color: var(--accent-teal);
+}
+
+.annotation-pin-item-actions button.is-danger:hover {
+  color: #f87171;
+  border-color: #f87171;
+}
+
+[data-theme="light"] .annotation-editor-root {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .annotation-editor-title {
+  color: #0f766e;
+}
+
+[data-theme="light"] .annotation-editor-hint,
+[data-theme="light"] .annotation-drag-tip,
+[data-theme="light"] .annotation-pin-list-empty {
+  color: #475569;
+}
+
+[data-theme="light"] .annotation-empty-prompt {
+  color: #334155;
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+[data-theme="light"] .annotation-pin-form,
+[data-theme="light"] .annotation-pin-item {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .annotation-pin-form-head,
+[data-theme="light"] .annotation-pin-list-head,
+[data-theme="light"] .annotation-pin-field label,
+[data-theme="light"] .annotation-pin-item-label {
+  color: #0f172a;
+}
+
+[data-theme="light"] .annotation-pin-coords,
+[data-theme="light"] .annotation-pin-index {
+  color: #0f766e;
+}
+
+[data-theme="light"] .annotation-pin-item-note,
+[data-theme="light"] .annotation-pin-item-meta,
+[data-theme="light"] .annotation-glossary-match {
+  color: #334155;
+}
+
+[data-theme="light"] .annotation-pin-field input,
+[data-theme="light"] .annotation-pin-field textarea {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+/* =========================================================
+   MORPHOLOGICAL ORGAN PART CARDS (CLICK-TO-EXPAND)
+========================================================= */
+
+.morph-organ-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem 0;
+}
+
+.morph-organ-selector-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--card-shadow);
+}
+
+.morph-organ-selector-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--organ-accent, var(--accent-teal));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+.morph-organ-selector-card.is-selected {
+  border-color: var(--organ-accent, var(--accent-teal));
+  box-shadow: 0 0 0 2px var(--organ-accent, var(--accent-teal)), 0 12px 26px rgba(0, 0, 0, 0.35);
+}
+
+.morph-organ-card-thumb {
+  width: 100%;
+  height: 125px;
+  background: #000;
+  border-bottom: 1px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.morph-organ-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.morph-organ-card-thumb-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  opacity: 0.85;
+}
+
+.morph-organ-card-body {
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.morph-organ-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.organ-category-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.morph-organ-card-title {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-main);
+  flex: 1;
+}
+
+.morph-organ-card-chevron {
+  color: var(--text-muted);
+  transition: transform 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.morph-organ-card-chevron.is-open {
+  transform: rotate(180deg);
+  color: var(--organ-accent, var(--accent-teal));
+}
+
+.morph-organ-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.organ-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.organ-close-btn:hover {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.12);
+}
+
+[data-theme="light"] .morph-organ-selector-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .organ-close-btn {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.organ-all-unified-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.organ-all-subsection.has-divider {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-glass);
+}
+
+.organ-all-subhead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+/* =========================================================
+   RUNNING MORPHOLOGICAL DESCRIPTIONS
+========================================================= */
+
+.morph-running-desc-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--table-row-even);
+  border: 1px solid var(--table-border);
+  border-left: 3px solid var(--accent-teal);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.35rem;
+}
+
+.morph-running-suborgan {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--table-border);
+}
+
+.morph-running-suborgan:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.morph-running-paragraph {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.78;
+  color: var(--text-main);
+  letter-spacing: 0.005em;
+}
+
+.morph-running-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--primary-light);
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+
+.morph-running-lead-icon {
+  color: var(--accent-teal);
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .morph-running-desc-box {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  border-left-color: #0f766e;
+}
+
+[data-theme="light"] .morph-running-paragraph {
+  color: #0f172a;
+}
+
+[data-theme="light"] .morph-running-lead {
+  color: #0f766e;
 }

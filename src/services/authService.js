@@ -364,12 +364,14 @@ export async function backendSignIn({ identifier, password }) {
   const offlineCheck = verifyOfflineCredentials({ identifier: cleanId, password: cleanPass });
   if (offlineCheck.success) {
     if (supabase && offlineCheck.user.email) {
-      supabase.auth
-        .signInWithPassword({
+      try {
+        await supabase.auth.signInWithPassword({
           email: offlineCheck.user.email,
           password: cleanPass,
-        })
-        .catch(() => { });
+        });
+      } catch {
+        // Offline demo account may not exist in Supabase Auth
+      }
     }
 
     return {

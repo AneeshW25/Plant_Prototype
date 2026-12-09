@@ -2,7 +2,6 @@ import React from 'react';
 import { X, ArrowRight, Layers } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import GlossaryTooltip, { canonicalOrgan } from './detail/GlossaryTooltip';
-import { extractAllPlantImages } from '../services/plantService';
 
 function stripFigCitation(str) {
   if (str === null || str === undefined) return '';
@@ -318,7 +317,6 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                     </td>
                     {selectedPlants.map(plant => {
                       const organData = plant.traits?.[organKey] || {};
-                      const plantSpecimenImgs = extractAllPlantImages(plant);
                       return (
                         <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)', verticalAlign: 'top' }}>
                           <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-muted)' }}>
@@ -332,8 +330,6 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                                     organKey={canonicalOrgan(organKey)}
                                     traitName={k}
                                     subOrgan={organKey}
-                                    plant={plant}
-                                    allSpecimenImages={plantSpecimenImgs}
                                   />
                                 </li>
                               );

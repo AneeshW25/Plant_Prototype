@@ -22,9 +22,12 @@ CREATE TABLE IF NOT EXISTS plants (
   flower_images TEXT,
   fruit_images TEXT,
   images JSONB DEFAULT '{}'::jsonb,
+  annotations JSONB DEFAULT '{}'::jsonb,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
+
+ALTER TABLE IF EXISTS plants ADD COLUMN IF NOT EXISTS annotations JSONB DEFAULT '{}'::jsonb;
 
 -- Indexes for high-performance searching and filtering
 CREATE INDEX IF NOT EXISTS idx_plants_slug ON plants(slug);

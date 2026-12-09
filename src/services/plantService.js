@@ -78,6 +78,108 @@ export function getFolderCandidates(plant, fallbackSlug = '') {
   return Array.from(candidates).filter(Boolean);
 }
 
+function parseAnnotationsMap(rawValue) {
+  let parsed = rawValue;
+  if (typeof rawValue === 'string') {
+    try {
+      parsed = JSON.parse(rawValue);
+    } catch {
+      return {};
+    }
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return {};
+  }
+
+  const normalized = {};
+  for (const [urlKey, pinList] of Object.entries(parsed)) {
+    const cleanUrl = typeof urlKey === 'string' ? urlKey.trim() : '';
+    if (!cleanUrl || cleanUrl.startsWith('blob:') || !Array.isArray(pinList)) continue;
+
+    const cleanPins = [];
+    for (const pin of pinList) {
+      if (!pin || typeof pin !== 'object') continue;
+      const x = Number(pin.x);
+      const y = Number(pin.y);
+      const label = typeof pin.label === 'string' ? pin.label.trim() : '';
+      if (!Number.isFinite(x) || !Number.isFinite(y) || !label) continue;
+
+      const entry = {
+        id: pin.id ? String(pin.id) : `pin-${cleanPins.length + 1}`,
+        x: Math.min(100, Math.max(0, x)),
+        y: Math.min(100, Math.max(0, y)),
+        label
+      };
+      if (typeof pin.note === 'string' && pin.note.trim()) {
+        entry.note = pin.note.trim();
+      }
+      if (typeof pin.term === 'string' && pin.term.trim()) {
+        entry.term = pin.term.trim();
+      }
+      cleanPins.push(entry);
+    }
+
+    normalized[cleanUrl] = cleanPins;
+  }
+  return normalized;
+}
+
+function mergeAnnotationMaps(primaryMap, fallbackMap) {
+  const primary = parseAnnotationsMap(primaryMap);
+  const fallback = parseAnnotationsMap(fallbackMap);
+  if (Object.keys(primary).length === 0) return fallback;
+  return { ...fallback, ...primary };
+}
+
+export function getImageAnnotations(annotationsMap, imageUrl) {
+  if (!annotationsMap || typeof annotationsMap !== 'object' || !imageUrl) return [];
+  if (Array.isArray(annotationsMap[imageUrl])) {
+    return annotationsMap[imageUrl];
+  }
+  const cleanTarget = String(imageUrl).trim();
+  let decodedTarget = cleanTarget;
+  try {
+    decodedTarget = decodeURIComponent(cleanTarget);
+  } catch {
+    decodedTarget = cleanTarget;
+  }
+  for (const [key, pins] of Object.entries(annotationsMap)) {
+    if (!Array.isArray(pins)) continue;
+    let decodedKey = key;
+    try {
+      decodedKey = decodeURIComponent(key);
+    } catch {
+      decodedKey = key;
+    }
+    if (key.trim() === cleanTarget || decodedKey === decodedTarget) {
+      return pins;
+    }
+  }
+  return [];
+}
+
+function pruneAnnotationsToImages(annotationsMap, organImagesMap) {
+  const parsed = parseAnnotationsMap(annotationsMap);
+  const activeUrls = new Set();
+  if (organImagesMap && typeof organImagesMap === 'object') {
+    for (const val of Object.values(organImagesMap)) {
+      for (const url of parseImageArrayField(val)) {
+        if (url && !url.startsWith('blob:')) {
+          activeUrls.add(url);
+        }
+      }
+    }
+  }
+
+  const pruned = {};
+  for (const [url, pins] of Object.entries(parsed)) {
+    if (activeUrls.has(url) && Array.isArray(pins) && pins.length > 0) {
+      pruned[url] = pins;
+    }
+  }
+  return pruned;
+}
+
 // Map Supabase snake_case record to frontend camelCase format
 function mapDbRecordToPlant(row) {
   if (!row) return null;
@@ -108,7 +210,8 @@ function mapDbRecordToPlant(row) {
     traits: typeof row.traits === 'string' ? JSON.parse(row.traits) : (row.traits || {}),
     synonyms: typeof row.synonyms === 'string' ? JSON.parse(row.synonyms) : (row.synonyms || []),
     organFolderImages,
-    images: organFolderImages
+    images: organFolderImages,
+    annotations: parseAnnotationsMap(row.annotations)
   };
 }
 
@@ -173,7 +276,13 @@ export async function uploadPlantImageToSupabase(imageSource, plantFolder, organ
 
     const safeFolder = String(plantFolder || 'custom-plant').replace(/[\\/]+/g, ' ').trim();
     const safeOrgan = String(organ || 'habit').toLowerCase().trim();
-    const ext = contentType.includes('png') ? 'png' : contentType.includes('jpeg') ? 'jpg' : 'webp';
+    const ext = contentType.includes('png')
+      ? 'png'
+      : (contentType.includes('jpeg') || contentType.includes('jpg') || /\.(jpe?g)$/i.test(String(fileName || '')))
+        ? 'jpg'
+        : contentType.includes('webp')
+          ? 'webp'
+          : 'jpg';
     const baseName = String(fileName || `specimen-${Date.now()}`).replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9._-]/g, '_');
     const storagePath = `${safeFolder}/${safeOrgan}/${baseName}.${ext}`;
 
@@ -255,11 +364,23 @@ export async function saveCustomPlant(plant) {
     throw new Error('Plant record must contain a valid botanical name.');
   }
 
+  const organMap = plant.organFolderImages || plant.images || {};
+  const cleanedAnnotations = pruneAnnotationsToImages(plant.annotations, organMap);
+
+  const sanitizedPlant = {
+    ...plant,
+    annotations: cleanedAnnotations
+  };
+
+  // Never persist annotations in localStorage (clearPlantSessionData wipes it on login)
+  const localCopy = { ...sanitizedPlant };
+  delete localCopy.annotations;
+
   const current = getCustomPlants();
-  const slug = plant.slug || plant.id;
+  const slug = sanitizedPlant.slug || sanitizedPlant.id;
   // Replace if exists, or append
   const filtered = current.filter(p => (p.slug || p.id) !== slug);
-  filtered.push(plant);
+  filtered.push(localCopy);
 
   try {
     localStorage.setItem(CUSTOM_PLANTS_KEY, JSON.stringify(filtered));
@@ -268,46 +389,83 @@ export async function saveCustomPlant(plant) {
     throw new Error('Storage limit reached or failed to persist plant. Try reducing image sizes.');
   }
 
-  // Clear in-memory caches immediately after local save
+  // Clear in-memory caches immediately after save
   allPlantsCache = null;
   plantCache.clear();
 
-  // Sync to Supabase plants table
+  // Sync to Supabase plants table (persists annotations JSONB)
   if (supabase) {
-    const organMap = plant.organFolderImages || plant.images || {};
     const dbRecord = {
-      id: plant.id || slug,
+      id: sanitizedPlant.id || slug,
       slug,
-      name: plant.name,
-      sanskrit_name: plant.sanskritName || '',
-      common_name: plant.commonName || '',
-      etymology: plant.etymology || '',
-      family: plant.classification?.family || '',
-      genus: plant.classification?.genus || '',
-      species: plant.classification?.species || plant.name,
-      flowering_season: plant.floweringSeason || '',
-      fruiting_season: plant.fruitingSeason || '',
-      description: plant.description || '',
-      traits: plant.traits || {},
-      synonyms: plant.synonyms || [],
+      name: sanitizedPlant.name,
+      sanskrit_name: sanitizedPlant.sanskritName || '',
+      common_name: sanitizedPlant.commonName || '',
+      etymology: sanitizedPlant.etymology || '',
+      family: sanitizedPlant.classification?.family || '',
+      genus: sanitizedPlant.classification?.genus || '',
+      species: sanitizedPlant.classification?.species || sanitizedPlant.name,
+      flowering_season: sanitizedPlant.floweringSeason || '',
+      fruiting_season: sanitizedPlant.fruitingSeason || '',
+      description: sanitizedPlant.description || '',
+      traits: sanitizedPlant.traits || {},
+      synonyms: sanitizedPlant.synonyms || [],
       habit_images: JSON.stringify(parseImageArrayField(organMap.habit)),
       stem_images: JSON.stringify(parseImageArrayField(organMap.stem)),
       leaf_images: JSON.stringify(parseImageArrayField(organMap.leaf)),
       flower_images: JSON.stringify(parseImageArrayField(organMap.flower)),
-      fruit_images: JSON.stringify(parseImageArrayField(organMap.fruit))
+      fruit_images: JSON.stringify(parseImageArrayField(organMap.fruit)),
+      annotations: cleanedAnnotations
     };
 
     try {
       const { error } = await supabase.from('plants').upsert(dbRecord, { onConflict: 'id' });
       if (error) {
-        console.warn('Supabase plants upsert warning:', error.message);
+        const isMissingAnnotationsCol =
+          error.code === 'PGRST204' ||
+          error.code === '42703' ||
+          /annotations/i.test(error.message || '');
+
+        if (isMissingAnnotationsCol) {
+          if (Object.keys(cleanedAnnotations).length > 0) {
+            throw new Error(
+              "Supabase table 'public.plants' does not have the 'annotations' column yet. Run this in Supabase SQL Editor and retry: ALTER TABLE public.plants ADD COLUMN IF NOT EXISTS annotations JSONB DEFAULT '{}'::jsonb;"
+            );
+          }
+          // Retry without annotations when no pins are present so regular edits still sync
+          const fallbackRecord = { ...dbRecord };
+          delete fallbackRecord.annotations;
+          const { error: retryErr } = await supabase
+            .from('plants')
+            .upsert(fallbackRecord, { onConflict: 'id' });
+          if (retryErr) {
+            console.warn('Supabase plants upsert warning:', retryErr.message);
+          }
+        } else if (Object.keys(cleanedAnnotations).length > 0) {
+          throw new Error(
+            `Could not save annotations to Supabase (${error.message}). Sign in with a real Admin account whose public.profiles.role = 'admin'.`
+          );
+        } else {
+          console.warn('Supabase plants upsert warning:', error.message);
+        }
       }
     } catch (err) {
+      if (
+        err?.message?.includes("'annotations'") ||
+        err?.message?.includes('Could not save annotations to Supabase')
+      ) {
+        throw err;
+      }
+      if (Object.keys(cleanedAnnotations).length > 0) {
+        throw new Error(
+          `Could not save annotations to Supabase (${err?.message || err}).`
+        );
+      }
       console.warn('Supabase plants upsert skipped:', err?.message || err);
     }
   }
 
-  return plant;
+  return sanitizedPlant;
 }
 
 export function deleteCustomPlant(slugOrId) {
@@ -333,17 +491,30 @@ export function deleteCustomPlant(slugOrId) {
 }
 
 function mergeWithImageFallback(primary, fallback) {
-  if (!fallback) return primary;
+  if (!fallback) {
+    return {
+      ...primary,
+      annotations: parseAnnotationsMap(primary?.annotations)
+    };
+  }
   const hasPrimaryImages =
     (primary.images && Object.values(primary.images).some(val => parseImageArrayField(val).length > 0)) ||
     (primary.organFolderImages && Object.values(primary.organFolderImages).some(val => parseImageArrayField(val).length > 0));
 
-  if (hasPrimaryImages) return primary;
+  const mergedAnnotations = mergeAnnotationMaps(primary?.annotations, fallback?.annotations);
+
+  if (hasPrimaryImages) {
+    return {
+      ...primary,
+      annotations: mergedAnnotations
+    };
+  }
 
   return {
     ...primary,
     organFolderImages: fallback.organFolderImages || primary.organFolderImages,
-    images: fallback.images || primary.images
+    images: fallback.images || primary.images,
+    annotations: mergedAnnotations
   };
 }
 
@@ -497,8 +668,10 @@ export async function fetchAllPlants() {
     if (merged.id) plantMap.set(merged.id, merged);
   });
   getCustomPlants().forEach(p => {
-    if (p.slug) plantMap.set(p.slug, p);
-    if (p.id) plantMap.set(p.id, p);
+    const existing = plantMap.get(p.slug) || plantMap.get(p.id);
+    const merged = mergeWithImageFallback(p, existing);
+    if (merged.slug) plantMap.set(merged.slug, merged);
+    if (merged.id) plantMap.set(merged.id, merged);
   });
 
   let sortedPlants = Array.from(new Set(plantMap.values())).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
@@ -543,12 +716,6 @@ export async function fetchPlantBySlug(slug) {
     p => p.slug === slug || p.id === slug || p.slug === decoded || p.id === decoded
   ) || null;
 
-  if (customFallback) {
-    plantCache.set(slug, customFallback);
-    plantCache.set(decoded, customFallback);
-    return customFallback;
-  }
-
   if (supabase) {
     try {
       const { data, error } = await supabase
@@ -558,21 +725,34 @@ export async function fetchPlantBySlug(slug) {
         .limit(1);
 
       if (!error && data && data.length > 0) {
-        const plant = mergeWithImageFallback(mapDbRecordToPlant(data[0]), staticFallback);
+        const dbMerged = mergeWithImageFallback(mapDbRecordToPlant(data[0]), staticFallback);
+        const plant = customFallback ? mergeWithImageFallback(customFallback, dbMerged) : dbMerged;
         plantCache.set(slug, plant);
         plantCache.set(decoded, plant);
         return plant;
       }
     } catch {
-      // Fallback to static catalog if Supabase query fails
+      // Fallback to custom/static catalog if Supabase query fails
     }
   }
 
-  if (staticFallback) {
-    plantCache.set(slug, staticFallback);
-    plantCache.set(decoded, staticFallback);
+  if (customFallback) {
+    const mergedCustom = mergeWithImageFallback(customFallback, staticFallback);
+    plantCache.set(slug, mergedCustom);
+    plantCache.set(decoded, mergedCustom);
+    return mergedCustom;
   }
-  return staticFallback;
+
+  if (staticFallback) {
+    const mergedStatic = {
+      ...staticFallback,
+      annotations: parseAnnotationsMap(staticFallback.annotations)
+    };
+    plantCache.set(slug, mergedStatic);
+    plantCache.set(decoded, mergedStatic);
+    return mergedStatic;
+  }
+  return null;
 }
 
 /**

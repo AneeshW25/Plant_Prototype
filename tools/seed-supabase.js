@@ -47,7 +47,8 @@ async function seedSupabase() {
       stem_images: JSON.stringify(Array.isArray(organImages.stem) ? organImages.stem : []),
       leaf_images: JSON.stringify(Array.isArray(organImages.leaf) ? organImages.leaf : []),
       flower_images: JSON.stringify(Array.isArray(organImages.flower) ? organImages.flower : []),
-      fruit_images: JSON.stringify(Array.isArray(organImages.fruit) ? organImages.fruit : [])
+      fruit_images: JSON.stringify(Array.isArray(organImages.fruit) ? organImages.fruit : []),
+      annotations: plant.annotations || {}
     };
 
     const { error } = await supabase.from('plants').upsert(record, { onConflict: 'id' });

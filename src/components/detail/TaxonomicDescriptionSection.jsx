@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { FileText, Sparkles } from 'lucide-react';
 import { usePlantContext } from '../../context/PlantContext';
+import { stripFigureReferences } from '../../utils/morphDescription';
 
 /**
  * Taxonomic Overview & Description
@@ -15,15 +16,17 @@ export default function TaxonomicDescriptionSection({ plant: propPlant }) {
     if (!descriptionText) return [];
 
     // Split by multiple newlines or single newlines if formatted as paragraphs
-    const raw = String(descriptionText).trim();
+    const raw = stripFigureReferences(String(descriptionText).trim());
     const parts = raw.split(/\n\s*\n|\r\n\s*\r\n/);
 
     // If only 1 part was found and it contains single newlines with complete sentences, split them
-    if (parts.length === 1 && parts[0].includes('\n')) {
-      return parts[0].split(/\n+/).map(p => p.trim()).filter(Boolean);
-    }
+    const list =
+      parts.length === 1 && parts[0].includes('\n')
+        ? parts[0].split(/\n+/).map((p) => p.trim()).filter(Boolean)
+        : parts.map((p) => p.trim()).filter(Boolean);
 
-    return parts.map(p => p.trim()).filter(Boolean);
+    // Deduplicate identical paragraphs if repeated
+    return Array.from(new Set(list));
   }, [descriptionText]);
 
   if (!plant || !plant.description || paragraphs.length === 0) return null;

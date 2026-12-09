@@ -764,33 +764,6 @@ export function getContextualTermData(baseTerm, organKey = '', traitName = '', s
 }
 
 /**
- * Specific visual diagrams / reference images assigned to specific glossary terms.
- * Add any term key and URL (local e.g. '/glossary_images/xyz.jpg' or remote CDN URL).
- */
-export const GLOSSARY_TERM_IMAGES = {
-  // Floral symmetry & whorls
-  actinomorphic: '',
-  zygomorphic: '',
-  calyx: '',
-  corolla: '',
-  androecium: '',
-  gynoecium: '',
-  stamen: '',
-  pistil: '',
-  anther: '',
-  ovary: '',
-  // Leaves & phyllotaxy
-  alternate: '',
-  opposite: '',
-  whorled: '',
-  // Fruit types
-  drupe: '',
-  berry: '',
-  capsule: '',
-  reniform: ''
-};
-
-/**
  * Smart lookup function for botanical terms:
  * Automatically handles organ/trait context, plurals (e.g. 'cymes' -> 'cyme', 'sepals' -> 'sepal'),
  * suffixes ('ed', 'ing', 'ly'), and hyphenated compound terms.
@@ -825,10 +798,7 @@ export function lookupBotanicalTerm(rawWord, organKey = '', traitName = '', subO
     // 1. Check contextual dictionary first
     const contextual = getContextualTermData(termKey, organKey, traitName, subOrgan);
     if (contextual) {
-      return {
-        ...contextual,
-        image: contextual.image || GLOSSARY_TERM_IMAGES[termKey] || null
-      };
+      return contextual;
     }
 
     // 2. Check general dictionary
@@ -837,8 +807,7 @@ export function lookupBotanicalTerm(rawWord, organKey = '', traitName = '', subO
         term: termKey,
         definition: BOTANICAL_GLOSSARY[termKey],
         category: getTermCategory(termKey, organKey, traitName, subOrgan),
-        organ: getOrganForTerm(termKey, organKey, traitName, subOrgan),
-        image: GLOSSARY_TERM_IMAGES[termKey] || null
+        organ: getOrganForTerm(termKey, organKey, traitName, subOrgan)
       };
     }
     return null;

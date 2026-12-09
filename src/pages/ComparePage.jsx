@@ -125,11 +125,6 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
     }
   };
 
-  // Handler: Print textual comparison
-  const handlePrint = () => {
-    window.print();
-  };
-
   // Handler: Suggest changes via Gmail to taxonomy.rari@gmail.com (Botanist only)
   const handleEmailCompare = () => {
     if (!canMail || selectedPlants.length === 0) return;
@@ -209,7 +204,6 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
       <CompareHeader
         selectedCount={selectedPlants.length}
         onClear={handleClear}
-        onPrint={handlePrint}
         onShare={handleShare}
         onEmail={handleEmailCompare}
         canMail={canMail}

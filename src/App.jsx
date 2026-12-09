@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header';
 import CatalogPage from './pages/CatalogPage';
@@ -14,9 +14,49 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { staticPlantCatalog } from './data/plantsData';
 import { PERMISSIONS } from './utils/rbac';
 
+function isProtectedImageTarget(target) {
+  if (!target || typeof target.closest !== 'function') return false;
+  if (target.tagName === 'IMG') return true;
+  return Boolean(
+    target.closest(
+      '[data-protected-image], .annotated-image-wrap, .lightbox-overlay, .lightbox-zoom-stage, .organ-main-photo-card, .organ-thumb-btn, .morph-organ-card-thumb, .compare-organ-photo-card, .compare-header-photo-wrapper, .card-image-box, .card-img-wrapper, .gallery-item, .featured-image, .figure-preview-img-container'
+    )
+  );
+}
+
 function PortalDisplay() {
   const [comparedPlantIds, setComparedPlantIds] = useState([]);
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
+
+  // Prevent saving or dragging specimen images across the portal
+  useEffect(() => {
+    const handleContextMenu = (e) => {
+      if (isProtectedImageTarget(e.target)) {
+        e.preventDefault();
+      }
+    };
+
+    const handleDragStart = (e) => {
+      if (isProtectedImageTarget(e.target)) {
+        e.preventDefault();
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && ['s', 'p'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener('contextmenu', handleContextMenu, true);
+    document.addEventListener('dragstart', handleDragStart, true);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('contextmenu', handleContextMenu, true);
+      document.removeEventListener('dragstart', handleDragStart, true);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   const handleToggleCompare = (plant) => {
     setComparedPlantIds((prev) => {
