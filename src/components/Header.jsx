@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Leaf, Layers, BookOpen, Search, LogOut, LogIn, PlusCircle, Mail } from 'lucide-react';
+import { Leaf, Layers, BookOpen, BookMarked, Search, LogOut, LogIn, PlusCircle, Mail } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import TaxonomicSuggestionModal from './TaxonomicSuggestionModal';
 import { useAuth } from '../context/AuthContext';
@@ -83,6 +83,16 @@ export default function Header({ compareCount = 0 }) {
                   {compareCount}
                 </span>
               )}
+            </Link>
+
+            <Link
+              to="/glossary"
+              className={`nav-tab-link ${location.pathname === '/glossary' ? 'active' : ''}`}
+              aria-current={location.pathname === '/glossary' ? 'page' : undefined}
+              title="The Kew Plant Glossary (3,663 botanical terms)"
+            >
+              <BookMarked size={16} className="nav-tab-icon" />
+              <span>Glossary</span>
             </Link>
 
             {canModify && (

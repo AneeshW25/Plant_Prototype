@@ -383,6 +383,20 @@ export default function AnnotatedImage({
                   <strong>{activeGlossaryMatch.term}:</strong> {activeGlossaryMatch.definition}
                 </p>
               )}
+              {activeGlossaryMatch?.images?.length > 0 && (
+                <div className="tooltip-illustration-row" style={{ marginTop: '0.45rem' }}>
+                  {activeGlossaryMatch.images.slice(0, 1).map((imgSrc, i) => (
+                    <div key={`pin-ill-${i}`} className="tooltip-illustration-box">
+                      <img
+                        src={imgSrc}
+                        alt={`${activeGlossaryMatch.term} illustration`}
+                        className="tooltip-illustration-img"
+                        draggable={false}
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>,
           document.body

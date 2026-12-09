@@ -228,13 +228,28 @@ function InteractiveGlossaryWord({
             <span className="tooltip-cat-badge">{category}</span>
           </div>
 
-          {/* Definition Body (text-only, no photos) */}
-          <div className="tooltip-body-grid">
+          {/* Definition Body + Kew Illustration (when available) */}
+          <div className={`tooltip-body-grid ${match.images?.length ? 'has-illustration' : ''}`}>
             <div className="tooltip-text-wrapper">
               <span className="tooltip-definition-text">
                 {match.definition}
               </span>
             </div>
+            {match.images?.length > 0 && (
+              <div className="tooltip-illustration-row">
+                {match.images.slice(0, 2).map((imgSrc, i) => (
+                  <div key={`${match.term}-img-${i}`} className="tooltip-illustration-box">
+                    <img
+                      src={imgSrc}
+                      alt={`${match.term} botanical illustration`}
+                      className="tooltip-illustration-img"
+                      draggable={false}
+                      onLoad={() => window.dispatchEvent(new Event('resize'))}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>,
         document.body

@@ -32,6 +32,48 @@ export const botanicalFamiliesData = {
       'Verticillaster inflorescences with bilabiate corolla',
       'Didynamous (4 stamens in 2 pairs) epipetalous androecium',
       'Deeply 4-lobed ovary with gynobasic style; 4 nutlets or drupaceous'
+    ],
+    diagnosticFeaturesWithMedia: [
+      {
+        feature: 'Quadrangular (4-angled) stems with aromatic glandular hairs',
+        organ: 'Stem',
+        species: 'Vitex negundo L.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Stem/IMG_1457%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Stem/IMG_6674%20copy.jpg',
+        caption: 'Quadrangular young branchlets with white-tomentose aromatic indumentum (Vitex negundo L.)'
+      },
+      {
+        feature: 'Opposite-decussate simple or digitately compound leaves',
+        organ: 'Leaf',
+        species: 'Vitex negundo L.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Leaf/IMG_1454%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Leaf/IMG_0234%20copy.jpg',
+        caption: 'Opposite-decussate, digitately 3–5-foliolate compound leaf arrangement (Vitex negundo L.)'
+      },
+      {
+        feature: 'Verticillaster inflorescences with bilabiate corolla',
+        organ: 'Flower',
+        species: 'Vitex negundo L.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Flower/IMG_1446%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Flower/IMG_1448%20copy.jpg',
+        caption: 'Terminal paniculate cymes with strongly bilabiate corolla (Vitex negundo L.)'
+      },
+      {
+        feature: 'Didynamous (4 stamens in 2 pairs) epipetalous androecium',
+        organ: 'Flower',
+        species: 'Vitex leucoxylon L.f.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Flower/IMG_0240%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Flower/IMG_4633%20copy.jpg',
+        caption: 'Zygomorphic flower displaying 4 didynamous epipetalous stamens (Vitex leucoxylon L.f.)'
+      },
+      {
+        feature: 'Deeply 4-lobed ovary with gynobasic style; 4 nutlets or drupaceous',
+        organ: 'Fruit',
+        species: 'Vitex leucoxylon L.f.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/leucoxylon/Fruit/IMG_5726%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Lamiaceae/Vitex/neugundo/Fruit/IMG_0948-Recovered.jpg',
+        caption: 'Drupaceous fruit with 4-celled pyrene subtended by persistent calyx (Vitex leucoxylon L.f.)'
+      }
     ]
   },
 
@@ -119,6 +161,48 @@ export const botanicalFamiliesData = {
       '5-lobed sympetalous corolla with twisted (contorted) aestivation',
       'Bicarpellary ovary free below, united at thickened clavuncle/style head',
       'Fruit a pair of elongated follicular mericarps with comose seeds'
+    ],
+    diagnosticFeaturesWithMedia: [
+      {
+        feature: 'Copious milky latex in vegetative organs',
+        organ: 'Stem',
+        species: 'Alstonia scholaris (L.) R.Br.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Stem/IMG_6687%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Stem/IMG_6690%20copy.jpg',
+        caption: 'Woody stem and bark bearing internal laticifers with milky latex (Alstonia scholaris (L.) R.Br.)'
+      },
+      {
+        feature: 'Opposite or whorled leaves with colleter glands',
+        organ: 'Leaf',
+        species: 'Alstonia scholaris (L.) R.Br.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Leaf/IMG_8517%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Leaf/IMG_2442%20copy.jpg',
+        caption: 'Whorled coriaceous leaves arranged around node with colleter glands (Alstonia scholaris (L.) R.Br.)'
+      },
+      {
+        feature: '5-lobed sympetalous corolla with twisted (contorted) aestivation',
+        organ: 'Flower',
+        species: 'Alstonia scholaris (L.) R.Br.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5898.JPG',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Flower/IMG_5921%20copy.jpg',
+        caption: '5-merous sympetalous salver-shaped corolla with contorted lobes (Alstonia scholaris (L.) R.Br.)'
+      },
+      {
+        feature: 'Bicarpellary ovary free below, united at thickened clavuncle/style head',
+        organ: 'Flower',
+        species: 'Alstonia macrophylla Wall. ex G.Don',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/IMG_0280%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Flower/IMG_0580%20copy.jpg',
+        caption: 'Floral dissection showing apocarpous ovaries united at thickened stylar head (Alstonia macrophylla Wall. ex G.Don)'
+      },
+      {
+        feature: 'Fruit a pair of elongated follicular mericarps with comose seeds',
+        organ: 'Fruit',
+        species: 'Alstonia scholaris (L.) R.Br.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Scholaris/Fruit/IMG_6902%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Apocynaceae/Alstonia/Mycrophylla/Fruit/IMG_2508%20copy.jpg',
+        caption: 'Paired elongated, pendulous cylindrical follicles liberating comose seeds (Alstonia scholaris (L.) R.Br.)'
+      }
     ]
   },
 
@@ -136,6 +220,48 @@ export const botanicalFamiliesData = {
       'Funnelform corolla with pleated midpetaline bands & plicate aestivation',
       '5 persistent imbricate sepals and 5 epipetalous stamens',
       'Superior bicarpellary ovary; fruit a 4-valved loculicidal capsule'
+    ],
+    diagnosticFeaturesWithMedia: [
+      {
+        feature: 'Twining, climbing, or trailing habit with bicollateral bundles',
+        organ: 'Habit',
+        species: 'Ipomoea cairica (L.) Sweet',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Habit/habit%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Habit/DSC03184%20copy.jpg',
+        caption: 'Twining herbaceous climber habit along supporting vegetation (Ipomoea cairica (L.) Sweet)'
+      },
+      {
+        feature: 'Alternate, exstipulate, simple or palmately divided leaves',
+        organ: 'Leaf',
+        species: 'Ipomoea cairica (L.) Sweet',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Leaf/leaf%20lobes%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Leaf/Leaf%20v%20copy.jpg',
+        caption: 'Alternate, exstipulate, palmately divided leaf lobes (Ipomoea cairica (L.) Sweet)'
+      },
+      {
+        feature: 'Funnelform corolla with pleated midpetaline bands & plicate aestivation',
+        organ: 'Flower',
+        species: 'Ipomoea cairica (L.) Sweet',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/flower%20front%20view%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/Corolla%20front%20side%20white%20copy.jpg',
+        caption: 'Widely funnelform corolla exhibiting 5 distinct pleated midpetaline bands (Ipomoea cairica (L.) Sweet)'
+      },
+      {
+        feature: '5 persistent imbricate sepals and 5 epipetalous stamens',
+        organ: 'Flower',
+        species: 'Ipomoea cairica (L.) Sweet',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/Dessected%20flower%20white%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Flower/dessected%20flower%20white%201%20copy.jpg',
+        caption: 'Dissected flower revealing 5 imbricate persistent sepals and 5 epipetalous stamens (Ipomoea cairica (L.) Sweet)'
+      },
+      {
+        feature: 'Superior bicarpellary ovary; fruit a 4-valved loculicidal capsule',
+        organ: 'Fruit',
+        species: 'Ipomoea cairica (L.) Sweet',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Cariaca/Fruit/IMG_1780%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Convolvulaceae/Ipomea/Muricata/Fruit/DSC03273%20copy.jpg',
+        caption: 'Subglobose 4-valved loculicidal capsule subtended by persistent calyx (Ipomoea cairica (L.) Sweet)'
+      }
     ]
   },
 
@@ -153,6 +279,48 @@ export const botanicalFamiliesData = {
       'Pentamerous flowers (often caesalpinioid or papilionaceous)',
       'Monocarpellary superior ovary with marginal placentation',
       'Fruit a diagnostic 2-valved legume or segmented lomentum'
+    ],
+    diagnosticFeaturesWithMedia: [
+      {
+        feature: 'Root nodulation with nitrogen-fixing bacterial symbiosis',
+        organ: 'Habit',
+        species: 'Uraria picta (Jacq.) Desv. ex DC.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Habit/IMG_7257-Recovered.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Habit/IMG_8461%20copy.jpg',
+        caption: 'Perennial leguminous undershrub habit with root-nodule nitrogen fixation (Uraria picta (Jacq.) Desv. ex DC.)'
+      },
+      {
+        feature: 'Alternate compound leaves with stipules and motile pulvini',
+        organ: 'Leaf',
+        species: 'Cassia fistula L.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Leaf/IMG_0267-Recovered.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Leaf/IMG_1721%20copy.jpg',
+        caption: 'Compound pinnate foliage with swollen pulvini at petiole and petiolule bases (Cassia fistula L.)'
+      },
+      {
+        feature: 'Pentamerous flowers (often caesalpinioid or papilionaceous)',
+        organ: 'Flower',
+        species: 'Cassia fistula L.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0195-Recovered.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_8210%20copy.jpg',
+        caption: 'Pentamerous zygomorphic caesalpinioid flowers in drooping racemes (Cassia fistula L.)'
+      },
+      {
+        feature: 'Monocarpellary superior ovary with marginal placentation',
+        organ: 'Flower',
+        species: 'Uraria picta (Jacq.) Desv. ex DC.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Flower/IMG_8812%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Flower/IMG_0214-Recovered.jpg',
+        caption: 'Papilionaceous flower with monocarpellary superior ovary and curved style (Uraria picta (Jacq.) Desv. ex DC.)'
+      },
+      {
+        feature: 'Fruit a diagnostic 2-valved legume or segmented lomentum',
+        organ: 'Fruit',
+        species: 'Uraria picta (Jacq.) Desv. ex DC.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/Uraria/Picata/Fruit/IMG_0586%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Fabaceae/cassia/Fistula/Fruit/IMG_2897%20copy.jpg',
+        caption: 'Jointed lomentaceous pod segments placed one above another (Uraria picta (Jacq.) Desv. ex DC.)'
+      }
     ]
   },
 
@@ -170,6 +338,48 @@ export const botanicalFamiliesData = {
       'Sympetalous 4-5 lobed corolla with epipetalous stamens',
       'Conspicuous epigynous nectar disc above the ovary',
       'Fruit a berry, drupe, capsule, or schizocarp'
+    ],
+    diagnosticFeaturesWithMedia: [
+      {
+        feature: 'Opposite decussate leaves with prominent interpetiolar stipules',
+        organ: 'Leaf',
+        species: 'Paederia foetida L.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Leaf/IMG_1224%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Leaf/IMG_2937%20copy.jpg',
+        caption: 'Opposite, simple, entire leaves joined at the node by interpetiolar stipules (Paederia foetida L.)'
+      },
+      {
+        feature: 'Epigynous actinomorphic flowers with inferior ovary',
+        organ: 'Flower',
+        species: 'Catunaregam spinosa (Thunb.) Tirveng.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0405%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Flower/IMG_1238%20copy.jpg',
+        caption: 'Actinomorphic epigynous flower with calyx tube adnate to inferior ovary (Catunaregam spinosa (Thunb.) Tirveng.)'
+      },
+      {
+        feature: 'Sympetalous 4-5 lobed corolla with epipetalous stamens',
+        organ: 'Flower',
+        species: 'Paederia foetida L.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Paederia/Foetida/Flower/IMG_1238%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0406%20copy.jpg',
+        caption: '5-lobed sympetalous funnel-shaped corolla with epipetalous stamens (Paederia foetida L.)'
+      },
+      {
+        feature: 'Conspicuous epigynous nectar disc above the ovary',
+        organ: 'Flower',
+        species: 'Catunaregam spinosa (Thunb.) Tirveng.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0493%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Flower/IMG_0497%20copy.jpg',
+        caption: 'Dissected flower highlighting the epigynous nectar disc crowning the inferior ovary (Catunaregam spinosa (Thunb.) Tirveng.)'
+      },
+      {
+        feature: 'Fruit a berry, drupe, capsule, or schizocarp',
+        organ: 'Fruit',
+        species: 'Catunaregam spinosa (Thunb.) Tirveng.',
+        imageUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Fruit/IMG_4065%20copy.jpg',
+        fallbackUrl: 'https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Rubiaceae/Catunaregam/Spinosa/Fruit/IMG_8254%20copy.jpg',
+        caption: 'Ovoid leathery 2-locular berry crowned by persistent calyx limb (Catunaregam spinosa (Thunb.) Tirveng.)'
+      }
     ]
   }
 };

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import Fuse from 'fuse.js';
 import { 
@@ -8,13 +8,13 @@ import {
   ArrowRight, 
   RotateCcw, 
   Filter, 
-  Grid3X3, 
-  List,
   ArrowUpDown,
-  Leaf
+  Leaf,
+  History
 } from 'lucide-react';
 import { fetchAllPlants, extractAllPlantImages } from '../services/plantService';
 import { cleanTaxonName } from '../utils/taxonomy';
+import { useAuth } from '../context/AuthContext';
 import PlantCard from '../components/PlantCard';
 import PlantCardSkeleton from '../components/PlantCardSkeleton';
 import TaxonomySidebar from '../components/TaxonomySidebar';
@@ -22,21 +22,89 @@ import TraitComparer from '../components/TraitComparer';
 import FamilyBanner from '../components/FamilyBanner';
 import GenusBanner from '../components/GenusBanner';
 
+const MAX_RECENT_SEARCHES = 6;
+
+function readRecentSearches(storageKey) {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .map((s) => String(s || '').trim())
+      .filter((s) => s.length >= 2)
+      .slice(0, MAX_RECENT_SEARCHES);
+  } catch {
+    return [];
+  }
+}
+
 export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, onClearCompare }) {
+  const { user } = useAuth();
+  const recentStorageKey = `floraindex_recent_searches_${user?.id || 'guest'}`;
+
   const [plants, setPlants] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Filters & Controls State
   const [searchQuery, setSearchQuery] = useState('');
+  const [recentSearches, setRecentSearches] = useState(() => readRecentSearches(recentStorageKey));
   const [selectedFamily, setSelectedFamily] = useState(null);
   const [selectedGenus, setSelectedGenus] = useState(null);
   const [selectedHabit, setSelectedHabit] = useState(null);
   const [sortBy, setSortBy] = useState('name-asc');
-  const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'compact'
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
 
   const searchInputRef = useRef(null);
+
+  const recordSearch = useCallback((rawTerm) => {
+    const cleaned = String(rawTerm || '').trim();
+    if (cleaned.length < 2) return;
+    setRecentSearches((prev) => {
+      const next = [
+        cleaned,
+        ...prev.filter((item) => item.toLowerCase() !== cleaned.toLowerCase())
+      ].slice(0, MAX_RECENT_SEARCHES);
+      try {
+        localStorage.setItem(recentStorageKey, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return next;
+    });
+  }, [recentStorageKey]);
+
+  const removeRecentSearch = useCallback((termToRemove) => {
+    setRecentSearches((prev) => {
+      const next = prev.filter((item) => item.toLowerCase() !== termToRemove.toLowerCase());
+      try {
+        localStorage.setItem(recentStorageKey, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  }, [recentStorageKey]);
+
+  const clearRecentSearches = useCallback(() => {
+    setRecentSearches([]);
+    try {
+      localStorage.removeItem(recentStorageKey);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [recentStorageKey]);
+
+  // Debounced recording of deliberate text searches
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (trimmed.length < 2) return undefined;
+    const timer = setTimeout(() => {
+      recordSearch(trimmed);
+    }, 850);
+    return () => clearTimeout(timer);
+  }, [searchQuery, recordSearch]);
 
   // Keyboard shortcut '/' to focus search input & handle quick search from header
   useEffect(() => {
@@ -191,6 +259,12 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
               placeholder="Search botanical species, Sanskrit name (संस्कृत), family, or genus..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              onBlur={() => recordSearch(searchQuery)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  recordSearch(searchQuery);
+                }
+              }}
               aria-label="Search botanical species library"
             />
             {searchQuery ? (
@@ -208,44 +282,96 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
             )}
           </div>
 
-          {/* Quick Category Chips */}
+          {/* Quick Suggestion Chips (based on previous searches, with fallback defaults) */}
           <div className="hero-quick-chips">
             <span className="chips-label">Quick Suggestions:</span>
             <button
               type="button"
-              className={`chip-btn ${!selectedFamily && !selectedHabit ? 'active' : ''}`}
+              className={`chip-btn ${!searchQuery && !selectedFamily && !selectedGenus && !selectedHabit ? 'active' : ''}`}
               onClick={resetAllFilters}
             >
               All Species ({plants.length})
             </button>
-            <button
-              type="button"
-              className={`chip-btn ${selectedHabit === 'tree' ? 'active' : ''}`}
-              onClick={() => setSelectedHabit(selectedHabit === 'tree' ? null : 'tree')}
-            >
-              Trees
-            </button>
-            <button
-              type="button"
-              className={`chip-btn ${selectedHabit === 'shrub' ? 'active' : ''}`}
-              onClick={() => setSelectedHabit(selectedHabit === 'shrub' ? null : 'shrub')}
-            >
-              Shrubs
-            </button>
-            <button
-              type="button"
-              className={`chip-btn ${selectedFamily === 'Fabaceae' ? 'active' : ''}`}
-              onClick={() => setSelectedFamily(selectedFamily === 'Fabaceae' ? null : 'Fabaceae')}
-            >
-              Fabaceae
-            </button>
-            <button
-              type="button"
-              className={`chip-btn ${selectedFamily === 'Anacardiaceae' ? 'active' : ''}`}
-              onClick={() => setSelectedFamily(selectedFamily === 'Anacardiaceae' ? null : 'Anacardiaceae')}
-            >
-              Anacardiaceae
-            </button>
+
+            {recentSearches.length > 0 ? (
+              <>
+                {recentSearches.map((term) => {
+                  const isActive =
+                    searchQuery.trim().toLowerCase() === term.toLowerCase();
+                  return (
+                    <div
+                      key={term}
+                      className={`chip-pill-group ${isActive ? 'active' : ''}`}
+                    >
+                      <button
+                        type="button"
+                        className={`chip-btn chip-btn-recent ${isActive ? 'active' : ''}`}
+                        onClick={() => {
+                          if (isActive) {
+                            setSearchQuery('');
+                          } else {
+                            setSearchQuery(term);
+                            recordSearch(term);
+                          }
+                        }}
+                        title={`Search "${term}"`}
+                      >
+                        <History size={12} className="chip-history-icon" />
+                        <span>{term}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="chip-remove-btn"
+                        onClick={() => removeRecentSearch(term)}
+                        aria-label={`Remove "${term}" from recent searches`}
+                        title="Remove from suggestions"
+                      >
+                        <X size={11} />
+                      </button>
+                    </div>
+                  );
+                })}
+                <button
+                  type="button"
+                  className="chips-clear-btn"
+                  onClick={clearRecentSearches}
+                  title="Clear recent search suggestions"
+                >
+                  Clear
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className={`chip-btn ${selectedHabit === 'tree' ? 'active' : ''}`}
+                  onClick={() => setSelectedHabit(selectedHabit === 'tree' ? null : 'tree')}
+                >
+                  Trees
+                </button>
+                <button
+                  type="button"
+                  className={`chip-btn ${selectedHabit === 'shrub' ? 'active' : ''}`}
+                  onClick={() => setSelectedHabit(selectedHabit === 'shrub' ? null : 'shrub')}
+                >
+                  Shrubs
+                </button>
+                <button
+                  type="button"
+                  className={`chip-btn ${selectedFamily === 'Fabaceae' ? 'active' : ''}`}
+                  onClick={() => setSelectedFamily(selectedFamily === 'Fabaceae' ? null : 'Fabaceae')}
+                >
+                  Fabaceae
+                </button>
+                <button
+                  type="button"
+                  className={`chip-btn ${selectedFamily === 'Anacardiaceae' ? 'active' : ''}`}
+                  onClick={() => setSelectedFamily(selectedFamily === 'Anacardiaceae' ? null : 'Anacardiaceae')}
+                >
+                  Anacardiaceae
+                </button>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -314,28 +440,6 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
                   <option value="family-asc">Family Name (A → Z)</option>
                   <option value="photos-desc">Most Specimen Photos</option>
                 </select>
-              </div>
-
-              {/* View Mode Toggle (Grid vs Compact) */}
-              <div className="view-mode-toggle-group">
-                <button
-                  type="button"
-                  className={`view-mode-btn ${viewMode === 'grid' ? 'active' : ''}`}
-                  onClick={() => setViewMode('grid')}
-                  title="Grid visual view"
-                  aria-label="Visual grid card view"
-                >
-                  <Grid3X3 size={16} />
-                </button>
-                <button
-                  type="button"
-                  className={`view-mode-btn ${viewMode === 'compact' ? 'active' : ''}`}
-                  onClick={() => setViewMode('compact')}
-                  title="Compact list view"
-                  aria-label="Compact list view"
-                >
-                  <List size={16} />
-                </button>
               </div>
             </div>
           </div>
@@ -435,21 +539,20 @@ export default function CatalogPage({ comparedPlantIds = [], onToggleCompare, on
             />
           ) : null}
 
-          {/* Species Cards Grid / Compact List */}
+          {/* Species Cards Grid */}
           {loading ? (
-            <div className={`catalog-species-grid ${viewMode === 'compact' ? 'compact-layout' : ''}`}>
+            <div className="catalog-species-grid">
               {Array.from({ length: 6 }).map((_, i) => (
                 <PlantCardSkeleton key={i} />
               ))}
             </div>
           ) : filteredAndSortedPlants.length > 0 ? (
-            <div className={`catalog-species-grid ${viewMode === 'compact' ? 'compact-layout' : ''}`}>
+            <div className="catalog-species-grid">
               {filteredAndSortedPlants.map((plant) => (
                 <PlantCard
                   key={plant.id || plant.slug}
                   plant={plant}
                   searchQuery={searchQuery}
-                  viewMode={viewMode}
                 />
               ))}
             </div>

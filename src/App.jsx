@@ -6,6 +6,7 @@ import PlantDetailPage from './pages/PlantDetailPage';
 import PlantImagePage from './pages/PlantImagePage';
 import ComparePage from './pages/ComparePage';
 import FamilyDetailPage from './pages/FamilyDetailPage';
+import GlossaryPage from './pages/GlossaryPage';
 import AddPlantPage from './pages/AddPlantPage';
 import LoginPage from './pages/LoginPage';
 import TraitComparer from './components/TraitComparer';
@@ -124,6 +125,10 @@ function PortalDisplay() {
               onClearCompare={handleClearCompare}
             />
           }
+        />
+        <Route
+          path="/glossary"
+          element={<GlossaryPage />}
         />
         <Route
           path="/add-plant"
