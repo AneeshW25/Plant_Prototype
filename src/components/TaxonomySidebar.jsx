@@ -151,8 +151,7 @@ export default function TaxonomySidebar({
               <FolderTree size={18} />
             </div>
             <div>
-              <h3 className="sidebar-title">Taxonomy Explorer</h3>
-              <span className="sidebar-subtitle">{taxonomyData.length} Botanical Families</span>
+              <h3 className="sidebar-title">Plant Explorer</h3>
             </div>
           </div>
 

@@ -1,7 +1,10 @@
-import React from 'react';
-import { FolderTree, Sparkles, X, BookOpen } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { FolderTree, Sparkles, X, BookOpen, Edit3 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { getFamilyInfo } from '../data/familyData';
+import { fetchAndSyncCustomFamilies } from '../services/familyService';
 import FamilyDiagnosticFeatures from './FamilyDiagnosticFeatures';
+import FamilyEditorModal from './FamilyEditorModal';
 
 export default function FamilyBanner({
   familyName,
@@ -10,8 +13,22 @@ export default function FamilyBanner({
   selectedGenus = null,
   onSelectGenus = null
 }) {
+  const { canModify } = useAuth();
+  const [familyRevision, setFamilyRevision] = useState(0);
+  const [isEditorOpen, setIsEditorOpen] = useState(false);
+
+  useEffect(() => {
+    const refreshFamilies = () => setFamilyRevision((rev) => rev + 1);
+    window.addEventListener('flora:families-updated', refreshFamilies);
+    fetchAndSyncCustomFamilies().then(refreshFamilies);
+    return () => {
+      window.removeEventListener('flora:families-updated', refreshFamilies);
+    };
+  }, []);
+
   if (!familyName) return null;
 
+  void familyRevision;
   const info = getFamilyInfo(familyName, plants);
   if (!info) return null;
 
@@ -31,6 +48,16 @@ export default function FamilyBanner({
         </div>
 
         <div className="family-spotlight-actions">
+          {canModify && (
+            <button
+              type="button"
+              className="btn-admin-inline-edit subtle"
+              onClick={() => setIsEditorOpen(true)}
+            >
+              <Edit3 size={13} />
+              <span>Edit Family</span>
+            </button>
+          )}
           {onClearFamily && (
             <button
               type="button"
@@ -90,6 +117,16 @@ export default function FamilyBanner({
             </button>
           )}
         </div>
+      )}
+
+      {canModify && isEditorOpen && (
+        <FamilyEditorModal
+          key={info.cleanName}
+          isOpen={isEditorOpen}
+          familyInfo={info}
+          onClose={() => setIsEditorOpen(false)}
+          onSaved={() => setFamilyRevision((rev) => rev + 1)}
+        />
       )}
     </section>
   );

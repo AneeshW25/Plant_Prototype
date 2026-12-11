@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, Crosshair, Edit2, MapPin, Move, Plus, Trash2, X } from 'lucide-react';
-import { BOTANICAL_GLOSSARY, KEW_GLOSSARY, lookupBotanicalTerm } from '../utils/botanicalGlossary';
+import { BOTANICAL_GLOSSARY, getAllGlossaryEntries, lookupBotanicalTerm } from '../utils/botanicalGlossary';
 import { clientPointToImagePercent, computeRenderedImageRect } from '../utils/imageRect';
 
 const COMMON_ANNOTATION_LABELS = [
@@ -51,13 +51,21 @@ export default function AnnotationEditor({
     pinsRef.current = pins;
   }, [pins]);
 
+  const [glossaryEntries, setGlossaryEntries] = useState(() => getAllGlossaryEntries());
+
+  useEffect(() => {
+    const onGlossaryUpdated = () => setGlossaryEntries(getAllGlossaryEntries());
+    window.addEventListener('flora:glossary-updated', onGlossaryUpdated);
+    return () => window.removeEventListener('flora:glossary-updated', onGlossaryUpdated);
+  }, []);
+
   const glossaryTerms = useMemo(() => {
     const set = new Set(Object.keys(BOTANICAL_GLOSSARY));
-    for (const entry of KEW_GLOSSARY) {
+    for (const entry of glossaryEntries) {
       if (entry?.term) set.add(entry.term);
     }
     return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, []);
+  }, [glossaryEntries]);
 
   const emitChange = useCallback(
     (nextPins) => {

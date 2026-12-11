@@ -8,6 +8,99 @@ import kewGlossaryData from '../data/kewGlossary.json' with { type: 'json' };
 
 export const KEW_GLOSSARY = kewGlossaryData;
 
+export const CUSTOM_GLOSSARY_STORAGE_KEY = 'floraindex_custom_glossary_terms_v1';
+
+let CUSTOM_ENTRIES = [];
+let CUSTOM_TERM_MAP = new Map();
+
+function indexCustomEntry(map, entry) {
+  if (!entry || !entry.term) return;
+  const cleanExact = String(entry.term).toLowerCase().trim();
+  if (cleanExact) {
+    map.set(cleanExact, entry);
+    map.set(cleanExact.replace(/-/g, ''), entry);
+  }
+  const aliases = expandTermAliases(entry.term);
+  for (const alias of aliases) {
+    if (!alias || alias.length < 2) continue;
+    map.set(alias, entry);
+  }
+}
+
+export function registerCustomGlossaryTerms(entries = []) {
+  const normalized = Array.isArray(entries)
+    ? entries
+        .filter((item) => item && typeof item.term === 'string' && item.term.trim() && typeof item.definition === 'string' && item.definition.trim())
+        .map((item) => ({
+          id: item.id || `custom-${item.term.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-')}`,
+          term: item.term.trim(),
+          definition: item.definition.trim(),
+          images: Array.isArray(item.images) ? item.images.filter(Boolean) : [],
+          isCustom: true,
+          created_at: item.created_at || null,
+          updated_at: item.updated_at || null
+        }))
+    : [];
+
+  CUSTOM_ENTRIES = normalized;
+  const nextMap = new Map();
+  for (const entry of normalized) {
+    indexCustomEntry(nextMap, entry);
+  }
+  CUSTOM_TERM_MAP = nextMap;
+  return CUSTOM_ENTRIES;
+}
+
+export function getCustomGlossaryEntries() {
+  return CUSTOM_ENTRIES;
+}
+
+// Hydrate any locally saved custom terms on startup so tooltips work immediately
+if (typeof window !== 'undefined' && window.localStorage) {
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_GLOSSARY_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        registerCustomGlossaryTerms(parsed);
+      }
+    }
+  } catch {
+    // Ignore malformed localStorage cache
+  }
+}
+
+export function getAllGlossaryEntries() {
+  if (CUSTOM_ENTRIES.length === 0) {
+    return KEW_GLOSSARY;
+  }
+
+  const customByKey = new Map();
+  const customById = new Map();
+  for (const entry of CUSTOM_ENTRIES) {
+    customByKey.set(entry.term.toLowerCase().trim(), entry);
+    if (entry.id) customById.set(entry.id, entry);
+  }
+
+  const merged = [...CUSTOM_ENTRIES];
+  for (const entry of KEW_GLOSSARY) {
+    const key = entry.term ? entry.term.toLowerCase().trim() : '';
+    if (customById.has(entry.id) || (key && customByKey.has(key))) {
+      continue;
+    }
+    merged.push(entry);
+  }
+
+  return merged.sort((a, b) => a.term.localeCompare(b.term, undefined, { sensitivity: 'base' }));
+}
+
+export function getGlossaryStats(entries = getAllGlossaryEntries()) {
+  return {
+    totalTerms: entries.length,
+    totalIllustrations: entries.reduce((sum, entry) => sum + (entry.images ? entry.images.length : 0), 0)
+  };
+}
+
 export const KEW_GLOSSARY_STATS = {
   totalTerms: kewGlossaryData.length,
   illustratedTerms: kewGlossaryData.filter((entry) => entry.images && entry.images.length > 0).length,
@@ -74,7 +167,14 @@ const KEW_TERM_INDEX = (() => {
 export function getKewTermEntry(term) {
   if (!term) return null;
   const clean = String(term).toLowerCase().trim();
-  return KEW_TERM_INDEX.get(clean) || KEW_TERM_INDEX.get(clean.replace(/-/g, '')) || null;
+  const normalized = clean.replace(/-/g, '');
+  return (
+    CUSTOM_TERM_MAP.get(clean) ||
+    CUSTOM_TERM_MAP.get(normalized) ||
+    KEW_TERM_INDEX.get(clean) ||
+    KEW_TERM_INDEX.get(normalized) ||
+    null
+  );
 }
 
 export const BOTANICAL_GLOSSARY = {
@@ -935,13 +1035,26 @@ export function lookupBotanicalTerm(rawWord, organKey = '', traitName = '', subO
     'narrowed', 'rounded', 'deeply', 'fleshy', 'colour', 'color', 'size',
     'type', 'types', 'bearing', 'stipules-and-their-types', 'plant'
   ]);
-  if (EXCLUDED_WORDS.has(clean)) return null;
+  if (!CUSTOM_TERM_MAP.has(clean) && EXCLUDED_WORDS.has(clean)) return null;
 
   // Helper to build returned match
   const buildResult = (termKey) => {
-    if (!termKey || EXCLUDED_WORDS.has(termKey)) return null;
+    if (!termKey || (!CUSTOM_TERM_MAP.has(termKey) && EXCLUDED_WORDS.has(termKey))) return null;
     const kewEntry = getKewTermEntry(termKey);
     const kewImages = kewEntry?.images || [];
+
+    // 0. Check admin-added custom terms first so updates take precedence everywhere
+    if (kewEntry?.isCustom) {
+      return {
+        term: kewEntry.term,
+        definition: kewEntry.definition,
+        category: 'Custom Botanical Term',
+        organ: getOrganForTerm(termKey, organKey, traitName, subOrgan),
+        images: kewImages,
+        kewId: kewEntry.id,
+        isCustom: true
+      };
+    }
 
     // 1. Check contextual dictionary first
     const contextual = getContextualTermData(termKey, organKey, traitName, subOrgan);

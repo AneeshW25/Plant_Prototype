@@ -18,6 +18,25 @@ export function getAuthority(name) {
   return parts.slice(1).join(' ');
 }
 
+const OPENABLE_PLANT_SLUGS = new Set(['mangifera-indica', 'anacardium-occidentale']);
+const OPENABLE_COMMON_NAMES = new Set(['amba', 'kaju']);
+
+/**
+ * Only Amba (Mangifera indica) and Kaju (Anacardium occidentale) open on click.
+ */
+export function isPlantOpenable(plant) {
+  if (!plant || typeof plant !== 'object') return false;
+  const slug = String(plant.slug || '').trim().toLowerCase();
+  const id = String(plant.id || '').trim().toLowerCase();
+  const commonName = String(plant.commonName || '').trim().toLowerCase();
+
+  return (
+    OPENABLE_PLANT_SLUGS.has(slug) ||
+    OPENABLE_PLANT_SLUGS.has(id) ||
+    OPENABLE_COMMON_NAMES.has(commonName)
+  );
+}
+
 export function buildTaxonomyTree(plants = []) {
   if (!Array.isArray(plants) || plants.length === 0) return [];
 

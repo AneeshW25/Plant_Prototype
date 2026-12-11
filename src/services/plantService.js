@@ -306,6 +306,133 @@ export async function uploadPlantImageToSupabase(imageSource, plantFolder, organ
   }
 }
 
+/**
+ * Extracts `{ bucket, path }` from a Supabase Storage public URL for known specimen buckets.
+ */
+export function parseSupabaseStorageUrl(imageUrl) {
+  if (!imageUrl || typeof imageUrl !== 'string') return null;
+  try {
+    const parsed = new URL(imageUrl);
+    const marker = '/storage/v1/object/public/';
+    const idx = parsed.pathname.indexOf(marker);
+    if (idx === -1) return null;
+    const remainder = parsed.pathname.slice(idx + marker.length);
+    const slashIdx = remainder.indexOf('/');
+    if (slashIdx <= 0) return null;
+    const bucket = decodeURIComponent(remainder.slice(0, slashIdx));
+    const objectPath = remainder
+      .slice(slashIdx + 1)
+      .split('/')
+      .map((seg) => decodeURIComponent(seg))
+      .join('/');
+    if (!bucket || !objectPath || !STORAGE_BUCKETS.includes(bucket)) return null;
+    return { bucket, path: objectPath };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Deletes specimen images from Supabase Storage (`Taxoproject` / `plant_images`).
+ * Requires admin modify permission.
+ */
+export async function deletePlantImagesFromSupabase(imageUrls = []) {
+  assertModifyPermission();
+  if (!supabase || !Array.isArray(imageUrls) || imageUrls.length === 0) {
+    return { deleted: [], failed: [] };
+  }
+
+  const entriesByBucket = new Map();
+  for (const url of imageUrls) {
+    const parsed = parseSupabaseStorageUrl(url);
+    if (!parsed) continue;
+    if (!entriesByBucket.has(parsed.bucket)) {
+      entriesByBucket.set(parsed.bucket, new Map());
+    }
+    entriesByBucket.get(parsed.bucket).set(parsed.path, url);
+  }
+
+  if (entriesByBucket.size === 0) {
+    return { deleted: [], failed: [] };
+  }
+
+  try {
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData?.session?.access_token) {
+      const allPaths = Array.from(entriesByBucket.values()).flatMap((m) => Array.from(m.keys()));
+      return {
+        deleted: [],
+        failed: [
+          {
+            bucket: Array.from(entriesByBucket.keys()).join(', '),
+            paths: allPaths,
+            error:
+              'Not signed in with a Supabase Auth session. Sign in with a real Supabase Admin account (public.profiles.role = admin) to delete files from Storage.'
+          }
+        ]
+      };
+    }
+  } catch {
+    // Continue and let remove() report any error
+  }
+
+  const deleted = [];
+  const failed = [];
+
+  for (const [bucket, pathToUrlMap] of entriesByBucket.entries()) {
+    const paths = Array.from(pathToUrlMap.keys());
+    if (paths.length === 0) continue;
+    try {
+      const { data, error } = await supabase.storage.from(bucket).remove(paths);
+      if (error) {
+        console.warn(`Supabase Storage delete failed [${bucket}]:`, error.message);
+        failed.push({ bucket, paths, error: error.message });
+        continue;
+      }
+
+      const returnedNames = new Set(
+        Array.isArray(data) ? data.map((item) => item?.name).filter(Boolean) : []
+      );
+      const missingFromResult = paths.filter((p) => !returnedNames.has(p));
+
+      // Supabase Storage remove() returns { data: [], error: null } when RLS blocks DELETE
+      // or when an object does not exist. Probe remaining URLs to verify actual deletion.
+      const stillExists = [];
+      for (const p of missingFromResult) {
+        const publicUrl = pathToUrlMap.get(p);
+        try {
+          const headRes = await fetch(publicUrl, { method: 'HEAD', cache: 'no-store' });
+          if (headRes.ok) {
+            stillExists.push(p);
+          }
+        } catch {
+          stillExists.push(p);
+        }
+      }
+
+      paths.forEach((p) => {
+        if (!stillExists.includes(p)) {
+          deleted.push(p);
+        }
+      });
+
+      if (stillExists.length > 0) {
+        failed.push({
+          bucket,
+          paths: stillExists,
+          error:
+            'Supabase Storage blocked deletion (missing DELETE RLS policy on storage.objects or account lacks admin role in public.profiles).'
+        });
+      }
+    } catch (err) {
+      console.warn(`Supabase Storage delete exception [${bucket}]:`, err?.message || err);
+      failed.push({ bucket, paths, error: err?.message || String(err) });
+    }
+  }
+
+  return { deleted, failed };
+}
+
 
 const plantCache = new Map();
 let allPlantsCache = null;
@@ -358,17 +485,26 @@ export function isStaticCatalogPlant(slugOrId) {
   return staticPlantCatalog.some(p => p.slug === slugOrId || p.id === slugOrId);
 }
 
-export async function saveCustomPlant(plant) {
+export async function saveCustomPlant(plant, options = {}) {
   assertModifyPermission();
   if (!plant || !plant.name) {
     throw new Error('Plant record must contain a valid botanical name.');
   }
+
+  const removedImageUrls = Array.isArray(options?.removedImageUrls)
+    ? options.removedImageUrls.filter((u) => typeof u === 'string' && u.trim() !== '')
+    : [];
 
   const organMap = plant.organFolderImages || plant.images || {};
   const cleanedAnnotations = pruneAnnotationsToImages(plant.annotations, organMap);
 
   const sanitizedPlant = {
     ...plant,
+    habit_images: parseImageArrayField(organMap.habit),
+    stem_images: parseImageArrayField(organMap.stem),
+    leaf_images: parseImageArrayField(organMap.leaf),
+    flower_images: parseImageArrayField(organMap.flower),
+    fruit_images: parseImageArrayField(organMap.fruit),
     annotations: cleanedAnnotations
   };
 
@@ -382,19 +518,18 @@ export async function saveCustomPlant(plant) {
   const filtered = current.filter(p => (p.slug || p.id) !== slug);
   filtered.push(localCopy);
 
-  try {
-    localStorage.setItem(CUSTOM_PLANTS_KEY, JSON.stringify(filtered));
-  } catch (e) {
-    console.error('Failed to save plant to localStorage:', e);
-    throw new Error('Storage limit reached or failed to persist plant. Try reducing image sizes.');
-  }
-
-  // Clear in-memory caches immediately after save
-  allPlantsCache = null;
-  plantCache.clear();
-
-  // Sync to Supabase plants table (persists annotations JSONB)
+  // Sync to Supabase Storage (delete removed files first) & Supabase plants table
   if (supabase) {
+    if (removedImageUrls.length > 0) {
+      const { failed } = await deletePlantImagesFromSupabase(removedImageUrls);
+      if (failed.length > 0) {
+        const details = failed.map((f) => `${f.bucket}: ${f.error}`).join('; ');
+        throw new Error(
+          `Deleting file(s) from Supabase Storage failed (${details}). Ensure you are signed in as a real Supabase Admin and the DELETE policy on storage.objects from tools/supabase-schema.sql is applied.`
+        );
+      }
+    }
+
     const dbRecord = {
       id: sanitizedPlant.id || slug,
       slug,
@@ -410,60 +545,61 @@ export async function saveCustomPlant(plant) {
       description: sanitizedPlant.description || '',
       traits: sanitizedPlant.traits || {},
       synonyms: sanitizedPlant.synonyms || [],
-      habit_images: JSON.stringify(parseImageArrayField(organMap.habit)),
-      stem_images: JSON.stringify(parseImageArrayField(organMap.stem)),
-      leaf_images: JSON.stringify(parseImageArrayField(organMap.leaf)),
-      flower_images: JSON.stringify(parseImageArrayField(organMap.flower)),
-      fruit_images: JSON.stringify(parseImageArrayField(organMap.fruit)),
+      habit_images: JSON.stringify(sanitizedPlant.habit_images),
+      stem_images: JSON.stringify(sanitizedPlant.stem_images),
+      leaf_images: JSON.stringify(sanitizedPlant.leaf_images),
+      flower_images: JSON.stringify(sanitizedPlant.flower_images),
+      fruit_images: JSON.stringify(sanitizedPlant.fruit_images),
       annotations: cleanedAnnotations
     };
 
-    try {
-      const { error } = await supabase.from('plants').upsert(dbRecord, { onConflict: 'id' });
-      if (error) {
-        const isMissingAnnotationsCol =
-          error.code === 'PGRST204' ||
-          error.code === '42703' ||
-          /annotations/i.test(error.message || '');
+    const { error } = await supabase.from('plants').upsert(dbRecord, { onConflict: 'id' });
+    if (error) {
+      const isMissingAnnotationsCol =
+        error.code === 'PGRST204' ||
+        error.code === '42703' ||
+        /annotations/i.test(error.message || '');
 
-        if (isMissingAnnotationsCol) {
-          if (Object.keys(cleanedAnnotations).length > 0) {
+      if (isMissingAnnotationsCol) {
+        if (Object.keys(cleanedAnnotations).length > 0) {
+          throw new Error(
+            "Supabase table 'public.plants' does not have the 'annotations' column yet. Run this in Supabase SQL Editor and retry: ALTER TABLE public.plants ADD COLUMN IF NOT EXISTS annotations JSONB DEFAULT '{}'::jsonb;"
+          );
+        }
+        // Retry without annotations when no pins are present so regular edits still sync
+        const fallbackRecord = { ...dbRecord };
+        delete fallbackRecord.annotations;
+        const { error: retryErr } = await supabase
+          .from('plants')
+          .upsert(fallbackRecord, { onConflict: 'id' });
+        if (retryErr) {
+          if (removedImageUrls.length > 0) {
             throw new Error(
-              "Supabase table 'public.plants' does not have the 'annotations' column yet. Run this in Supabase SQL Editor and retry: ALTER TABLE public.plants ADD COLUMN IF NOT EXISTS annotations JSONB DEFAULT '{}'::jsonb;"
+              `Could not delete image references in Supabase (${retryErr.message}). Sign in with a real Admin account whose public.profiles.role = 'admin'.`
             );
           }
-          // Retry without annotations when no pins are present so regular edits still sync
-          const fallbackRecord = { ...dbRecord };
-          delete fallbackRecord.annotations;
-          const { error: retryErr } = await supabase
-            .from('plants')
-            .upsert(fallbackRecord, { onConflict: 'id' });
-          if (retryErr) {
-            console.warn('Supabase plants upsert warning:', retryErr.message);
-          }
-        } else if (Object.keys(cleanedAnnotations).length > 0) {
-          throw new Error(
-            `Could not save annotations to Supabase (${error.message}). Sign in with a real Admin account whose public.profiles.role = 'admin'.`
-          );
-        } else {
-          console.warn('Supabase plants upsert warning:', error.message);
+          console.warn('Supabase plants upsert warning:', retryErr.message);
         }
-      }
-    } catch (err) {
-      if (
-        err?.message?.includes("'annotations'") ||
-        err?.message?.includes('Could not save annotations to Supabase')
-      ) {
-        throw err;
-      }
-      if (Object.keys(cleanedAnnotations).length > 0) {
+      } else if (removedImageUrls.length > 0 || Object.keys(cleanedAnnotations).length > 0) {
         throw new Error(
-          `Could not save annotations to Supabase (${err?.message || err}).`
+          `Could not update plant record in Supabase (${error.message}). Sign in with a real Admin account whose public.profiles.role = 'admin'.`
         );
+      } else {
+        console.warn('Supabase plants upsert warning:', error.message);
       }
-      console.warn('Supabase plants upsert skipped:', err?.message || err);
     }
   }
+
+  try {
+    localStorage.setItem(CUSTOM_PLANTS_KEY, JSON.stringify(filtered));
+  } catch (e) {
+    console.error('Failed to save plant to localStorage:', e);
+    throw new Error('Storage limit reached or failed to persist plant. Try reducing image sizes.');
+  }
+
+  // Clear in-memory caches immediately after save
+  allPlantsCache = null;
+  plantCache.clear();
 
   return sanitizedPlant;
 }
@@ -497,13 +633,20 @@ function mergeWithImageFallback(primary, fallback) {
       annotations: parseAnnotationsMap(primary?.annotations)
     };
   }
-  const hasPrimaryImages =
-    (primary.images && Object.values(primary.images).some(val => parseImageArrayField(val).length > 0)) ||
-    (primary.organFolderImages && Object.values(primary.organFolderImages).some(val => parseImageArrayField(val).length > 0));
+  const hasExplicitOrganContainer =
+    (primary.images && typeof primary.images === 'object') ||
+    (primary.organFolderImages && typeof primary.organFolderImages === 'object');
 
-  const mergedAnnotations = mergeAnnotationMaps(primary?.annotations, fallback?.annotations);
+  const activeOrganMap = hasExplicitOrganContainer
+    ? (primary.organFolderImages || primary.images)
+    : (fallback.organFolderImages || fallback.images || {});
 
-  if (hasPrimaryImages) {
+  const mergedAnnotations = pruneAnnotationsToImages(
+    mergeAnnotationMaps(primary?.annotations, fallback?.annotations),
+    activeOrganMap
+  );
+
+  if (hasExplicitOrganContainer) {
     return {
       ...primary,
       annotations: mergedAnnotations

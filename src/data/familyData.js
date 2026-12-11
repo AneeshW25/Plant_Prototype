@@ -1,5 +1,65 @@
 import { cleanTaxonName, getAuthority } from '../utils/taxonomy.js';
 
+export const CUSTOM_FAMILIES_STORAGE_KEY = 'floraindex_custom_families_v1';
+
+let CUSTOM_FAMILY_MAP = new Map();
+
+export function registerCustomFamilies(entries = []) {
+  const nextMap = new Map();
+  if (Array.isArray(entries)) {
+    for (const item of entries) {
+      if (!item || typeof item.description !== 'string' || !item.description.trim()) continue;
+      const key = String(item.id || item.cleanName || item.name || '')
+        .trim()
+        .toLowerCase();
+      if (!key) continue;
+      const cleanName = item.cleanName ? String(item.cleanName).trim() : cleanTaxonName(item.name || key);
+      nextMap.set(cleanName.toLowerCase(), {
+        id: cleanName.toLowerCase(),
+        name: item.name ? String(item.name).trim() : cleanName,
+        cleanName,
+        authority: item.authority !== undefined ? String(item.authority).trim() : '',
+        commonName: item.commonName !== undefined ? String(item.commonName).trim() : '',
+        typeGenus: item.typeGenus !== undefined ? String(item.typeGenus).trim() : '',
+        description: item.description.trim(),
+        diagnosticTraits: Array.isArray(item.diagnosticTraits)
+          ? item.diagnosticTraits.map((t) => String(t || '').trim()).filter(Boolean)
+          : undefined,
+        isCustom: true,
+        updated_at: item.updated_at || null
+      });
+    }
+  }
+  CUSTOM_FAMILY_MAP = nextMap;
+  return Array.from(CUSTOM_FAMILY_MAP.values());
+}
+
+export function getCustomFamiliesList() {
+  return Array.from(CUSTOM_FAMILY_MAP.values());
+}
+
+export function hasCustomFamilyOverride(rawFamilyName) {
+  if (!rawFamilyName) return false;
+  const decoded = decodeURIComponent(rawFamilyName).trim();
+  const key = cleanTaxonName(decoded).toLowerCase();
+  return CUSTOM_FAMILY_MAP.has(key);
+}
+
+// Hydrate any locally persisted custom family edits on startup
+if (typeof window !== 'undefined' && window.localStorage) {
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_FAMILIES_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        registerCustomFamilies(parsed);
+      }
+    }
+  } catch {
+    // Ignore malformed localStorage cache
+  }
+}
+
 export const botanicalFamiliesData = {
   solanaceae: {
     name: 'Solanaceae Juss.',
@@ -396,7 +456,8 @@ export function getFamilyInfo(rawFamilyName, plants = []) {
   const key = clean.toLowerCase();
 
   const curated = botanicalFamiliesData[key];
-  const authority = getAuthority(decoded) || curated?.authority || '';
+  const custom = CUSTOM_FAMILY_MAP.get(key) || null;
+  const authority = custom?.authority || getAuthority(decoded) || curated?.authority || '';
 
   // Calculate stats from plants if available
   const matchingPlants = plants.filter(p => {
@@ -413,7 +474,20 @@ export function getFamilyInfo(rawFamilyName, plants = []) {
   if (curated) {
     return {
       ...curated,
-      authority: authority || curated.authority,
+      ...(custom
+        ? {
+            authority: custom.authority !== '' ? custom.authority : curated.authority,
+            commonName: custom.commonName || curated.commonName,
+            typeGenus: custom.typeGenus || curated.typeGenus,
+            description: custom.description || curated.description,
+            diagnosticTraits:
+              custom.diagnosticTraits && custom.diagnosticTraits.length > 0
+                ? custom.diagnosticTraits
+                : curated.diagnosticTraits,
+            isCustom: true
+          }
+        : {}),
+      authority: custom ? custom.authority || authority || curated.authority : authority || curated.authority,
       speciesCount: matchingPlants.length,
       generaCount: uniqueGenera.size,
       generaList: Array.from(uniqueGenera)
@@ -421,7 +495,7 @@ export function getFamilyInfo(rawFamilyName, plants = []) {
   }
 
   // Fallback for custom or uncataloged family
-  return {
+  const fallback = {
     name: decoded,
     cleanName: clean,
     authority: authority,
@@ -437,4 +511,21 @@ export function getFamilyInfo(rawFamilyName, plants = []) {
     generaCount: uniqueGenera.size,
     generaList: Array.from(uniqueGenera)
   };
+
+  if (custom) {
+    return {
+      ...fallback,
+      authority: custom.authority || fallback.authority,
+      commonName: custom.commonName || fallback.commonName,
+      typeGenus: custom.typeGenus || fallback.typeGenus,
+      description: custom.description || fallback.description,
+      diagnosticTraits:
+        custom.diagnosticTraits && custom.diagnosticTraits.length > 0
+          ? custom.diagnosticTraits
+          : fallback.diagnosticTraits,
+      isCustom: true
+    };
+  }
+
+  return fallback;
 }

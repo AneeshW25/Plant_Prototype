@@ -242,7 +242,12 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
   };
 
   return (
-    <PlantProvider plant={plant} allSpecimenImages={allSpecimenImages} onOpenLightbox={handleOpenLightbox}>
+    <PlantProvider
+      plant={plant}
+      allSpecimenImages={allSpecimenImages}
+      onOpenLightbox={handleOpenLightbox}
+      onUpdatePlant={setPlant}
+    >
       <main className="page-container">
         {/* Action & Nav Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>

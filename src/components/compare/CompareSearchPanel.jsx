@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, Filter } from 'lucide-react';
 import { extractAllPlantImages, handleImageError } from '../../services/plantService';
+import { isPlantOpenable } from '../../utils/taxonomy';
 
 export default function CompareSearchPanel({
   selectedPlants = [],
@@ -63,7 +64,7 @@ export default function CompareSearchPanel({
               >
                 <option value="" disabled>+ Add Species to Compare...</option>
                 {availablePlants.map(ap => (
-                  <option key={ap.id} value={ap.id}>
+                  <option key={ap.id} value={ap.id} disabled={!isPlantOpenable(ap)}>
                     {ap.name} ({ap.commonName || ap.classification?.family})
                   </option>
                 ))}

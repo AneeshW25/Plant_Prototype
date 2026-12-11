@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { fetchAllPlants } from '../services/plantService';
+import { isPlantOpenable } from '../utils/taxonomy';
 import { useAuth } from '../context/AuthContext';
 import TaxonomicSuggestionModal from '../components/TaxonomicSuggestionModal';
 
@@ -56,11 +57,11 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
     }
   }, [setSearchParams]);
 
-  // Derived plant lists
+  // Derived plant lists (only Amba and Kaju are comparable; all others remain listed as options)
   const selectedPlants = useMemo(() => {
     return selectedIds
       .map(id => allPlants.find(p => p.id === id || p.slug === id))
-      .filter(Boolean);
+      .filter(p => p && isPlantOpenable(p));
   }, [allPlants, selectedIds]);
 
   const availablePlants = useMemo(() => {
@@ -68,11 +69,11 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
     return allPlants.filter(p => !currentIdSet.has(p.id));
   }, [allPlants, selectedPlants]);
 
-  // Handler: Add or Swap a plant
+  // Handler: Add or Swap a plant (only Amba and Kaju can be compared)
   const handleSelectPlant = (plantId, replaceIndex = null) => {
     if (!plantId) return;
     const targetPlant = allPlants.find(p => p.id === plantId || p.slug === plantId);
-    if (!targetPlant) return;
+    if (!targetPlant || !isPlantOpenable(targetPlant)) return;
 
     let updated;
     if (replaceIndex !== null && replaceIndex >= 0 && replaceIndex < selectedIds.length) {
@@ -112,13 +113,19 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
     }
   };
 
-  // Handler: Apply preset comparison pair
+  // Handler: Apply preset comparison pair (only Amba and Kaju can be compared)
   const handleApplyPreset = (pairIds = []) => {
-    setSelectedIds(pairIds);
-    updateUrlParams(pairIds);
+    const validIds = pairIds.filter(id => {
+      const match = allPlants.find(p => p.id === id || p.slug === id);
+      return match && isPlantOpenable(match);
+    });
+    if (validIds.length < 2) return;
+
+    setSelectedIds(validIds);
+    updateUrlParams(validIds);
     if (onToggleCompare) {
       allPlants.forEach(p => {
-        if (pairIds.includes(p.id) && !comparedPlantIds.includes(p.id)) {
+        if (validIds.includes(p.id) && !comparedPlantIds.includes(p.id)) {
           onToggleCompare(p);
         }
       });

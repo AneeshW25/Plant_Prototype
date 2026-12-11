@@ -1,14 +1,18 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, FolderTree, Sparkles } from 'lucide-react';
+import { ArrowLeft, Edit3, FolderTree, Sparkles } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { fetchAllPlants } from '../services/plantService';
+import { fetchAndSyncCustomFamilies } from '../services/familyService';
 import { cleanTaxonName, getAuthority } from '../utils/taxonomy';
 import { getFamilyInfo } from '../data/familyData';
 import PlantCard from '../components/PlantCard';
 import GenusBanner from '../components/GenusBanner';
 import FamilyDiagnosticFeatures from '../components/FamilyDiagnosticFeatures';
+import FamilyEditorModal from '../components/FamilyEditorModal';
 
 export default function FamilyDetailPage() {
+  const { canModify } = useAuth();
   const { familyName } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const genusParam = searchParams.get('genus');
@@ -16,6 +20,8 @@ export default function FamilyDetailPage() {
   const [allPlants, setAllPlants] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedGenusFilter, setSelectedGenusFilter] = useState(genusParam || 'ALL');
+  const [familyRevision, setFamilyRevision] = useState(0);
+  const [isFamilyEditorOpen, setIsFamilyEditorOpen] = useState(false);
 
   useEffect(() => {
     if (genusParam) {
@@ -33,6 +39,15 @@ export default function FamilyDetailPage() {
     loadData();
   }, []);
 
+  useEffect(() => {
+    const refreshFamilies = () => setFamilyRevision((rev) => rev + 1);
+    window.addEventListener('flora:families-updated', refreshFamilies);
+    fetchAndSyncCustomFamilies().then(refreshFamilies);
+    return () => {
+      window.removeEventListener('flora:families-updated', refreshFamilies);
+    };
+  }, []);
+
   const decodedFamily = useMemo(() => {
     if (!familyName) return '';
     return decodeURIComponent(familyName).trim();
@@ -43,8 +58,9 @@ export default function FamilyDetailPage() {
   }, [decodedFamily]);
 
   const familyInfo = useMemo(() => {
+    void familyRevision;
     return getFamilyInfo(decodedFamily, allPlants) || {};
-  }, [decodedFamily, allPlants]);
+  }, [decodedFamily, allPlants, familyRevision]);
 
   // Plants belonging to this family
   const familyPlants = useMemo(() => {
@@ -117,25 +133,49 @@ export default function FamilyDetailPage() {
       {/* Hero Header Card */}
       <section className="family-hero-card">
         <div className="family-hero-badge-row">
-          <div className="family-hero-badge">
-            <FolderTree size={16} />
-            <span>Botanical Family Overview</span>
+          <div className="family-hero-badge-left">
+            <div className="family-hero-badge">
+              <FolderTree size={16} />
+              <span>Botanical Family Overview</span>
+            </div>
+            {familyInfo.commonName && (
+              <span className="family-hero-common-tag">
+                <Sparkles size={13} /> {familyInfo.commonName}
+              </span>
+            )}
           </div>
-          {familyInfo.commonName && (
-            <span className="family-hero-common-tag">
-              <Sparkles size={13} /> {familyInfo.commonName}
-            </span>
+          {canModify && (
+            <button
+              type="button"
+              className="btn-admin-inline-edit"
+              onClick={() => setIsFamilyEditorOpen(true)}
+            >
+              <Edit3 size={14} />
+              <span>Edit Family</span>
+            </button>
           )}
         </div>
 
         <h1 className="family-hero-title">
-          {cleanTitle} <span className="family-authority">{familyAuthority || familyInfo.authority}</span>
+          {cleanTitle} <span className="family-authority">{familyInfo.authority || familyAuthority}</span>
         </h1>
 
         {/* Botanical Description Section */}
         <div className="family-page-desc-box">
-          <div className="desc-box-label">
-            <span>Botanical Morphological Description</span>
+          <div className="desc-box-label-row">
+            <div className="desc-box-label">
+              <span>Botanical Morphological Description</span>
+            </div>
+            {canModify && (
+              <button
+                type="button"
+                className="btn-admin-inline-edit subtle"
+                onClick={() => setIsFamilyEditorOpen(true)}
+              >
+                <Edit3 size={13} />
+                <span>Edit Description</span>
+              </button>
+            )}
           </div>
           <p className="family-hero-desc">
             {familyInfo.description}
@@ -244,6 +284,16 @@ export default function FamilyDetailPage() {
           </div>
         )}
       </section>
+
+      {canModify && isFamilyEditorOpen && (
+        <FamilyEditorModal
+          key={familyInfo.cleanName || cleanTitle}
+          isOpen={isFamilyEditorOpen}
+          familyInfo={familyInfo}
+          onClose={() => setIsFamilyEditorOpen(false)}
+          onSaved={() => setFamilyRevision((rev) => rev + 1)}
+        />
+      )}
     </main>
   );
 }

@@ -109,7 +109,9 @@ export default function AddPlantPage() {
     fruit: []
   });
   const [activeAnnotationPhotoId, setActiveAnnotationPhotoId] = useState(null);
+  const [deletingPhotoId, setDeletingPhotoId] = useState(null);
   const blobUrlsRef = useRef(new Set());
+  const removedImageUrlsRef = useRef(new Set());
 
   useEffect(() => {
     const tracked = blobUrlsRef.current;
@@ -208,6 +210,7 @@ export default function AddPlantPage() {
         }));
       }
       setOrganPhotos(hydratedPhotos);
+      removedImageUrlsRef.current.clear();
       setActiveAnnotationPhotoId(null);
 
       setIsLoadingRecord(false);
@@ -275,20 +278,100 @@ export default function AddPlantPage() {
     }
   };
 
-  const handleRemovePhoto = (organ, itemId) => {
-    setOrganPhotos((prev) => {
-      const target = prev[organ].find((item) => item.id === itemId);
-      if (target && !target.url && target.preview?.startsWith('blob:')) {
+  const handleRemovePhoto = async (organ, itemId) => {
+    const target = organPhotos[organ]?.find((item) => item.id === itemId);
+    if (!target || deletingPhotoId) return;
+
+    // Local pending preview (not yet uploaded) -> remove from UI immediately
+    if (!target.url || !/^https?:\/\//i.test(target.url)) {
+      if (target.preview?.startsWith('blob:')) {
         URL.revokeObjectURL(target.preview);
         blobUrlsRef.current.delete(target.preview);
       }
-      return {
+      setOrganPhotos((prev) => ({
         ...prev,
         [organ]: prev[organ].filter((item) => item.id !== itemId)
+      }));
+      if (activeAnnotationPhotoId === itemId) {
+        setActiveAnnotationPhotoId(null);
+      }
+      return;
+    }
+
+    // Existing saved photo -> delete immediately from Supabase Storage, public.plants DB, and UI
+    setErrorMessage('');
+    setSuccessMessage('');
+    setDeletingPhotoId(itemId);
+
+    try {
+      const nextOrganPhotos = {
+        ...organPhotos,
+        [organ]: organPhotos[organ].filter((item) => item.id !== itemId)
       };
-    });
-    if (activeAnnotationPhotoId === itemId) {
-      setActiveAnnotationPhotoId(null);
+
+      const nextOrganFolderImages = {};
+      const nextAnnotations = {};
+      for (const { key } of ORGAN_PHOTO_CONFIG) {
+        const persistedItems = (nextOrganPhotos[key] || []).filter(
+          (item) => item.url && /^https?:\/\//i.test(item.url)
+        );
+        nextOrganFolderImages[key] = persistedItems.map((item) => item.url);
+        for (const item of persistedItems) {
+          if (Array.isArray(item.annotations) && item.annotations.length > 0) {
+            nextAnnotations[item.url] = item.annotations;
+          }
+        }
+      }
+
+      const keptUrlSet = new Set(Object.values(nextOrganFolderImages).flat());
+      const removedImageUrls = keptUrlSet.has(target.url) ? [] : [target.url];
+
+      const fallbackSlug = existingPlant?.slug || editSlug || generateSlug(scientificName);
+      const fallbackName = authorCitation
+        ? `${scientificName.trim()} ${authorCitation.trim()}`
+        : scientificName.trim();
+      const basePlant = existingPlant || {
+        id: fallbackSlug,
+        slug: fallbackSlug,
+        name: fallbackName,
+        commonName: commonName.trim(),
+        sanskritName: sanskritName.trim() || ' - ',
+        classification: {
+          family: family.trim(),
+          genus: genus.trim(),
+          species: fallbackName
+        }
+      };
+
+      const updatedPlant = await saveCustomPlant(
+        {
+          ...basePlant,
+          organFolderImages: nextOrganFolderImages,
+          images: nextOrganFolderImages,
+          habit_images: nextOrganFolderImages.habit,
+          stem_images: nextOrganFolderImages.stem,
+          leaf_images: nextOrganFolderImages.leaf,
+          flower_images: nextOrganFolderImages.flower,
+          fruit_images: nextOrganFolderImages.fruit,
+          annotations: nextAnnotations,
+          updatedAt: new Date().toISOString()
+        },
+        { removedImageUrls }
+      );
+
+      setExistingPlant(updatedPlant);
+      setOrganPhotos(nextOrganPhotos);
+      removedImageUrlsRef.current.delete(target.url);
+      if (activeAnnotationPhotoId === itemId) {
+        setActiveAnnotationPhotoId(null);
+      }
+    } catch (err) {
+      setErrorMessage(err?.message || 'Failed to delete photo from database and storage.');
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } finally {
+      setDeletingPhotoId(null);
     }
   };
 
@@ -430,7 +513,7 @@ export default function AddPlantPage() {
         fruit: uploadedFruit
       };
 
-      // Build complete plant object
+      // Build complete plant object (overwrite flat *_images so deleted photos cannot linger)
       const plantRecord = {
         ...(existingPlant || {}),
         id: existingPlant?.id || slug,
@@ -451,12 +534,23 @@ export default function AddPlantPage() {
         traits: traits,
         organFolderImages,
         images: organFolderImages,
+        habit_images: uploadedHabit,
+        stem_images: uploadedStem,
+        leaf_images: uploadedLeaf,
+        flower_images: uploadedFlower,
+        fruit_images: uploadedFruit,
         annotations: nextAnnotations,
         createdAt: existingPlant?.createdAt || new Date().toISOString(),
         updatedAt: new Date().toISOString()
       };
 
-      await saveCustomPlant(plantRecord);
+      const keptUrlSet = new Set(Object.values(organFolderImages).flat().filter(Boolean));
+      const removedImageUrls = Array.from(removedImageUrlsRef.current).filter(
+        (url) => url && !keptUrlSet.has(url)
+      );
+
+      await saveCustomPlant(plantRecord, { removedImageUrls });
+      removedImageUrlsRef.current.clear();
       setSuccessMessage(
         isEditMode
           ? `"${fullName}" has been updated!`
@@ -469,6 +563,9 @@ export default function AddPlantPage() {
     } catch (err) {
       setErrorMessage(err.message || 'Failed to save plant record.');
       setIsSubmitting(false);
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   };
 
@@ -999,10 +1096,15 @@ export default function AddPlantPage() {
                               <button
                                 type="button"
                                 onClick={() => handleRemovePhoto(key, item.id)}
+                                disabled={deletingPhotoId === item.id}
                                 className="btn-delete-thumb"
-                                title="Remove photo"
+                                title={deletingPhotoId === item.id ? 'Deleting photo...' : 'Delete photo from monograph & storage'}
                               >
-                                <X size={12} />
+                                {deletingPhotoId === item.id ? (
+                                  <Sparkles size={13} className="spin-icon" />
+                                ) : (
+                                  <X size={14} />
+                                )}
                               </button>
                               {canModify && (
                                 <button
@@ -1017,7 +1119,7 @@ export default function AddPlantPage() {
                                   }`}
                                   title="Annotate morphological features on this photo"
                                 >
-                                  <MapPin size={11} />
+                                  <MapPin size={13} />
                                   <span>
                                     {pinCount > 0 ? `${pinCount} pin${pinCount > 1 ? 's' : ''}` : 'Annotate'}
                                   </span>

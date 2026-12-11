@@ -2,6 +2,7 @@ import React from 'react';
 import { X, ArrowRight, Layers } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import GlossaryTooltip, { canonicalOrgan } from './detail/GlossaryTooltip';
+import { isPlantOpenable } from '../utils/taxonomy';
 
 function stripFigCitation(str) {
   if (str === null || str === undefined) return '';
@@ -258,22 +259,24 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                           Sanskrit: {plant.sanskritName}
                         </div>
                       )}
-                      <Link
-                        to={`/plant/${plant.slug}`}
-                        onClick={onClose}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.3rem',
-                          marginTop: '0.75rem',
-                          fontSize: '0.8rem',
-                          color: 'var(--primary)',
-                          textDecoration: 'none',
-                          fontWeight: 600
-                        }}
-                      >
-                        View Profile <ArrowRight size={14} />
-                      </Link>
+                      {isPlantOpenable(plant) && (
+                        <Link
+                          to={`/plant/${plant.slug}`}
+                          onClick={onClose}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.3rem',
+                            marginTop: '0.75rem',
+                            fontSize: '0.8rem',
+                            color: 'var(--primary)',
+                            textDecoration: 'none',
+                            fontWeight: 600
+                          }}
+                        >
+                          View Profile <ArrowRight size={14} />
+                        </Link>
+                      )}
                     </th>
                   ))}
                 </tr>

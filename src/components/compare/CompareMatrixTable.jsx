@@ -5,6 +5,7 @@ import ImageLightboxModal from '../ImageLightboxModal';
 import GlossaryTooltip, { canonicalOrgan } from '../detail/GlossaryTooltip';
 import AnnotatedImage from '../AnnotatedImage';
 import { extractAllPlantImages, getOrganImagesMap, handleImageError, getImageAnnotations } from '../../services/plantService';
+import { isPlantOpenable } from '../../utils/taxonomy';
 
 function stripFigCitation(str) {
   if (str === null || str === undefined) return '';
@@ -460,7 +461,9 @@ export default function CompareMatrixTable({
                       >
                         <option value={plant.id}>{plant.name}</option>
                         {availablePlants.map(ap => (
-                          <option key={ap.id} value={ap.id}>Swap: {ap.name}</option>
+                          <option key={ap.id} value={ap.id} disabled={!isPlantOpenable(ap)}>
+                            Swap: {ap.name}
+                          </option>
                         ))}
                       </select>
                     </div>
@@ -475,21 +478,23 @@ export default function CompareMatrixTable({
                       </div>
                     )}
 
-                    <Link
-                      to={`/plant/${encodeURIComponent(plant.slug || plant.id)}`}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.25rem',
-                        marginTop: '0.5rem',
-                        fontSize: '0.76rem',
-                        color: 'var(--primary)',
-                        textDecoration: 'none',
-                        fontWeight: 600
-                      }}
-                    >
-                      View Profile <ArrowRight size={12} />
-                    </Link>
+                    {isPlantOpenable(plant) && (
+                      <Link
+                        to={`/plant/${encodeURIComponent(plant.slug || plant.id)}`}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.25rem',
+                          marginTop: '0.5rem',
+                          fontSize: '0.76rem',
+                          color: 'var(--primary)',
+                          textDecoration: 'none',
+                          fontWeight: 600
+                        }}
+                      >
+                        View Profile <ArrowRight size={12} />
+                      </Link>
+                    )}
                   </th>
                 );
               })}

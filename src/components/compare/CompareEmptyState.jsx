@@ -1,5 +1,6 @@
 import React from 'react';
 import { extractAllPlantImages, handleImageError } from '../../services/plantService';
+import { isPlantOpenable } from '../../utils/taxonomy';
 
 export default function CompareEmptyState({
   allPlants = [],
@@ -29,7 +30,7 @@ export default function CompareEmptyState({
           >
             <option value="" disabled>-- Select First Species --</option>
             {allPlants.map(p => (
-              <option key={p.id} value={p.id} disabled={selectedIds[1] === p.id}>
+              <option key={p.id} value={p.id} disabled={selectedIds[1] === p.id || !isPlantOpenable(p)}>
                 {p.name} ({p.commonName || p.classification?.family})
               </option>
             ))}
@@ -68,7 +69,7 @@ export default function CompareEmptyState({
           >
             <option value="" disabled>-- Select Second Species --</option>
             {allPlants.map(p => (
-              <option key={p.id} value={p.id} disabled={selectedIds[0] === p.id}>
+              <option key={p.id} value={p.id} disabled={selectedIds[0] === p.id || !isPlantOpenable(p)}>
                 {p.name} ({p.commonName || p.classification?.family})
               </option>
             ))}
@@ -97,29 +98,39 @@ export default function CompareEmptyState({
       </div>
 
       {/* Textual Quick Pair Presets */}
-      {allPlants.length >= 2 && (
-        <div className="empty-text-presets">
-          <span className="presets-text-label">Quick Comparison Pairs:</span>
-          <div className="presets-text-group">
-            <button
-              type="button"
-              className="btn-text-preset"
-              onClick={() => onApplyPreset([allPlants[0].id, allPlants[1].id])}
-            >
-              {allPlants[0].name.split(' ')[0]} {allPlants[0].name.split(' ')[1] || ''} vs {allPlants[1].name.split(' ')[0]} {allPlants[1].name.split(' ')[1] || ''}
-            </button>
-            {allPlants.length >= 4 && (
-              <button
-                type="button"
-                className="btn-text-preset"
-                onClick={() => onApplyPreset([allPlants[2].id, allPlants[3].id])}
-              >
-                {allPlants[2].name.split(' ')[0]} {allPlants[2].name.split(' ')[1] || ''} vs {allPlants[3].name.split(' ')[0]} {allPlants[3].name.split(' ')[1] || ''}
-              </button>
-            )}
+      {allPlants.length >= 2 && (() => {
+        const openablePair = allPlants.filter(isPlantOpenable).slice(0, 2);
+        const otherPair = allPlants.filter(p => !isPlantOpenable(p)).slice(0, 2);
+        const formatPairLabel = (p1, p2) =>
+          `${p1.name.split(' ')[0]} ${p1.name.split(' ')[1] || ''} vs ${p2.name.split(' ')[0]} ${p2.name.split(' ')[1] || ''}`;
+
+        return (
+          <div className="empty-text-presets">
+            <span className="presets-text-label">Quick Comparison Pairs:</span>
+            <div className="presets-text-group">
+              {otherPair.length === 2 && (
+                <button
+                  type="button"
+                  className="btn-text-preset"
+                  disabled
+                  title="Comparison is currently available only for Amba and Kaju"
+                >
+                  {formatPairLabel(otherPair[0], otherPair[1])}
+                </button>
+              )}
+              {openablePair.length === 2 && (
+                <button
+                  type="button"
+                  className="btn-text-preset"
+                  onClick={() => onApplyPreset(openablePair.map(p => p.id))}
+                >
+                  {formatPairLabel(openablePair[0], openablePair[1])}
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </section>
   );
 }
