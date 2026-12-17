@@ -499,6 +499,7 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
           initialImage={lightboxImage}
           plantName={plant.name}
           annotations={plant.annotations}
+          imageTitles={plant.imageTitles}
         />
 
         {/* Mobile & Web Share Options Modal (Botanist Mail Access) */}

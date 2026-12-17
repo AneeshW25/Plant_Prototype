@@ -13,7 +13,9 @@ import {
   Camera,
   X,
   BookOpen,
-  MapPin
+  MapPin,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import {
   saveCustomPlant,
@@ -21,6 +23,7 @@ import {
   fetchPlantStorageImages,
   getOrganImagesMap,
   getImageAnnotations,
+  getImageTitle,
   uploadPlantImageToSupabase
 } from '../services/plantService';
 import { useAuth } from '../context/AuthContext';
@@ -110,8 +113,25 @@ export default function AddPlantPage() {
   });
   const [activeAnnotationPhotoId, setActiveAnnotationPhotoId] = useState(null);
   const [deletingPhotoId, setDeletingPhotoId] = useState(null);
+  const [uploadingOrgan, setUploadingOrgan] = useState(null);
+  const [isSavingLabels, setIsSavingLabels] = useState(false);
+  const [annotationSaveStatus, setAnnotationSaveStatus] = useState('idle');
+  const [annotationSaveError, setAnnotationSaveError] = useState('');
+  const [draggedPhoto, setDraggedPhoto] = useState(null);
+  const [dragOverTarget, setDragOverTarget] = useState(null);
   const blobUrlsRef = useRef(new Set());
   const removedImageUrlsRef = useRef(new Set());
+  const organPhotosRef = useRef(organPhotos);
+  const existingPlantRef = useRef(existingPlant);
+  const annotationSaveQueueRef = useRef(Promise.resolve());
+
+  useEffect(() => {
+    organPhotosRef.current = organPhotos;
+  }, [organPhotos]);
+
+  useEffect(() => {
+    existingPlantRef.current = existingPlant;
+  }, [existingPlant]);
 
   useEffect(() => {
     const tracked = blobUrlsRef.current;
@@ -140,6 +160,7 @@ export default function AddPlantPage() {
       }
 
       setExistingPlant(record);
+      existingPlantRef.current = record;
       const fullName = record.name || '';
       const words = fullName.trim().split(/\s+/);
       const binomial = words.slice(0, 2).join(' ');
@@ -206,10 +227,12 @@ export default function AddPlantPage() {
           organ: key,
           url,
           preview: url,
+          title: getImageTitle(record, url),
           annotations: getImageAnnotations(savedAnnotations, url)
         }));
       }
       setOrganPhotos(hydratedPhotos);
+      organPhotosRef.current = hydratedPhotos;
       removedImageUrlsRef.current.clear();
       setActiveAnnotationPhotoId(null);
 
@@ -248,38 +271,171 @@ export default function AddPlantPage() {
     setSynonyms(synonyms.filter((_, i) => i !== index));
   };
 
-  // Photo selection handler: creates unmodified pending items using object URLs
-  const handlePhotoFilesSelected = (organ, files) => {
+  // Photo selection handler:
+  // - In Modify mode: uploads immediately to Supabase Storage & persists to public.plants
+  // - In Add mode: creates pending blob previews uploaded upon Publish
+  const handlePhotoFilesSelected = async (organ, files) => {
     if (!files || files.length === 0) return;
+    const imageFiles = Array.from(files).filter((file) => file.type?.startsWith('image/'));
+    if (imageFiles.length === 0) return;
+
     setErrorMessage('');
+    setSuccessMessage('');
 
-    const pendingItems = [];
-    for (const file of Array.from(files)) {
-      if (!file.type.startsWith('image/')) continue;
-      const preview = URL.createObjectURL(file);
-      blobUrlsRef.current.add(preview);
-      pendingItems.push({
-        id: createPhotoItemId(organ, 'pending'),
-        file,
-        organ,
-        preview,
-        annotations: []
+    if (!isEditMode) {
+      const pendingItems = imageFiles.map((file) => {
+        const preview = URL.createObjectURL(file);
+        blobUrlsRef.current.add(preview);
+        return {
+          id: createPhotoItemId(organ, 'pending'),
+          file,
+          organ,
+          preview,
+          title: '',
+          annotations: []
+        };
       });
-    }
 
-    if (pendingItems.length > 0) {
-      setOrganPhotos((prev) => ({
-        ...prev,
-        [organ]: [...prev[organ], ...pendingItems]
-      }));
+      setOrganPhotos((prev) => {
+        const next = {
+          ...prev,
+          [organ]: [...prev[organ], ...pendingItems]
+        };
+        organPhotosRef.current = next;
+        return next;
+      });
       if (canModify) {
         setActiveAnnotationPhotoId(pendingItems[0].id);
       }
+      return;
+    }
+
+    setUploadingOrgan(organ);
+    try {
+      await annotationSaveQueueRef.current.catch(() => {});
+
+      const fallbackName = authorCitation
+        ? `${scientificName.trim()} ${authorCitation.trim()}`
+        : scientificName.trim();
+      const targetPlantForFolder = existingPlantRef.current || {
+        name: fallbackName,
+        slug: editSlug || generateSlug(scientificName),
+        classification: {
+          family: family.trim(),
+          genus: genus.trim(),
+          species: fallbackName
+        }
+      };
+
+      const uploadedItems = [];
+      for (let i = 0; i < imageFiles.length; i += 1) {
+        const file = imageFiles[i];
+        const uploadedUrl = await uploadPlantImageToSupabase(
+          file,
+          targetPlantForFolder,
+          organ,
+          file.name || `${editSlug || 'plant'}-${organ}-${Date.now()}-${i + 1}`
+        );
+        if (uploadedUrl && !uploadedUrl.startsWith('blob:')) {
+          uploadedItems.push({
+            id: createPhotoItemId(organ, 'existing'),
+            file: null,
+            organ,
+            url: uploadedUrl,
+            preview: uploadedUrl,
+            title: '',
+            annotations: []
+          });
+        }
+      }
+
+      if (uploadedItems.length === 0) {
+        throw new Error('No photos could be uploaded to Supabase Storage.');
+      }
+
+      const latestPhotos = organPhotosRef.current;
+      const nextOrganPhotos = {
+        ...latestPhotos,
+        [organ]: [...(latestPhotos[organ] || []), ...uploadedItems]
+      };
+
+      const { plantRecord } = buildPersistedPlantPayload(nextOrganPhotos);
+      const updatedPlant = await saveCustomPlant(plantRecord);
+
+      existingPlantRef.current = updatedPlant;
+      setExistingPlant(updatedPlant);
+      organPhotosRef.current = nextOrganPhotos;
+      setOrganPhotos(nextOrganPhotos);
+
+      if (canModify) {
+        setActiveAnnotationPhotoId(uploadedItems[0].id);
+      }
+    } catch (err) {
+      setErrorMessage(err?.message || 'Failed to upload photo(s) to Supabase Storage.');
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } finally {
+      setUploadingOrgan(null);
     }
   };
 
+  const buildPersistedPlantPayload = (photosSnapshot) => {
+    const nextOrganFolderImages = {};
+    const nextAnnotations = {};
+    const nextImageTitles = {};
+    for (const { key } of ORGAN_PHOTO_CONFIG) {
+      const persistedItems = (photosSnapshot[key] || []).filter(
+        (item) => item.url && /^https?:\/\//i.test(item.url)
+      );
+      nextOrganFolderImages[key] = persistedItems.map((item) => item.url);
+      for (const item of persistedItems) {
+        if (Array.isArray(item.annotations) && item.annotations.length > 0) {
+          nextAnnotations[item.url] = item.annotations;
+        }
+        if (typeof item.title === 'string' && item.title.trim()) {
+          nextImageTitles[item.url] = item.title.trim();
+        }
+      }
+    }
+
+    const fallbackSlug = existingPlantRef.current?.slug || editSlug || generateSlug(scientificName);
+    const fallbackName = authorCitation
+      ? `${scientificName.trim()} ${authorCitation.trim()}`
+      : scientificName.trim();
+    const basePlant = existingPlantRef.current || {
+      id: fallbackSlug,
+      slug: fallbackSlug,
+      name: fallbackName,
+      commonName: commonName.trim(),
+      sanskritName: sanskritName.trim() || ' - ',
+      classification: {
+        family: family.trim(),
+        genus: genus.trim(),
+        species: fallbackName
+      }
+    };
+
+    return {
+      plantRecord: {
+        ...basePlant,
+        organFolderImages: nextOrganFolderImages,
+        images: nextOrganFolderImages,
+        habit_images: nextOrganFolderImages.habit,
+        stem_images: nextOrganFolderImages.stem,
+        leaf_images: nextOrganFolderImages.leaf,
+        flower_images: nextOrganFolderImages.flower,
+        fruit_images: nextOrganFolderImages.fruit,
+        annotations: nextAnnotations,
+        imageTitles: nextImageTitles,
+        updatedAt: new Date().toISOString()
+      },
+      nextOrganFolderImages
+    };
+  };
+
   const handleRemovePhoto = async (organ, itemId) => {
-    const target = organPhotos[organ]?.find((item) => item.id === itemId);
+    const target = organPhotosRef.current[organ]?.find((item) => item.id === itemId);
     if (!target || deletingPhotoId) return;
 
     // Local pending preview (not yet uploaded) -> remove from UI immediately
@@ -288,10 +444,14 @@ export default function AddPlantPage() {
         URL.revokeObjectURL(target.preview);
         blobUrlsRef.current.delete(target.preview);
       }
-      setOrganPhotos((prev) => ({
-        ...prev,
-        [organ]: prev[organ].filter((item) => item.id !== itemId)
-      }));
+      setOrganPhotos((prev) => {
+        const next = {
+          ...prev,
+          [organ]: prev[organ].filter((item) => item.id !== itemId)
+        };
+        organPhotosRef.current = next;
+        return next;
+      });
       if (activeAnnotationPhotoId === itemId) {
         setActiveAnnotationPhotoId(null);
       }
@@ -304,62 +464,23 @@ export default function AddPlantPage() {
     setDeletingPhotoId(itemId);
 
     try {
+      await annotationSaveQueueRef.current.catch(() => {});
+
+      const latestPhotos = organPhotosRef.current;
       const nextOrganPhotos = {
-        ...organPhotos,
-        [organ]: organPhotos[organ].filter((item) => item.id !== itemId)
+        ...latestPhotos,
+        [organ]: latestPhotos[organ].filter((item) => item.id !== itemId)
       };
 
-      const nextOrganFolderImages = {};
-      const nextAnnotations = {};
-      for (const { key } of ORGAN_PHOTO_CONFIG) {
-        const persistedItems = (nextOrganPhotos[key] || []).filter(
-          (item) => item.url && /^https?:\/\//i.test(item.url)
-        );
-        nextOrganFolderImages[key] = persistedItems.map((item) => item.url);
-        for (const item of persistedItems) {
-          if (Array.isArray(item.annotations) && item.annotations.length > 0) {
-            nextAnnotations[item.url] = item.annotations;
-          }
-        }
-      }
-
+      const { plantRecord, nextOrganFolderImages } = buildPersistedPlantPayload(nextOrganPhotos);
       const keptUrlSet = new Set(Object.values(nextOrganFolderImages).flat());
       const removedImageUrls = keptUrlSet.has(target.url) ? [] : [target.url];
 
-      const fallbackSlug = existingPlant?.slug || editSlug || generateSlug(scientificName);
-      const fallbackName = authorCitation
-        ? `${scientificName.trim()} ${authorCitation.trim()}`
-        : scientificName.trim();
-      const basePlant = existingPlant || {
-        id: fallbackSlug,
-        slug: fallbackSlug,
-        name: fallbackName,
-        commonName: commonName.trim(),
-        sanskritName: sanskritName.trim() || ' - ',
-        classification: {
-          family: family.trim(),
-          genus: genus.trim(),
-          species: fallbackName
-        }
-      };
+      const updatedPlant = await saveCustomPlant(plantRecord, { removedImageUrls });
 
-      const updatedPlant = await saveCustomPlant(
-        {
-          ...basePlant,
-          organFolderImages: nextOrganFolderImages,
-          images: nextOrganFolderImages,
-          habit_images: nextOrganFolderImages.habit,
-          stem_images: nextOrganFolderImages.stem,
-          leaf_images: nextOrganFolderImages.leaf,
-          flower_images: nextOrganFolderImages.flower,
-          fruit_images: nextOrganFolderImages.fruit,
-          annotations: nextAnnotations,
-          updatedAt: new Date().toISOString()
-        },
-        { removedImageUrls }
-      );
-
+      existingPlantRef.current = updatedPlant;
       setExistingPlant(updatedPlant);
+      organPhotosRef.current = nextOrganPhotos;
       setOrganPhotos(nextOrganPhotos);
       removedImageUrlsRef.current.delete(target.url);
       if (activeAnnotationPhotoId === itemId) {
@@ -375,14 +496,120 @@ export default function AddPlantPage() {
     }
   };
 
+  const queuePlantPhotoSync = (errorFallbackMessage) => {
+    setErrorMessage('');
+    setAnnotationSaveError('');
+    setAnnotationSaveStatus('saving');
+    setIsSavingLabels(true);
+    annotationSaveQueueRef.current = annotationSaveQueueRef.current
+      .catch(() => {})
+      .then(async () => {
+        const { plantRecord } = buildPersistedPlantPayload(organPhotosRef.current);
+        const updatedPlant = await saveCustomPlant(plantRecord);
+        existingPlantRef.current = updatedPlant;
+        setExistingPlant(updatedPlant);
+        setAnnotationSaveStatus('saved');
+      })
+      .catch((err) => {
+        const msg = err?.message || errorFallbackMessage;
+        setAnnotationSaveStatus('error');
+        setAnnotationSaveError(msg);
+        setErrorMessage(msg);
+        if (typeof window !== 'undefined') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      })
+      .finally(() => {
+        setIsSavingLabels(false);
+      });
+  };
+
+  const handleCloseAnnotationEditor = async () => {
+    await annotationSaveQueueRef.current.catch(() => {});
+    setActiveAnnotationPhotoId(null);
+    setAnnotationSaveStatus('idle');
+    setAnnotationSaveError('');
+  };
+
+  const handleSwapPhotos = (organ, fromIndex, toIndex) => {
+    const currentPhotos = organPhotosRef.current;
+    const list = currentPhotos[organ] || [];
+    if (
+      fromIndex === toIndex ||
+      fromIndex < 0 ||
+      toIndex < 0 ||
+      fromIndex >= list.length ||
+      toIndex >= list.length
+    ) {
+      return;
+    }
+
+    const nextList = [...list];
+    const temp = nextList[fromIndex];
+    nextList[fromIndex] = nextList[toIndex];
+    nextList[toIndex] = temp;
+
+    const nextOrganPhotos = {
+      ...currentPhotos,
+      [organ]: nextList
+    };
+    organPhotosRef.current = nextOrganPhotos;
+    setOrganPhotos(nextOrganPhotos);
+
+    if (isEditMode && nextList.some((item) => item.url && /^https?:\/\//i.test(item.url))) {
+      queuePlantPhotoSync('Failed to save swapped photo order to database.');
+    }
+  };
+
   const handlePhotoAnnotationsChange = (organ, itemId, nextPins) => {
     if (!canModify) return;
-    setOrganPhotos((prev) => ({
-      ...prev,
-      [organ]: prev[organ].map((item) =>
+
+    const currentPhotos = organPhotosRef.current;
+    const targetItem = currentPhotos[organ]?.find((item) => item.id === itemId);
+    const nextOrganPhotos = {
+      ...currentPhotos,
+      [organ]: (currentPhotos[organ] || []).map((item) =>
         item.id === itemId ? { ...item, annotations: nextPins } : item
       )
-    }));
+    };
+    organPhotosRef.current = nextOrganPhotos;
+    setOrganPhotos(nextOrganPhotos);
+
+    // Persist labels on saved photos immediately so they are saved in DB for all roles
+    if (targetItem?.url && /^https?:\/\//i.test(targetItem.url)) {
+      queuePlantPhotoSync('Failed to save label annotations to database.');
+    }
+  };
+
+  const handlePhotoTitleChange = (organ, itemId, nextTitle) => {
+    if (!canModify) return;
+    const currentPhotos = organPhotosRef.current;
+    const nextOrganPhotos = {
+      ...currentPhotos,
+      [organ]: (currentPhotos[organ] || []).map((item) =>
+        item.id === itemId ? { ...item, title: nextTitle } : item
+      )
+    };
+    organPhotosRef.current = nextOrganPhotos;
+    setOrganPhotos(nextOrganPhotos);
+  };
+
+  const handlePhotoTitleCommit = (organ, itemId) => {
+    if (!canModify || !isEditMode) return;
+    const targetItem = organPhotosRef.current[organ]?.find((item) => item.id === itemId);
+    if (!targetItem?.url || !/^https?:\/\//i.test(targetItem.url)) return;
+
+    const currentTrimmed = (targetItem.title || '').trim();
+    const savedTrimmed = getImageTitle(existingPlantRef.current, targetItem.url);
+    if (currentTrimmed === savedTrimmed) return;
+
+    queuePlantPhotoSync('Failed to save image title to database.');
+  };
+
+  const handleOpenAnnotationEditor = (itemId) => {
+    setAnnotationSaveStatus('idle');
+    setAnnotationSaveError('');
+    setActiveAnnotationPhotoId((prev) => (prev === itemId ? null : itemId));
   };
 
   const selectedAnnotationPhoto = (() => {
@@ -421,6 +648,7 @@ export default function AddPlantPage() {
     setIsSubmitting(true);
 
     try {
+      await annotationSaveQueueRef.current.catch(() => {});
       const fullName = authorCitation
         ? `${scientificName.trim()} ${authorCitation.trim()}`
         : scientificName.trim();
@@ -445,9 +673,10 @@ export default function AddPlantPage() {
       mergeOrganTrait('Fruit', 'Fruit & Seed', fruitDescription);
       if (seedDescription) traits.Seed = { ...(traits.Seed || {}), Description: seedDescription };
 
-      // Upload pending raw files to Supabase Storage and resolve final URLs + annotations.
-      // Never store blob: URLs and only attach annotations for uploads that succeed.
+      // Upload pending raw files to Supabase Storage and resolve final URLs + annotations + titles.
+      // Never store blob: URLs and only attach annotations/titles for uploads that succeed.
       const nextAnnotations = {};
+      const nextImageTitles = {};
       let failedUploads = 0;
 
       const uploadOrganBatch = async (organ, items) => {
@@ -460,9 +689,18 @@ export default function AddPlantPage() {
             if (item.url && !item.file && /^https?:\/\//i.test(item.url)) {
               finalUrl = item.url;
             } else if (item.file) {
+              const targetPlantForFolder = existingPlantRef.current || {
+                name: fullName,
+                slug,
+                classification: {
+                  family: family.trim(),
+                  genus: genus.trim(),
+                  species: fullName
+                }
+              };
               const uploadedUrl = await uploadPlantImageToSupabase(
                 item.file,
-                fullName,
+                targetPlantForFolder,
                 organ,
                 item.file.name || `${slug}-${organ}-${stamp}-${idx + 1}`
               );
@@ -482,6 +720,9 @@ export default function AddPlantPage() {
             if (finalUrl && !finalUrl.startsWith('blob:')) {
               if (canModify && Array.isArray(item.annotations) && item.annotations.length > 0) {
                 nextAnnotations[finalUrl] = item.annotations;
+              }
+              if (typeof item.title === 'string' && item.title.trim()) {
+                nextImageTitles[finalUrl] = item.title.trim();
               }
               return finalUrl;
             }
@@ -540,6 +781,7 @@ export default function AddPlantPage() {
         flower_images: uploadedFlower,
         fruit_images: uploadedFruit,
         annotations: nextAnnotations,
+        imageTitles: nextImageTitles,
         createdAt: existingPlant?.createdAt || new Date().toISOString(),
         updatedAt: new Date().toISOString()
       };
@@ -858,6 +1100,15 @@ export default function AddPlantPage() {
             </div>
 
             <div className="form-step-actions">
+              {isEditMode && (
+                <button
+                  type="submit"
+                  disabled={isSubmitting || isSavingLabels || !scientificName || !family || !genus}
+                  className="btn-publish-plant"
+                >
+                  <CheckCircle2 size={16} /> {isSubmitting ? 'Saving Changes...' : 'Save Changes'}
+                </button>
+              )}
               <button
                 type="button"
                 className="btn-step-next"
@@ -1024,6 +1275,15 @@ export default function AddPlantPage() {
               >
                 &lt; Back to Taxonomy
               </button>
+              {isEditMode && (
+                <button
+                  type="submit"
+                  disabled={isSubmitting || isSavingLabels || !scientificName || !family || !genus}
+                  className="btn-publish-plant"
+                >
+                  <CheckCircle2 size={16} /> {isSubmitting ? 'Saving Changes...' : 'Save Changes'}
+                </button>
+              )}
               <button
                 type="button"
                 className="btn-step-next"
@@ -1046,7 +1306,7 @@ export default function AddPlantPage() {
                 <h2 className="section-card-title">Specimen Organ Photos</h2>
                 <p className="section-card-subtitle">
                   {canModify
-                    ? 'Upload high-resolution specimen photos for each organ and select any photo to place morphological annotations.'
+                    ? 'Upload high-resolution specimen photos for each organ, drag or use arrows to swap photo positions, and select any photo to place morphological annotations.'
                     : 'Select specimen photos for each organ.'}
                 </p>
               </div>
@@ -1059,12 +1319,21 @@ export default function AddPlantPage() {
                   <div key={key} className="organ-dropzone-card">
                     <div className="dropzone-head">
                       <h3 className="dropzone-title">{title} ({list.length})</h3>
-                      <label className="btn-upload-photos">
-                        <Upload size={14} /> Add Photos
+                      <label className={`btn-upload-photos ${uploadingOrgan === key ? 'is-uploading' : ''}`}>
+                        {uploadingOrgan === key ? (
+                          <>
+                            <Sparkles size={14} className="spin-icon" /> Uploading...
+                          </>
+                        ) : (
+                          <>
+                            <Upload size={14} /> Add Photos
+                          </>
+                        )}
                         <input
                           type="file"
                           accept="image/*"
                           multiple
+                          disabled={uploadingOrgan !== null}
                           onChange={(e) => {
                             handlePhotoFilesSelected(key, e.target.files);
                             e.target.value = '';
@@ -1081,49 +1350,134 @@ export default function AddPlantPage() {
                           const isSelectedForAnnotation =
                             canModify && activeAnnotationPhotoId === item.id;
                           const pinCount = item.annotations?.length || 0;
+                          const canReorder =
+                            list.length > 1 && uploadingOrgan === null && deletingPhotoId === null;
+                          const isDraggingThis =
+                            draggedPhoto?.organ === key && draggedPhoto.index === i;
+                          const isDragOverThis =
+                            dragOverTarget?.organ === key &&
+                            dragOverTarget.index === i &&
+                            draggedPhoto?.index !== i;
                           return (
-                            <div
-                              key={item.id}
-                              className={`photo-thumb-wrap ${
-                                isSelectedForAnnotation ? 'is-annotating' : ''
-                              }`}
-                            >
-                              <img
-                                src={item.preview}
-                                alt={`${title} ${i + 1}`}
-                                className="photo-thumb"
-                              />
-                              <button
-                                type="button"
-                                onClick={() => handleRemovePhoto(key, item.id)}
-                                disabled={deletingPhotoId === item.id}
-                                className="btn-delete-thumb"
-                                title={deletingPhotoId === item.id ? 'Deleting photo...' : 'Delete photo from monograph & storage'}
+                            <div key={item.id} className="photo-preview-item">
+                              <div
+                                draggable={canReorder}
+                                onDragStart={(e) => {
+                                  if (!canReorder) return;
+                                  e.dataTransfer.effectAllowed = 'move';
+                                  e.dataTransfer.setData('text/plain', String(i));
+                                  setDraggedPhoto({ organ: key, index: i });
+                                }}
+                                onDragOver={(e) => {
+                                  if (!draggedPhoto || draggedPhoto.organ !== key || draggedPhoto.index === i) {
+                                    return;
+                                  }
+                                  e.preventDefault();
+                                  e.dataTransfer.dropEffect = 'move';
+                                  if (dragOverTarget?.organ !== key || dragOverTarget?.index !== i) {
+                                    setDragOverTarget({ organ: key, index: i });
+                                  }
+                                }}
+                                onDragLeave={() => {
+                                  if (dragOverTarget?.organ === key && dragOverTarget?.index === i) {
+                                    setDragOverTarget(null);
+                                  }
+                                }}
+                                onDrop={(e) => {
+                                  e.preventDefault();
+                                  if (draggedPhoto && draggedPhoto.organ === key && draggedPhoto.index !== i) {
+                                    handleSwapPhotos(key, draggedPhoto.index, i);
+                                  }
+                                  setDraggedPhoto(null);
+                                  setDragOverTarget(null);
+                                }}
+                                onDragEnd={() => {
+                                  setDraggedPhoto(null);
+                                  setDragOverTarget(null);
+                                }}
+                                className={`photo-thumb-wrap ${
+                                  isSelectedForAnnotation ? 'is-annotating' : ''
+                                } ${canReorder ? 'is-draggable' : ''} ${
+                                  isDraggingThis ? 'is-dragging' : ''
+                                } ${isDragOverThis ? 'is-drag-over' : ''}`}
+                                title={canReorder ? 'Drag onto another photo or use arrows to swap position' : undefined}
                               >
-                                {deletingPhotoId === item.id ? (
-                                  <Sparkles size={13} className="spin-icon" />
-                                ) : (
-                                  <X size={14} />
+                                <img
+                                  src={item.preview}
+                                  alt={item.title || `${title} ${i + 1}`}
+                                  draggable={false}
+                                  className="photo-thumb"
+                                />
+                                {list.length > 1 && (
+                                  <div className="photo-order-controls">
+                                    <span className="photo-order-badge">#{i + 1}</span>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleSwapPhotos(key, i, i - 1)}
+                                      disabled={i === 0 || !canReorder}
+                                      className="btn-swap-thumb"
+                                      title="Swap with previous photo"
+                                      aria-label={`Move ${title} photo ${i + 1} left`}
+                                    >
+                                      <ChevronLeft size={13} />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleSwapPhotos(key, i, i + 1)}
+                                      disabled={i === list.length - 1 || !canReorder}
+                                      className="btn-swap-thumb"
+                                      title="Swap with next photo"
+                                      aria-label={`Move ${title} photo ${i + 1} right`}
+                                    >
+                                      <ChevronRight size={13} />
+                                    </button>
+                                  </div>
                                 )}
-                              </button>
-                              {canModify && (
                                 <button
                                   type="button"
-                                  onClick={() =>
-                                    setActiveAnnotationPhotoId((prev) =>
-                                      prev === item.id ? null : item.id
-                                    )
-                                  }
-                                  className={`btn-annotate-thumb ${
-                                    isSelectedForAnnotation ? 'is-active' : ''
-                                  }`}
-                                  title="Annotate morphological features on this photo"
+                                  onClick={() => handleRemovePhoto(key, item.id)}
+                                  disabled={deletingPhotoId === item.id}
+                                  className="btn-delete-thumb"
+                                  title={deletingPhotoId === item.id ? 'Deleting photo...' : 'Delete photo from monograph & storage'}
                                 >
-                                  <MapPin size={13} />
-                                  <span>
-                                    {pinCount > 0 ? `${pinCount} pin${pinCount > 1 ? 's' : ''}` : 'Annotate'}
-                                  </span>
+                                  {deletingPhotoId === item.id ? (
+                                    <Sparkles size={13} className="spin-icon" />
+                                  ) : (
+                                    <X size={14} />
+                                  )}
                                 </button>
+                                {canModify && (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleOpenAnnotationEditor(item.id)}
+                                    className={`btn-annotate-thumb ${
+                                      isSelectedForAnnotation ? 'is-active' : ''
+                                    }`}
+                                    title="Annotate morphological features on this photo"
+                                  >
+                                    <MapPin size={13} />
+                                    <span>
+                                      {pinCount > 0 ? `${pinCount} pin${pinCount > 1 ? 's' : ''}` : 'Annotate'}
+                                    </span>
+                                  </button>
+                                )}
+                              </div>
+                              {canModify && (
+                                <input
+                                  type="text"
+                                  className="photo-title-input"
+                                  placeholder={`Title for ${title.replace(/\s*Photos$/i, '')} #${i + 1}...`}
+                                  value={item.title || ''}
+                                  onChange={(e) => handlePhotoTitleChange(key, item.id, e.target.value)}
+                                  onBlur={() => handlePhotoTitleCommit(key, item.id)}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                      e.preventDefault();
+                                      e.currentTarget.blur();
+                                    }
+                                  }}
+                                  aria-label={`Title for ${title} ${i + 1}`}
+                                />
                               )}
                             </div>
                           );
@@ -1141,6 +1495,22 @@ export default function AddPlantPage() {
                 imageUrl={selectedAnnotationPhoto.preview}
                 initial={selectedAnnotationPhoto.annotations}
                 organLabel={selectedAnnotationPhoto.organTitle}
+                imageTitle={selectedAnnotationPhoto.title || ''}
+                onTitleChange={(nextTitle) =>
+                  handlePhotoTitleChange(
+                    selectedAnnotationPhoto.organ,
+                    selectedAnnotationPhoto.id,
+                    nextTitle
+                  )
+                }
+                onTitleCommit={() =>
+                  handlePhotoTitleCommit(
+                    selectedAnnotationPhoto.organ,
+                    selectedAnnotationPhoto.id
+                  )
+                }
+                saveStatus={annotationSaveStatus}
+                saveError={annotationSaveError}
                 onChange={(nextPins) =>
                   handlePhotoAnnotationsChange(
                     selectedAnnotationPhoto.organ,
@@ -1148,7 +1518,7 @@ export default function AddPlantPage() {
                     nextPins
                   )
                 }
-                onClose={() => setActiveAnnotationPhotoId(null)}
+                onClose={handleCloseAnnotationEditor}
               />
             )}
 
@@ -1160,6 +1530,15 @@ export default function AddPlantPage() {
               >
                 &lt; Back to Morphology
               </button>
+              {isEditMode && (
+                <button
+                  type="submit"
+                  disabled={isSubmitting || isSavingLabels || !scientificName || !family || !genus}
+                  className="btn-publish-plant"
+                >
+                  <CheckCircle2 size={16} /> {isSubmitting ? 'Saving Changes...' : isSavingLabels ? 'Saving Labels...' : 'Save Changes'}
+                </button>
+              )}
               <button
                 type="button"
                 className="btn-step-next"

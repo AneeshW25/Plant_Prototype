@@ -28,7 +28,12 @@ export default function AnnotationEditor({
   onSave,
   onClose,
   organLabel = 'Specimen',
-  disabled = false
+  imageTitle,
+  onTitleChange,
+  onTitleCommit,
+  disabled = false,
+  saveStatus = 'idle',
+  saveError = ''
 }) {
   const [pins, setPins] = useState(() => (Array.isArray(initial) ? initial : []));
   const [draft, setDraft] = useState(null);
@@ -273,7 +278,7 @@ export default function AnnotationEditor({
     setEditingPinId(null);
   };
 
-  const handleDone = () => {
+  const handleDone = async () => {
     if (draft?.label?.trim()) {
       const cleanLabel = draft.label.trim();
       const entry = {
@@ -292,8 +297,11 @@ export default function AnnotationEditor({
       setDraft(null);
       setEditingPinId(null);
     }
+    if (typeof onTitleCommit === 'function') {
+      onTitleCommit();
+    }
     if (typeof onClose === 'function') {
-      onClose();
+      await onClose();
     }
   };
 
@@ -324,17 +332,25 @@ export default function AnnotationEditor({
 
           {typeof onClose === 'function' && (
             <div className="annotation-editor-header-actions">
+              {saveStatus === 'saving' && (
+                <span className="annotation-save-status is-saving">Saving to database...</span>
+              )}
+              {saveStatus === 'saved' && (
+                <span className="annotation-save-status is-saved">Saved to database</span>
+              )}
               <button
                 type="button"
                 className="btn-annotation-done"
                 onClick={handleDone}
+                disabled={saveStatus === 'saving'}
               >
-                <Check size={15} /> Done
+                <Check size={15} /> {saveStatus === 'saving' ? 'Saving...' : 'Done'}
               </button>
               <button
                 type="button"
                 className="btn-annotation-close"
                 onClick={onClose}
+                disabled={saveStatus === 'saving'}
                 title="Close Fullscreen Annotator (Esc)"
                 aria-label="Close Fullscreen Annotator"
               >
@@ -343,6 +359,12 @@ export default function AnnotationEditor({
             </div>
           )}
         </div>
+
+        {saveError && (
+          <div className="annotation-save-error-banner" role="alert">
+            {saveError}
+          </div>
+        )}
 
       <div className="annotation-editor-workspace">
         <div className="annotation-editor-stage" ref={stageRef}>
@@ -408,6 +430,27 @@ export default function AnnotationEditor({
         </div>
 
         <div className="annotation-editor-sidebar">
+          {typeof onTitleChange === 'function' && (
+            <div className="annotation-pin-form">
+              <div className="annotation-pin-field">
+                <label htmlFor="annotation-photo-title-input">Photo Title</label>
+                <input
+                  id="annotation-photo-title-input"
+                  type="text"
+                  value={imageTitle || ''}
+                  onChange={(e) => onTitleChange(e.target.value)}
+                  onBlur={() => typeof onTitleCommit === 'function' && onTitleCommit()}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      e.currentTarget.blur();
+                    }
+                  }}
+                  placeholder={`e.g. ${organLabel} closeup...`}
+                />
+              </div>
+            </div>
+          )}
           {draft ? (
             <div className="annotation-pin-form">
               <div className="annotation-pin-form-head">

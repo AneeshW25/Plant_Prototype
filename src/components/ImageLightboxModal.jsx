@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCcw, Leaf } from 'lucide-react';
-import { handleImageError, getImageAnnotations } from '../services/plantService';
+import { handleImageError, getImageAnnotations, getImageTitle } from '../services/plantService';
 import { getNextDoubleClickZoom } from '../utils/imageRect';
 import AnnotatedImage from './AnnotatedImage';
 
-export default function ImageLightboxModal({ isOpen, onClose, images = [], initialImage = null, plantName = '', annotations = {} }) {
+export default function ImageLightboxModal({ isOpen, onClose, images = [], initialImage = null, plantName = '', annotations = {}, imageTitles = {} }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
@@ -36,6 +36,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
   if (!isOpen || images.length === 0) return null;
 
   const currentImage = images[currentIndex] || images[0];
+  const currentImageTitle = currentImage?.title || getImageTitle(imageTitles, currentImage?.url);
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
@@ -113,7 +114,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
           <Leaf size={20} color="var(--accent-teal)" />
           <div>
             <h3 style={{ margin: 0, fontSize: '1.1rem', fontFamily: 'var(--font-heading)' }}>
-              {plantName} — Morphological Specimen
+              {plantName}{currentImageTitle ? ` — ${currentImageTitle}` : ' — Morphological Specimen'}
             </h3>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
               Organ: <strong style={{ color: 'var(--accent-teal)', textTransform: 'capitalize' }}>{currentImage.organ || 'Specimen'}</strong> ({currentIndex + 1} of {images.length})
@@ -299,7 +300,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
         >
           <AnnotatedImage
             src={currentImage.url}
-            alt={currentImage.name || `${plantName} ${currentImage.organ}`}
+            alt={currentImageTitle || currentImage.name || `${plantName} ${currentImage.organ}`}
             annotations={getImageAnnotations(annotations, currentImage.url)}
             objectFit="contain"
             onError={handleImageError}

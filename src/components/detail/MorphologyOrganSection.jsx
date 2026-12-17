@@ -1,6 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Info, Search, X, Leaf, Maximize2, ChevronLeft, ChevronRight, ChevronDown, Tag } from 'lucide-react';
-import { handleImageError, getImageAnnotations } from '../../services/plantService';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { Info, Search, X, Leaf, Maximize2, ChevronLeft, ChevronRight, ChevronDown, Tag, Camera } from 'lucide-react';
+import { handleImageError, getImageAnnotations, getImageTitle } from '../../services/plantService';
+import { buildSubOrganPhotoPlan, matchImagesForTraitRow, sortSubOrgansByCategory } from '../../utils/organPhotoMatcher';
 import GlossaryTooltip from './GlossaryTooltip';
 import AnnotatedImage from '../AnnotatedImage';
 
@@ -26,16 +27,24 @@ function computeStackedPhotoCount(totalImages, traitsHeight, isDesktop) {
   return Math.min(totalImages, Math.max(1, fitCount));
 }
 
-function OrganContentBlock({
+function AlignedPhotoTraitsRow({
   cat,
-  catTraits,
-  catImages,
-  plant,
+  subOrgans,
+  rowImages,
+  badgeLabel,
+  emptyTitle,
+  emptyDesc,
+  selectionKey,
   selectedIdx,
   onSelectPhoto,
   onPrevPhoto,
   onNextPhoto,
-  handleOpenLightbox
+  plant,
+  handleOpenLightbox,
+  showSubOrganHeader = false,
+  showInlineThumbStrip = false,
+  showBottomThumbStrip = false,
+  isCompactEmpty = false
 }) {
   const traitsColRef = useRef(null);
   const [traitsHeight, setTraitsHeight] = useState(0);
@@ -51,6 +60,10 @@ function OrganContentBlock({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const subOrgansSignature = subOrgans
+    .map((s) => `${s.organ}:${s.pairs?.length || 0}`)
+    .join('|');
+
   useEffect(() => {
     const el = traitsColRef.current;
     if (!el) return;
@@ -64,101 +77,146 @@ function OrganContentBlock({
     const observer = new ResizeObserver(updateHeight);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [catTraits]);
+  }, [subOrgansSignature]);
 
-  const stackCount = computeStackedPhotoCount(catImages.length, traitsHeight, isDesktop);
-  const shouldStretchLeft = isDesktop && traitsHeight >= 260;
+  const safeIdx = rowImages.length > 0 ? Math.min(selectedIdx, rowImages.length - 1) : 0;
+  const hasInlineThumbs = showInlineThumbStrip && rowImages.length > 1;
+  const effectiveHeightForStack = hasInlineThumbs ? Math.max(0, traitsHeight - 62) : traitsHeight;
+  const stackCount = computeStackedPhotoCount(rowImages.length, effectiveHeightForStack, isDesktop);
+  const shouldStretchLeft = isDesktop && traitsHeight >= (hasInlineThumbs ? 320 : 260);
 
   const stackedPhotos = Array.from({ length: stackCount }, (_, offset) => {
-    const imgIdx = (selectedIdx + offset) % catImages.length;
-    return { img: catImages[imgIdx], idx: imgIdx, isPrimary: offset === 0 };
+    const imgIdx = (safeIdx + offset) % rowImages.length;
+    return { img: rowImages[imgIdx], idx: imgIdx, isPrimary: offset === 0 };
   });
+
+  const handleTraitRowClick = (e, matchedImgs) => {
+    if (!matchedImgs || matchedImgs.length === 0 || rowImages.length <= 1) return;
+    if (e.target.closest('.glossary-hover-word')) return;
+
+    const matchedIndices = matchedImgs
+      .map((m) => rowImages.findIndex((ri) => ri.url === m.url))
+      .filter((idx) => idx !== -1);
+    if (matchedIndices.length === 0) return;
+
+    const currentPos = matchedIndices.indexOf(safeIdx);
+    const nextIdx =
+      currentPos !== -1
+        ? matchedIndices[(currentPos + 1) % matchedIndices.length]
+        : matchedIndices[0];
+    onSelectPhoto(selectionKey, nextIdx);
+  };
 
   return (
     <>
-
-      {/* Side-by-Side Grid: Stacked Photos (Left, up to description height) | Characteristics Table (Right) */}
       <div className="organ-side-by-side-grid">
-        {/* Left Column: Specimen Photos */}
+        {/* Left Column: Specimen Photos aligned to this characteristic block */}
         <div
           className="organ-photos-col"
           style={shouldStretchLeft ? { height: `${traitsHeight}px`, maxHeight: `${traitsHeight}px` } : undefined}
         >
           {stackedPhotos.length > 0 ? (
-            <div className={`organ-active-photo-box ${shouldStretchLeft ? 'stretch-to-traits' : ''}`}>
-              {stackedPhotos.map(({ img, idx, isPrimary }) => {
-                const imgAnnotations = getImageAnnotations(plant?.annotations, img.url);
-                const hasPins = Array.isArray(imgAnnotations) && imgAnnotations.length > 0;
-                return (
-                <div
-                  key={`${idx}-${isPrimary ? 'primary' : 'stack'}`}
-                  className={`organ-main-photo-card ${shouldStretchLeft ? 'fill-height' : ''} ${hasPins ? 'has-annotations' : ''}`}
-                  onClick={() => handleOpenLightbox && handleOpenLightbox(img)}
-                  title={`Click to view full screen ${cat.title} photo`}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`Open fullscreen view of ${cat.title} photo ${idx + 1}`}
-                >
-                  <AnnotatedImage
-                    src={img.url}
-                    alt={`${plant.name} - ${cat.title} #${idx + 1}`}
-                    annotations={imgAnnotations}
-                    objectFit="contain"
-                    style={{ width: '100%', height: '100%' }}
-                    imgStyle={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
-                    onError={handleImageError}
-                  />
+            <>
+              <div className={`organ-active-photo-box ${shouldStretchLeft ? 'stretch-to-traits' : ''}`}>
+                {stackedPhotos.map(({ img, idx, isPrimary }) => {
+                  const imgAnnotations = getImageAnnotations(plant?.annotations, img.url);
+                  const imgTitle = img.title || getImageTitle(plant, img.url);
+                  const hasPins = Array.isArray(imgAnnotations) && imgAnnotations.length > 0;
+                  return (
+                    <div
+                      key={`${idx}-${isPrimary ? 'primary' : 'stack'}`}
+                      className={`organ-main-photo-card ${shouldStretchLeft ? 'fill-height' : ''} ${hasPins ? 'has-annotations' : ''}`}
+                      onClick={() => handleOpenLightbox && handleOpenLightbox(img)}
+                      title={imgTitle ? `${imgTitle} — Click to view full screen` : `Click to view full screen ${badgeLabel} photo`}
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`Open fullscreen view of ${imgTitle || `${badgeLabel} photo ${idx + 1}`}`}
+                    >
+                      <AnnotatedImage
+                        src={img.url}
+                        alt={imgTitle || `${plant.name} - ${badgeLabel} #${idx + 1}`}
+                        annotations={imgAnnotations}
+                        objectFit="contain"
+                        style={{ width: '100%', height: '100%' }}
+                        imgStyle={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+                        onError={handleImageError}
+                      />
 
-                  {/* Image Overlays */}
-                  <div className="image-organ-badge" style={{ borderColor: cat.color }}>
-                    <span>{cat.title}</span>
-                  </div>
+                      {/* Image Overlays */}
+                      <div className="image-organ-badge" style={{ borderColor: cat.color }}>
+                        <span>{imgTitle || badgeLabel}</span>
+                      </div>
 
-                  {catImages.length > 1 && (
-                    <div className="image-counter-badge">
-                      {idx + 1} / {catImages.length}
+                      {rowImages.length > 1 && (
+                        <div className="image-counter-badge">
+                          {idx + 1} / {rowImages.length}
+                        </div>
+                      )}
+
+                      <div className="image-zoom-overlay">
+                        <Maximize2 size={18} />
+                        <span>View Fullscreen</span>
+                      </div>
+
+                      {/* Arrow Nav overlay on primary photo when multiple photos exist */}
+                      {isPrimary && rowImages.length > 1 && (
+                        <>
+                          <button
+                            className="photo-nav-arrow prev"
+                            onClick={(e) => onPrevPhoto(e, selectionKey, rowImages.length)}
+                            title="Previous photo"
+                            aria-label="Previous photo"
+                          >
+                            <ChevronLeft size={18} />
+                          </button>
+                          <button
+                            className="photo-nav-arrow next"
+                            onClick={(e) => onNextPhoto(e, selectionKey, rowImages.length)}
+                            title="Next photo"
+                            aria-label="Next photo"
+                          >
+                            <ChevronRight size={18} />
+                          </button>
+                        </>
+                      )}
                     </div>
-                  )}
+                  );
+                })}
+              </div>
 
-                  <div className="image-zoom-overlay">
-                    <Maximize2 size={18} />
-                    <span>View Fullscreen</span>
-                  </div>
-
-                  {/* Arrow Nav overlay on primary photo when multiple photos exist */}
-                  {isPrimary && catImages.length > 1 && (
-                    <>
+              {hasInlineThumbs && (
+                <div className="organ-row-thumb-strip" role="group" aria-label={`${badgeLabel} thumbnails`}>
+                  {rowImages.map((img, idx) => {
+                    const thumbTitle = img.title || getImageTitle(plant, img.url);
+                    return (
                       <button
-                        className="photo-nav-arrow prev"
-                        onClick={(e) => onPrevPhoto(e, cat.key, catImages.length)}
-                        title="Previous photo"
-                        aria-label="Previous photo"
+                        key={img.url || idx}
+                        type="button"
+                        className={`organ-row-thumb-btn ${idx === safeIdx ? 'active' : ''}`}
+                        onClick={() => onSelectPhoto(selectionKey, idx)}
+                        title={thumbTitle || `View ${badgeLabel} photo ${idx + 1}`}
+                        aria-label={thumbTitle || `View ${badgeLabel} photo ${idx + 1}`}
                       >
-                        <ChevronLeft size={18} />
+                        <img
+                          src={img.url}
+                          alt={thumbTitle || `${plant.name} ${badgeLabel} #${idx + 1}`}
+                          loading="lazy"
+                          onError={handleImageError}
+                        />
                       </button>
-                      <button
-                        className="photo-nav-arrow next"
-                        onClick={(e) => onNextPhoto(e, cat.key, catImages.length)}
-                        title="Next photo"
-                        aria-label="Next photo"
-                      >
-                        <ChevronRight size={18} />
-                      </button>
-                    </>
-                  )}
+                    );
+                  })}
                 </div>
-                );
-              })}
-            </div>
+              )}
+            </>
           ) : (
-            /* Empty State when no photos exist for this organ */
-            <div className="organ-no-photos">
+            <div className={`organ-no-photos ${isCompactEmpty ? 'is-compact' : ''}`}>
               <div className="organ-no-photos-icon">
-                <Leaf size={32} color="var(--accent-teal)" />
+                <Leaf size={isCompactEmpty ? 24 : 32} color="var(--accent-teal)" />
               </div>
               <div className="organ-no-photos-text">
-                <h5>No {cat.title} Photo</h5>
-                <p>Herbarium or field specimen photo not yet cataloged for this organ.</p>
+                <h5>{emptyTitle}</h5>
+                <p>{emptyDesc}</p>
               </div>
             </div>
           )}
@@ -166,30 +224,56 @@ function OrganContentBlock({
 
         {/* Right Column: Morphological Characteristics Table */}
         <div ref={traitsColRef} className="organ-traits-col">
-          {catTraits.length > 0 ? (
-            catTraits.map(({ organ, pairs }) => (
+          {subOrgans.length > 0 ? (
+            subOrgans.map(({ organ, pairs }) => (
               <div key={organ} className="trait-table-wrapper">
-                {catTraits.length > 1 && (
-                  <h4 className="sub-organ-title">
-                    <Tag size={13} color="var(--accent-teal)" />
-                    <span>{organ}</span>
-                  </h4>
+                {showSubOrganHeader && (
+                  <div className="sub-organ-title-row">
+                    <h4 className="sub-organ-title">
+                      <Tag size={13} color="var(--accent-teal)" />
+                      <span>{organ}</span>
+                    </h4>
+                    {rowImages.length > 0 && (
+                      <span className="sub-organ-photo-count">
+                        <Camera size={11} />
+                        <span>{rowImages.length} {rowImages.length === 1 ? 'photo' : 'photos'}</span>
+                      </span>
+                    )}
+                  </div>
                 )}
                 <table className="traits-table">
                   <tbody>
-                    {pairs.map(([char, val], i) => (
-                      <tr key={char} className={i % 2 === 0 ? 'even-row' : 'odd-row'}>
-                        <td className="trait-key-cell">{char}</td>
-                        <td className="trait-val-cell">
-                          <GlossaryTooltip
-                            text={val}
-                            organKey={cat.key}
-                            traitName={char}
-                            subOrgan={organ}
-                          />
-                        </td>
-                      </tr>
-                    ))}
+                    {pairs.map(([char, val], i) => {
+                      const matchedImgs = rowImages.length > 1
+                        ? matchImagesForTraitRow(char, val, rowImages, plant)
+                        : [];
+                      const isRowClickable = matchedImgs.length > 0 && rowImages.length > 1;
+                      const rowClasses = [
+                        i % 2 === 0 ? 'even-row' : 'odd-row',
+                        isRowClickable ? 'is-photo-clickable' : ''
+                      ]
+                        .filter(Boolean)
+                        .join(' ');
+
+                      return (
+                        <tr
+                          key={char}
+                          className={rowClasses}
+                          onClick={isRowClickable ? (e) => handleTraitRowClick(e, matchedImgs) : undefined}
+                          title={isRowClickable ? 'Click to align left photo with this characteristic' : undefined}
+                        >
+                          <td className="trait-key-cell">{char}</td>
+                          <td className="trait-val-cell">
+                            <GlossaryTooltip
+                              text={val}
+                              organKey={cat.key}
+                              traitName={char}
+                              subOrgan={organ}
+                            />
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -202,30 +286,33 @@ function OrganContentBlock({
         </div>
       </div>
 
-      {/* Thumbnail Strip List underneath the photo & description section */}
-      {catImages.length > 1 && (
+      {/* Thumbnail Strip List underneath when showing a single/unified photo group */}
+      {showBottomThumbStrip && rowImages.length > 1 && (
         <div className="organ-thumb-strip-container organ-thumb-strip-below">
           <div className="thumb-strip-header">
             <span>Select photo to view:</span>
-            <span className="thumb-strip-counter">({selectedIdx + 1} of {catImages.length})</span>
+            <span className="thumb-strip-counter">({safeIdx + 1} of {rowImages.length})</span>
           </div>
           <div className="organ-thumb-strip">
-            {catImages.map((img, idx) => (
-              <button
-                key={idx}
-                className={`organ-thumb-btn ${idx === selectedIdx ? 'active' : ''}`}
-                onClick={() => onSelectPhoto(cat.key, idx)}
-                title={`Switch to photo #${idx + 1}`}
-                aria-label={`View photo ${idx + 1}`}
-              >
-                <img
-                  src={img.url}
-                  alt={`${plant.name} thumbnail #${idx + 1}`}
-                  loading="lazy"
-                  onError={handleImageError}
-                />
-              </button>
-            ))}
+            {rowImages.map((img, idx) => {
+              const thumbTitle = img.title || getImageTitle(plant, img.url);
+              return (
+                <button
+                  key={img.url || idx}
+                  className={`organ-thumb-btn ${idx === safeIdx ? 'active' : ''}`}
+                  onClick={() => onSelectPhoto(selectionKey, idx)}
+                  title={thumbTitle || `Switch to photo #${idx + 1}`}
+                  aria-label={thumbTitle || `View photo ${idx + 1}`}
+                >
+                  <img
+                    src={img.url}
+                    alt={thumbTitle || `${plant.name} thumbnail #${idx + 1}`}
+                    loading="lazy"
+                    onError={handleImageError}
+                  />
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
@@ -233,12 +320,140 @@ function OrganContentBlock({
   );
 }
 
+function OrganContentBlock({
+  cat,
+  catTraits,
+  catImages,
+  allSpecimenImages,
+  plant,
+  selectedPhotoMap,
+  onSelectPhoto,
+  onPrevPhoto,
+  onNextPhoto,
+  handleOpenLightbox
+}) {
+  const plan = useMemo(
+    () =>
+      buildSubOrganPhotoPlan({
+        catKey: cat.key,
+        catTraits,
+        catImages,
+        allSpecimenImages,
+        plant
+      }),
+    [cat.key, catTraits, catImages, allSpecimenImages, plant]
+  );
+
+  // Aligned per-sub-organ rows (e.g. Inflorescence, Flower, Calyx, Corolla, Disk, Androecium, Gynoecium)
+  if (plan.useAlignedSubOrganRows && plan.subOrganRows.length > 0) {
+    const isMultiSubOrgan = plan.subOrganRows.length > 1;
+
+    return (
+      <>
+        <div className="organ-suborgan-rows">
+          {plan.subOrganRows.map((row, rIdx) => {
+            const selectionKey = isMultiSubOrgan ? `${cat.key}::${row.organ}` : cat.key;
+            const selectedIdx = selectedPhotoMap[selectionKey] || 0;
+
+            return (
+              <div
+                key={row.organ}
+                className={`organ-suborgan-row ${rIdx > 0 ? 'has-divider' : ''}`}
+              >
+                <AlignedPhotoTraitsRow
+                  cat={cat}
+                  subOrgans={[{ organ: row.organ, pairs: row.pairs }]}
+                  rowImages={row.images}
+                  badgeLabel={isMultiSubOrgan ? row.organ : cat.title}
+                  emptyTitle={isMultiSubOrgan ? `No ${row.organ} Photo` : `No ${cat.title} Photo`}
+                  emptyDesc={
+                    isMultiSubOrgan
+                      ? `No specimen photo specifically matched to ${row.organ} yet.`
+                      : 'Herbarium or field specimen photo not yet cataloged for this organ.'
+                  }
+                  selectionKey={selectionKey}
+                  selectedIdx={selectedIdx}
+                  onSelectPhoto={onSelectPhoto}
+                  onPrevPhoto={onPrevPhoto}
+                  onNextPhoto={onNextPhoto}
+                  plant={plant}
+                  handleOpenLightbox={handleOpenLightbox}
+                  showSubOrganHeader={isMultiSubOrgan}
+                  showInlineThumbStrip={isMultiSubOrgan}
+                  showBottomThumbStrip={!isMultiSubOrgan}
+                  isCompactEmpty={isMultiSubOrgan}
+                />
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Keep any untagged/extra category photos accessible at the bottom */}
+        {plan.unmatchedCatImages.length > 0 && (
+          <div className="organ-thumb-strip-container organ-thumb-strip-below">
+            <div className="thumb-strip-header">
+              <span>Additional {cat.title} Specimen Photos:</span>
+              <span className="thumb-strip-counter">({plan.unmatchedCatImages.length})</span>
+            </div>
+            <div className="organ-thumb-strip">
+              {plan.unmatchedCatImages.map((img, idx) => {
+                const thumbTitle = img.title || getImageTitle(plant, img.url);
+                return (
+                  <button
+                    key={img.url || idx}
+                    type="button"
+                    className="organ-thumb-btn"
+                    onClick={() => handleOpenLightbox && handleOpenLightbox(img)}
+                    title={thumbTitle ? `${thumbTitle} — Click to view fullscreen` : `View ${cat.title} photo`}
+                    aria-label={thumbTitle || `View additional ${cat.title} photo ${idx + 1}`}
+                  >
+                    <img
+                      src={img.url}
+                      alt={thumbTitle || `${plant.name} ${cat.title} #${idx + 1}`}
+                      loading="lazy"
+                      onError={handleImageError}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </>
+    );
+  }
+
+  // Unified fallback (e.g. plant has no Fig citations, photo titles, or pins matching sub-organs yet)
+  return (
+    <AlignedPhotoTraitsRow
+      cat={cat}
+      subOrgans={catTraits}
+      rowImages={catImages}
+      badgeLabel={cat.title}
+      emptyTitle={`No ${cat.title} Photo`}
+      emptyDesc="Herbarium or field specimen photo not yet cataloged for this organ."
+      selectionKey={cat.key}
+      selectedIdx={selectedPhotoMap[cat.key] || 0}
+      onSelectPhoto={onSelectPhoto}
+      onPrevPhoto={onPrevPhoto}
+      onNextPhoto={onNextPhoto}
+      plant={plant}
+      handleOpenLightbox={handleOpenLightbox}
+      showSubOrganHeader={catTraits.length > 1}
+      showInlineThumbStrip={false}
+      showBottomThumbStrip={true}
+      isCompactEmpty={false}
+    />
+  );
+}
+
 function OrganSectionCard({
   cat,
   catTraits,
   catImages,
+  allSpecimenImages,
   plant,
-  selectedIdx,
+  selectedPhotoMap,
   onSelectPhoto,
   onPrevPhoto,
   onNextPhoto,
@@ -275,8 +490,9 @@ function OrganSectionCard({
         cat={cat}
         catTraits={catTraits}
         catImages={catImages}
+        allSpecimenImages={allSpecimenImages}
         plant={plant}
-        selectedIdx={selectedIdx}
+        selectedPhotoMap={selectedPhotoMap}
         onSelectPhoto={onSelectPhoto}
         onPrevPhoto={onPrevPhoto}
         onNextPhoto={onNextPhoto}
@@ -556,9 +772,11 @@ export default function MorphologyOrganSection({
 
                   <div className="organ-all-unified-body">
                     {visibleCategories.map((cat, cIdx) => {
-                      const catTraits = validOrgans.filter(o => getOrganCategory(o.organ) === cat.key);
+                      const catTraits = sortSubOrgansByCategory(
+                        cat.key,
+                        validOrgans.filter(o => getOrganCategory(o.organ) === cat.key)
+                      );
                       const catImages = allSpecimenImages.filter(img => getOrganCategory(img.organ) === cat.key);
-                      const selectedIdx = Math.min(selectedPhotoMap[cat.key] || 0, Math.max(0, catImages.length - 1));
 
                       return (
                         <div
@@ -576,8 +794,9 @@ export default function MorphologyOrganSection({
                             cat={cat}
                             catTraits={catTraits}
                             catImages={catImages}
+                            allSpecimenImages={allSpecimenImages}
                             plant={plant}
-                            selectedIdx={selectedIdx}
+                            selectedPhotoMap={selectedPhotoMap}
                             onSelectPhoto={handleSelectPhoto}
                             onPrevPhoto={handlePrevPhoto}
                             onNextPhoto={handleNextPhoto}
@@ -597,9 +816,11 @@ export default function MorphologyOrganSection({
                 {visibleCategories
                   .filter(cat => cat.key === selectedOrganKey)
                   .map(cat => {
-                    const catTraits = validOrgans.filter(o => getOrganCategory(o.organ) === cat.key);
+                    const catTraits = sortSubOrgansByCategory(
+                      cat.key,
+                      validOrgans.filter(o => getOrganCategory(o.organ) === cat.key)
+                    );
                     const catImages = allSpecimenImages.filter(img => getOrganCategory(img.organ) === cat.key);
-                    const selectedIdx = Math.min(selectedPhotoMap[cat.key] || 0, Math.max(0, catImages.length - 1));
 
                     return (
                       <OrganSectionCard
@@ -607,8 +828,9 @@ export default function MorphologyOrganSection({
                         cat={cat}
                         catTraits={catTraits}
                         catImages={catImages}
+                        allSpecimenImages={allSpecimenImages}
                         plant={plant}
-                        selectedIdx={selectedIdx}
+                        selectedPhotoMap={selectedPhotoMap}
                         onSelectPhoto={handleSelectPhoto}
                         onPrevPhoto={handlePrevPhoto}
                         onNextPhoto={handleNextPhoto}

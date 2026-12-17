@@ -131,49 +131,120 @@ function mergeAnnotationMaps(primaryMap, fallbackMap) {
   return { ...fallback, ...primary };
 }
 
-export function getImageAnnotations(annotationsMap, imageUrl) {
-  if (!annotationsMap || typeof annotationsMap !== 'object' || !imageUrl) return [];
-  if (Array.isArray(annotationsMap[imageUrl])) {
-    return annotationsMap[imageUrl];
-  }
-  const cleanTarget = String(imageUrl).trim();
-  let decodedTarget = cleanTarget;
+function decodeUrlSafe(rawUrl) {
+  const clean = String(rawUrl || '').trim();
   try {
-    decodedTarget = decodeURIComponent(cleanTarget);
+    return decodeURIComponent(clean);
   } catch {
-    decodedTarget = cleanTarget;
+    return clean;
   }
-  for (const [key, pins] of Object.entries(annotationsMap)) {
-    if (!Array.isArray(pins)) continue;
-    let decodedKey = key;
-    try {
-      decodedKey = decodeURIComponent(key);
-    } catch {
-      decodedKey = key;
-    }
-    if (key.trim() === cleanTarget || decodedKey === decodedTarget) {
-      return pins;
-    }
-  }
-  return [];
 }
 
-function pruneAnnotationsToImages(annotationsMap, organImagesMap) {
-  const parsed = parseAnnotationsMap(annotationsMap);
+function findUrlEntryValue(mapObj, imageUrl) {
+  if (!mapObj || typeof mapObj !== 'object' || !imageUrl) return undefined;
+  if (Object.prototype.hasOwnProperty.call(mapObj, imageUrl)) {
+    return mapObj[imageUrl];
+  }
+  const cleanTarget = String(imageUrl).trim();
+  const decodedTarget = decodeUrlSafe(cleanTarget);
+  for (const [key, val] of Object.entries(mapObj)) {
+    if (key.trim() === cleanTarget || decodeUrlSafe(key.trim()) === decodedTarget) {
+      return val;
+    }
+  }
+  return undefined;
+}
+
+function buildActiveUrlMatchers(organImagesMap) {
   const activeUrls = new Set();
+  const decodedActiveUrls = new Set();
   if (organImagesMap && typeof organImagesMap === 'object') {
     for (const val of Object.values(organImagesMap)) {
       for (const url of parseImageArrayField(val)) {
         if (url && !url.startsWith('blob:')) {
           activeUrls.add(url);
+          decodedActiveUrls.add(decodeUrlSafe(url));
         }
       }
     }
   }
+  return { activeUrls, decodedActiveUrls };
+}
+
+function parseImageTitlesMap(rawValue) {
+  let parsed = rawValue;
+  if (typeof rawValue === 'string') {
+    try {
+      parsed = JSON.parse(rawValue);
+    } catch {
+      return {};
+    }
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return {};
+  }
+  const source =
+    parsed.__titles && typeof parsed.__titles === 'object' && !Array.isArray(parsed.__titles)
+      ? parsed.__titles
+      : parsed;
+
+  const normalized = {};
+  for (const [urlKey, rawTitle] of Object.entries(source)) {
+    const cleanUrl = typeof urlKey === 'string' ? urlKey.trim() : '';
+    if (!cleanUrl || cleanUrl === '__titles' || cleanUrl.startsWith('blob:') || typeof rawTitle !== 'string') {
+      continue;
+    }
+    const cleanTitle = rawTitle.trim();
+    if (cleanTitle) {
+      normalized[cleanUrl] = cleanTitle;
+    }
+  }
+  return normalized;
+}
+
+function mergeImageTitleMaps(primaryMap, fallbackMap) {
+  const primary = parseImageTitlesMap(primaryMap);
+  const fallback = parseImageTitlesMap(fallbackMap);
+  return { ...fallback, ...primary };
+}
+
+export function getImageTitle(plantOrTitlesMap, imageUrl) {
+  if (!plantOrTitlesMap || typeof plantOrTitlesMap !== 'object' || !imageUrl) return '';
+  const titlesMap =
+    plantOrTitlesMap.imageTitles && typeof plantOrTitlesMap.imageTitles === 'object'
+      ? plantOrTitlesMap.imageTitles
+      : plantOrTitlesMap.annotations?.__titles && typeof plantOrTitlesMap.annotations.__titles === 'object'
+        ? plantOrTitlesMap.annotations.__titles
+        : plantOrTitlesMap;
+
+  const val = findUrlEntryValue(titlesMap, imageUrl);
+  return typeof val === 'string' ? val.trim() : '';
+}
+
+function pruneImageTitlesToImages(titlesMap, organImagesMap) {
+  const parsed = parseImageTitlesMap(titlesMap);
+  const { activeUrls, decodedActiveUrls } = buildActiveUrlMatchers(organImagesMap);
+  const pruned = {};
+  for (const [url, title] of Object.entries(parsed)) {
+    if ((activeUrls.has(url) || decodedActiveUrls.has(decodeUrlSafe(url))) && title) {
+      pruned[url] = title;
+    }
+  }
+  return pruned;
+}
+
+export function getImageAnnotations(annotationsMap, imageUrl) {
+  const val = findUrlEntryValue(annotationsMap, imageUrl);
+  return Array.isArray(val) ? val : [];
+}
+
+function pruneAnnotationsToImages(annotationsMap, organImagesMap) {
+  const parsed = parseAnnotationsMap(annotationsMap);
+  const { activeUrls, decodedActiveUrls } = buildActiveUrlMatchers(organImagesMap);
 
   const pruned = {};
   for (const [url, pins] of Object.entries(parsed)) {
-    if (activeUrls.has(url) && Array.isArray(pins) && pins.length > 0) {
+    if ((activeUrls.has(url) || decodedActiveUrls.has(decodeUrlSafe(url))) && Array.isArray(pins) && pins.length > 0) {
       pruned[url] = pins;
     }
   }
@@ -191,6 +262,14 @@ function mapDbRecordToPlant(row) {
     flower: parseImageArrayField(row.flower_images ?? parsedImages?.flower),
     fruit: parseImageArrayField(row.fruit_images ?? parsedImages?.fruit)
   };
+  let rawAnnotations = row.annotations;
+  if (typeof rawAnnotations === 'string') {
+    try {
+      rawAnnotations = JSON.parse(rawAnnotations);
+    } catch {
+      rawAnnotations = {};
+    }
+  }
 
   return {
     id: row.id,
@@ -211,7 +290,8 @@ function mapDbRecordToPlant(row) {
     synonyms: typeof row.synonyms === 'string' ? JSON.parse(row.synonyms) : (row.synonyms || []),
     organFolderImages,
     images: organFolderImages,
-    annotations: parseAnnotationsMap(row.annotations)
+    annotations: parseAnnotationsMap(rawAnnotations),
+    imageTitles: parseImageTitlesMap(row.image_titles ?? rawAnnotations?.__titles)
   };
 }
 
@@ -249,61 +329,141 @@ function dataUrlToBlob(dataUrl) {
   return new Blob([bytes], { type: mime });
 }
 
+function capitalizeSegment(str) {
+  const clean = String(str || '').trim();
+  if (!clean) return '';
+  return clean.charAt(0).toUpperCase() + clean.slice(1);
+}
+
 /**
- * Uploads a specimen image (data URL, Blob, or File) to the Supabase Storage `plant_images` bucket.
- * Requires modify permission. Returns the public URL, or the original URL if already remote.
+ * Resolves the Taxoproject Storage folder prefix (e.g. "Anacardiaceae/Mangifera/Indica")
+ * from existing plant URLs if available, or builds it from taxonomy classification.
  */
-export async function uploadPlantImageToSupabase(imageSource, plantFolder, organ, fileName) {
+export function resolvePlantStorageFolder(plantOrFolder, fallbackFolder = 'custom-plant') {
+  if (typeof plantOrFolder === 'string') {
+    const trimmed = plantOrFolder.replace(/^[\\/]+|[\\/]+$/g, '').trim();
+    return trimmed || fallbackFolder;
+  }
+
+  if (plantOrFolder && typeof plantOrFolder === 'object') {
+    const existingImages = extractAllPlantImages(plantOrFolder);
+    for (const img of existingImages) {
+      const parsed = parseSupabaseStorageUrl(img.url);
+      if (parsed && parsed.bucket === PRIMARY_STORAGE_BUCKET) {
+        const parts = parsed.path.split('/').filter(Boolean);
+        // Expected layout: Family/Genus/Epithet/Organ/filename -> drop Organ/filename
+        if (parts.length >= 3) {
+          return parts.slice(0, -2).join('/');
+        }
+      }
+    }
+
+    const familyWord = String(plantOrFolder.classification?.family || '')
+      .replace(/\([^)]*\)/g, '')
+      .trim()
+      .split(/\s+/)[0];
+    const genusWord = String(plantOrFolder.classification?.genus || '')
+      .replace(/\([^)]*\)/g, '')
+      .trim()
+      .split(/\s+/)[0];
+    const binomialWords = String(plantOrFolder.name || '')
+      .replace(/\([^)]*\)/g, '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+
+    const resolvedGenus = genusWord || binomialWords[0] || '';
+    const resolvedEpithet = binomialWords[1] || '';
+
+    const segments = [
+      capitalizeSegment(familyWord),
+      capitalizeSegment(resolvedGenus),
+      capitalizeSegment(resolvedEpithet)
+    ].filter(Boolean);
+
+    if (segments.length >= 2) {
+      return segments.join('/');
+    }
+
+    const safeName = String(plantOrFolder.name || plantOrFolder.slug || fallbackFolder)
+      .replace(/[\\/]+/g, ' ')
+      .trim();
+    if (safeName) return safeName;
+  }
+
+  return fallbackFolder;
+}
+
+/**
+ * Uploads a specimen image (data URL, Blob, or File) to the Supabase Storage `Taxoproject` bucket.
+ * Requires modify permission and a live Supabase Auth admin session.
+ */
+export async function uploadPlantImageToSupabase(imageSource, plantOrFolder, organ, fileName) {
   assertModifyPermission();
   if (!imageSource) return null;
   if (typeof imageSource === 'string' && /^https?:\/\//i.test(imageSource)) {
     return imageSource;
   }
-  if (!supabase) return null;
+  if (!supabase) {
+    throw new Error('Supabase client is not configured.');
+  }
 
-  try {
-    let blob;
-    let contentType = 'image/webp';
-    if (typeof imageSource === 'string' && imageSource.startsWith('data:')) {
-      blob = dataUrlToBlob(imageSource);
-      contentType = blob.type || 'image/webp';
-    } else if (imageSource instanceof Blob) {
-      blob = imageSource;
-      contentType = imageSource.type || 'image/jpeg';
-    } else {
-      return null;
-    }
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData?.session?.access_token) {
+    throw new Error(
+      'Not signed in with a Supabase Auth session. Sign in with a real Supabase Admin account (public.profiles.role = admin) to upload photos to Supabase Storage.'
+    );
+  }
 
-    const safeFolder = String(plantFolder || 'custom-plant').replace(/[\\/]+/g, ' ').trim();
-    const safeOrgan = String(organ || 'habit').toLowerCase().trim();
-    const ext = contentType.includes('png')
-      ? 'png'
-      : (contentType.includes('jpeg') || contentType.includes('jpg') || /\.(jpe?g)$/i.test(String(fileName || '')))
-        ? 'jpg'
-        : contentType.includes('webp')
-          ? 'webp'
-          : 'jpg';
-    const baseName = String(fileName || `specimen-${Date.now()}`).replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9._-]/g, '_');
-    const storagePath = `${safeFolder}/${safeOrgan}/${baseName}.${ext}`;
-
-    const { error } = await supabase.storage
-      .from(PRIMARY_STORAGE_BUCKET)
-      .upload(storagePath, blob, { contentType, upsert: true });
-
-    if (error) {
-      console.warn(`Supabase Storage upload skipped [${storagePath}]:`, error.message);
-      return null;
-    }
-
-    const { data: publicData } = supabase.storage
-      .from(PRIMARY_STORAGE_BUCKET)
-      .getPublicUrl(storagePath);
-
-    return publicData?.publicUrl || null;
-  } catch (err) {
-    console.warn('Supabase Storage upload failed:', err?.message || err);
+  let blob;
+  let contentType = 'image/webp';
+  if (typeof imageSource === 'string' && imageSource.startsWith('data:')) {
+    blob = dataUrlToBlob(imageSource);
+    contentType = blob.type || 'image/webp';
+  } else if (imageSource instanceof Blob) {
+    blob = imageSource;
+    contentType = imageSource.type || 'image/jpeg';
+  } else {
     return null;
   }
+
+  const folderPrefix = resolvePlantStorageFolder(plantOrFolder);
+  const safeOrgan = capitalizeSegment(String(organ || 'habit').toLowerCase());
+  const ext = contentType.includes('png')
+    ? 'png'
+    : (contentType.includes('jpeg') || contentType.includes('jpg') || /\.(jpe?g)$/i.test(String(fileName || '')))
+      ? 'jpg'
+      : contentType.includes('webp')
+        ? 'webp'
+        : 'jpg';
+  const baseName = String(fileName || `specimen-${Date.now()}`)
+    .replace(/\.[^/.]+$/, '')
+    .replace(/[^a-zA-Z0-9._-]/g, '_') || `specimen-${Date.now()}`;
+
+  let storagePath = `${folderPrefix}/${safeOrgan}/${baseName}.${ext}`;
+  let { error } = await supabase.storage
+    .from(PRIMARY_STORAGE_BUCKET)
+    .upload(storagePath, blob, { contentType, upsert: false });
+
+  if (error && (error.statusCode === '409' || /already exists|duplicate/i.test(error.message || ''))) {
+    storagePath = `${folderPrefix}/${safeOrgan}/${baseName}-${Date.now()}.${ext}`;
+    const retry = await supabase.storage
+      .from(PRIMARY_STORAGE_BUCKET)
+      .upload(storagePath, blob, { contentType, upsert: false });
+    error = retry.error;
+  }
+
+  if (error) {
+    throw new Error(
+      `Supabase Storage upload failed [${storagePath}]: ${error.message}. Ensure you are signed in as a real Supabase Admin and the "Allow admin upload to Taxoproject" policy in tools/supabase-schema.sql is applied.`
+    );
+  }
+
+  const { data: publicData } = supabase.storage
+    .from(PRIMARY_STORAGE_BUCKET)
+    .getPublicUrl(storagePath);
+
+  return publicData?.publicUrl || null;
 }
 
 /**
@@ -497,6 +657,14 @@ export async function saveCustomPlant(plant, options = {}) {
 
   const organMap = plant.organFolderImages || plant.images || {};
   const cleanedAnnotations = pruneAnnotationsToImages(plant.annotations, organMap);
+  const cleanedTitles = pruneImageTitlesToImages(
+    plant.imageTitles ?? plant.annotations?.__titles,
+    organMap
+  );
+  const dbAnnotationsPayload =
+    Object.keys(cleanedTitles).length > 0
+      ? { ...cleanedAnnotations, __titles: cleanedTitles }
+      : cleanedAnnotations;
 
   const sanitizedPlant = {
     ...plant,
@@ -505,12 +673,11 @@ export async function saveCustomPlant(plant, options = {}) {
     leaf_images: parseImageArrayField(organMap.leaf),
     flower_images: parseImageArrayField(organMap.flower),
     fruit_images: parseImageArrayField(organMap.fruit),
-    annotations: cleanedAnnotations
+    annotations: cleanedAnnotations,
+    imageTitles: cleanedTitles
   };
 
-  // Never persist annotations in localStorage (clearPlantSessionData wipes it on login)
   const localCopy = { ...sanitizedPlant };
-  delete localCopy.annotations;
 
   const current = getCustomPlants();
   const slug = sanitizedPlant.slug || sanitizedPlant.id;
@@ -520,6 +687,13 @@ export async function saveCustomPlant(plant, options = {}) {
 
   // Sync to Supabase Storage (delete removed files first) & Supabase plants table
   if (supabase) {
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData?.session?.access_token) {
+      throw new Error(
+        'Not signed in with a Supabase Auth session. Sign in with a real Supabase Admin account (public.profiles.role = admin) so changes are saved to the database for all roles.'
+      );
+    }
+
     if (removedImageUrls.length > 0) {
       const { failed } = await deletePlantImagesFromSupabase(removedImageUrls);
       if (failed.length > 0) {
@@ -550,7 +724,7 @@ export async function saveCustomPlant(plant, options = {}) {
       leaf_images: JSON.stringify(sanitizedPlant.leaf_images),
       flower_images: JSON.stringify(sanitizedPlant.flower_images),
       fruit_images: JSON.stringify(sanitizedPlant.fruit_images),
-      annotations: cleanedAnnotations
+      annotations: dbAnnotationsPayload
     };
 
     const { error } = await supabase.from('plants').upsert(dbRecord, { onConflict: 'id' });
@@ -561,7 +735,7 @@ export async function saveCustomPlant(plant, options = {}) {
         /annotations/i.test(error.message || '');
 
       if (isMissingAnnotationsCol) {
-        if (Object.keys(cleanedAnnotations).length > 0) {
+        if (Object.keys(dbAnnotationsPayload).length > 0) {
           throw new Error(
             "Supabase table 'public.plants' does not have the 'annotations' column yet. Run this in Supabase SQL Editor and retry: ALTER TABLE public.plants ADD COLUMN IF NOT EXISTS annotations JSONB DEFAULT '{}'::jsonb;"
           );
@@ -573,19 +747,14 @@ export async function saveCustomPlant(plant, options = {}) {
           .from('plants')
           .upsert(fallbackRecord, { onConflict: 'id' });
         if (retryErr) {
-          if (removedImageUrls.length > 0) {
-            throw new Error(
-              `Could not delete image references in Supabase (${retryErr.message}). Sign in with a real Admin account whose public.profiles.role = 'admin'.`
-            );
-          }
-          console.warn('Supabase plants upsert warning:', retryErr.message);
+          throw new Error(
+            `Could not save plant changes to Supabase (${retryErr.message}). Sign in with a real Admin account whose public.profiles.role = 'admin'.`
+          );
         }
-      } else if (removedImageUrls.length > 0 || Object.keys(cleanedAnnotations).length > 0) {
-        throw new Error(
-          `Could not update plant record in Supabase (${error.message}). Sign in with a real Admin account whose public.profiles.role = 'admin'.`
-        );
       } else {
-        console.warn('Supabase plants upsert warning:', error.message);
+        throw new Error(
+          `Could not save plant changes to Supabase (${error.message}). Sign in with a real Admin account whose public.profiles.role = 'admin'.`
+        );
       }
     }
   }
@@ -628,9 +797,14 @@ export function deleteCustomPlant(slugOrId) {
 
 function mergeWithImageFallback(primary, fallback) {
   if (!fallback) {
+    const activeMap = primary?.organFolderImages || primary?.images || {};
     return {
       ...primary,
-      annotations: parseAnnotationsMap(primary?.annotations)
+      annotations: parseAnnotationsMap(primary?.annotations),
+      imageTitles: pruneImageTitlesToImages(
+        primary?.imageTitles ?? primary?.annotations?.__titles,
+        activeMap
+      )
     };
   }
   const hasExplicitOrganContainer =
@@ -645,11 +819,19 @@ function mergeWithImageFallback(primary, fallback) {
     mergeAnnotationMaps(primary?.annotations, fallback?.annotations),
     activeOrganMap
   );
+  const mergedImageTitles = pruneImageTitlesToImages(
+    mergeImageTitleMaps(
+      primary?.imageTitles ?? primary?.annotations?.__titles,
+      fallback?.imageTitles ?? fallback?.annotations?.__titles
+    ),
+    activeOrganMap
+  );
 
   if (hasExplicitOrganContainer) {
     return {
       ...primary,
-      annotations: mergedAnnotations
+      annotations: mergedAnnotations,
+      imageTitles: mergedImageTitles
     };
   }
 
@@ -657,7 +839,8 @@ function mergeWithImageFallback(primary, fallback) {
     ...primary,
     organFolderImages: fallback.organFolderImages || primary.organFolderImages,
     images: fallback.images || primary.images,
-    annotations: mergedAnnotations
+    annotations: mergedAnnotations,
+    imageTitles: mergedImageTitles
   };
 }
 
@@ -889,7 +1072,8 @@ export async function fetchPlantBySlug(slug) {
   if (staticFallback) {
     const mergedStatic = {
       ...staticFallback,
-      annotations: parseAnnotationsMap(staticFallback.annotations)
+      annotations: parseAnnotationsMap(staticFallback.annotations),
+      imageTitles: parseImageTitlesMap(staticFallback.imageTitles ?? staticFallback.annotations?.__titles)
     };
     plantCache.set(slug, mergedStatic);
     plantCache.set(decoded, mergedStatic);
@@ -932,10 +1116,12 @@ export function extractAllPlantImages(plant, storageImages = []) {
 
     addedUrls.add(dedupKey);
     const fileName = name || decodeURIComponent((resolvedUrl.split('/').pop() || '').split('?')[0]);
+    const customTitle = getImageTitle(plant, resolvedUrl);
     allImages.push({
       organ: organ.toLowerCase(),
       url: resolvedUrl,
-      name: fileName
+      name: fileName,
+      title: customTitle
     });
   };
 
@@ -969,7 +1155,28 @@ export function extractAllPlantImages(plant, storageImages = []) {
     }
   };
 
-  // 1. Live Storage images passed in - strictly for this specific plant
+  // 1. DB organFolderImages (habit, stem, leaf, flower, fruit) - preserves saved display order
+  if (plant.organFolderImages && typeof plant.organFolderImages === 'object') {
+    Object.entries(plant.organFolderImages).forEach(([organ, val]) => {
+      parseValueAndAdd(organ, val);
+    });
+  }
+
+  // 2. Raw organ image properties directly on plant object
+  ['habit', 'stem', 'leaf', 'flower', 'fruit'].forEach(organ => {
+    if (plant[`${organ}_images`]) {
+      parseValueAndAdd(organ, plant[`${organ}_images`]);
+    }
+  });
+
+  // 3. DB plant.images object
+  if (plant.images && typeof plant.images === 'object') {
+    Object.entries(plant.images).forEach(([organ, val]) => {
+      parseValueAndAdd(organ, val);
+    });
+  }
+
+  // 4. Live Storage images passed in - append any newly discovered files not yet in DB arrays
   if (Array.isArray(storageImages) && storageImages.length > 0) {
     const candidates = getFolderCandidates(plant);
     storageImages.forEach(img => {
@@ -980,27 +1187,6 @@ export function extractAllPlantImages(plant, storageImages = []) {
           addImage(img.organ, img.url, img.name);
         }
       }
-    });
-  }
-
-  // 2. DB organFolderImages (habit, stem, leaf, flower, fruit)
-  if (plant.organFolderImages && typeof plant.organFolderImages === 'object') {
-    Object.entries(plant.organFolderImages).forEach(([organ, val]) => {
-      parseValueAndAdd(organ, val);
-    });
-  }
-
-  // 3. Raw organ image properties directly on plant object
-  ['habit', 'stem', 'leaf', 'flower', 'fruit'].forEach(organ => {
-    if (plant[`${organ}_images`]) {
-      parseValueAndAdd(organ, plant[`${organ}_images`]);
-    }
-  });
-
-  // 4. DB plant.images object
-  if (plant.images && typeof plant.images === 'object') {
-    Object.entries(plant.images).forEach(([organ, val]) => {
-      parseValueAndAdd(organ, val);
     });
   }
 

@@ -75,7 +75,8 @@ export default function CompareMatrixTable({
     images: [],
     initialImage: null,
     plantName: '',
-    annotations: {}
+    annotations: {},
+    imageTitles: {}
   });
 
   const cycleOrganPhoto = (e, cellKey, delta, total) => {
@@ -93,14 +94,15 @@ export default function CompareMatrixTable({
     setOrganPhotoIdxMap(prev => ({ ...prev, [cellKey]: idx }));
   };
 
-  const openLightbox = (images, initialUrl, plantName, plantAnnotations = {}) => {
+  const openLightbox = (images, initialUrl, plantName, plantAnnotations = {}, plantImageTitles = {}) => {
     if (!images || images.length === 0) return;
     setLightboxState({
       isOpen: true,
       images: images.map(img => typeof img === 'string' ? { url: img, organ: '', name: '' } : img),
       initialImage: { url: typeof initialUrl === 'string' ? initialUrl : (initialUrl?.url || images[0]?.url) },
       plantName: plantName || '',
-      annotations: plantAnnotations || {}
+      annotations: plantAnnotations || {},
+      imageTitles: plantImageTitles || {}
     });
   };
 
@@ -362,7 +364,7 @@ export default function CompareMatrixTable({
                     {/* Specimen Photo Thumbnail in Column Header */}
                     {showPhotos && primaryImg && (
                       <div
-                        onClick={() => openLightbox(plantImages, primaryImg.url, plant.name, plant.annotations)}
+                        onClick={() => openLightbox(plantImages, primaryImg.url, plant.name, plant.annotations, plant.imageTitles)}
                         className="compare-header-photo-wrapper"
                         style={{
                           position: 'relative',
@@ -696,7 +698,7 @@ export default function CompareMatrixTable({
                                 }}
                               >
                                 <div
-                                  onClick={() => openLightbox(plantAllImgs, activePhotoUrl, plant.name, plant.annotations)}
+                                  onClick={() => openLightbox(plantAllImgs, activePhotoUrl, plant.name, plant.annotations, plant.imageTitles)}
                                   className="compare-organ-photo-card"
                                   style={{
                                     position: 'relative',
@@ -886,6 +888,7 @@ export default function CompareMatrixTable({
         initialImage={lightboxState.initialImage}
         plantName={lightboxState.plantName}
         annotations={lightboxState.annotations}
+        imageTitles={lightboxState.imageTitles}
       />
     </div>
   );

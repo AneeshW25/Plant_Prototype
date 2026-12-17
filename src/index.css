@@ -1518,6 +1518,7 @@ img {
   width: 100%;
   display: flex;
   flex-direction: column;
+  gap: 0.55rem;
 }
 
 .organ-active-photo-box {
@@ -1528,7 +1529,7 @@ img {
 
 .organ-active-photo-box.stretch-to-traits {
   flex: 1;
-  height: 100%;
+  min-height: 0;
 }
 
 .organ-main-photo-card {
@@ -8068,8 +8069,13 @@ select option {
   transition: all 0.2s ease;
 }
 
-.btn-upload-photos:hover {
+.btn-upload-photos:hover:not(.is-uploading) {
   background: rgba(16, 185, 129, 0.25);
+}
+
+.btn-upload-photos.is-uploading {
+  opacity: 0.7;
+  cursor: wait;
 }
 
 .dropzone-empty-hint {
@@ -8083,6 +8089,34 @@ select option {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1rem;
   margin-top: 0.75rem;
+}
+
+.photo-preview-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.photo-title-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.65rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.14));
+  background: var(--surface-sunken, rgba(0, 0, 0, 0.28));
+  color: var(--color-text, #f8fafc);
+  font-size: 0.8rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.photo-title-input::placeholder {
+  color: var(--text-dim, #64748b);
+}
+
+.photo-title-input:focus {
+  border-color: var(--primary-light, #10b981);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16);
 }
 
 .photo-thumb-wrap {
@@ -8101,6 +8135,68 @@ select option {
   height: 100%;
   object-fit: contain;
   display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.photo-thumb-wrap.is-draggable {
+  cursor: grab;
+}
+
+.photo-thumb-wrap.is-dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+
+.photo-thumb-wrap.is-drag-over {
+  outline: 2px dashed var(--primary-light, #10b981);
+  outline-offset: 2px;
+}
+
+.photo-order-controls {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 2px 5px;
+  backdrop-filter: blur(4px);
+}
+
+.photo-order-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  padding: 0 4px;
+}
+
+.btn-swap-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-swap-thumb:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+.btn-swap-thumb:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 
 .btn-delete-thumb {
@@ -8308,6 +8404,12 @@ select option {
 [data-theme="light"] .photo-thumb-wrap {
   background: #f1f5f9;
   border-color: #cbd5e1;
+}
+
+[data-theme="light"] .photo-title-input {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
 }
 
 [data-theme="light"] .slug-pill {
@@ -8595,6 +8697,42 @@ select option {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.btn-annotation-done:disabled,
+.btn-annotation-close:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.annotation-save-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+}
+
+.annotation-save-status.is-saving {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fcd34d;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.annotation-save-status.is-saved {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.annotation-save-error-banner {
+  margin-bottom: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  font-size: 0.85rem;
+  flex-shrink: 0;
 }
 
 .btn-annotation-done {
@@ -10438,4 +10576,106 @@ select option {
   .family-editor-row {
     grid-template-columns: 1fr;
   }
+}
+
+/* =========================================================
+   ALIGNED SUB-ORGAN PHOTO <-> DESCRIPTION ROWS
+   ========================================================= */
+
+.organ-suborgan-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.organ-suborgan-row.has-divider {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-glass);
+}
+
+.sub-organ-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.sub-organ-title-row .sub-organ-title {
+  margin-bottom: 0;
+}
+
+.sub-organ-photo-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-teal);
+  background: rgba(20, 184, 166, 0.1);
+  border: 1px solid rgba(20, 184, 166, 0.28);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.organ-row-thumb-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.15rem 0.1rem;
+  flex-shrink: 0;
+  scrollbar-width: thin;
+}
+
+.organ-row-thumb-btn {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid var(--border-glass);
+  background: #000;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.organ-row-thumb-btn:hover {
+  border-color: rgba(20, 184, 166, 0.65);
+  transform: translateY(-1px);
+}
+
+.organ-row-thumb-btn.active {
+  border-color: var(--accent-teal);
+  box-shadow: 0 0 8px rgba(20, 184, 166, 0.5);
+}
+
+.organ-row-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.organ-no-photos.is-compact {
+  min-height: 165px;
+  padding: 1.5rem 1rem;
+  gap: 0.55rem;
+}
+
+.organ-no-photos.is-compact .organ-no-photos-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.traits-table tr.is-photo-clickable {
+  cursor: pointer;
+}
+
+[data-theme="light"] .sub-organ-photo-count {
+  color: #0f766e;
+  background: #f0fdfa;
+  border-color: #99f6e4;
 }

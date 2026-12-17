@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Camera, Maximize2, Image as ImageIcon, RotateCcw } from 'lucide-react';
-import { fetchPlantBySlug, getOrganImagesMap, fetchPlantStorageImages, handleImageError, getImageAnnotations } from '../services/plantService';
+import { fetchPlantBySlug, getOrganImagesMap, fetchPlantStorageImages, handleImageError, getImageAnnotations, getImageTitle } from '../services/plantService';
 import { getNextDoubleClickZoom } from '../utils/imageRect';
 import AnnotatedImage from '../components/AnnotatedImage';
 import ImageLightboxModal from '../components/ImageLightboxModal';
@@ -80,6 +80,7 @@ export default function PlantImagePage() {
   const categoryTitle = categoryLabels[currentCategoryKey] || currentCategoryKey;
   const categories = ['habit', 'stem', 'leaf', 'flower', 'fruit'];
   const currentImageUrl = imageUrls[selectedIdx] || imageUrls[0];
+  const currentImageTitle = getImageTitle(plant, currentImageUrl);
 
   return (
     <main className="page-container" style={{ maxWidth: '950px', margin: '0 auto', padding: '2rem 1rem' }}>
@@ -97,6 +98,11 @@ export default function PlantImagePage() {
             <p style={{ color: 'var(--text-muted)', margin: '0.25rem 0 0 0', fontSize: '0.95rem' }}>
               Sanskrit: <strong>{plant.sanskritName}</strong> | Common: <strong>{plant.commonName}</strong>
             </p>
+            {currentImageTitle && (
+              <p style={{ color: 'var(--accent-teal)', margin: '0.4rem 0 0 0', fontSize: '0.95rem', fontWeight: 600 }}>
+                {currentImageTitle}
+              </p>
+            )}
           </div>
 
           {currentImageUrl && (
@@ -162,7 +168,7 @@ export default function PlantImagePage() {
               >
                 <AnnotatedImage
                   src={currentImageUrl}
-                  alt={`${plant.name} - ${categoryTitle}`}
+                  alt={currentImageTitle || `${plant.name} - ${categoryTitle}`}
                   annotations={getImageAnnotations(plant?.annotations, currentImageUrl)}
                   objectFit="contain"
                   imgStyle={{ maxWidth: '100%', maxHeight: '600px', objectFit: 'contain', borderRadius: 'var(--radius-sm)', display: 'block' }}
@@ -216,9 +222,12 @@ export default function PlantImagePage() {
               <ImageIcon size={16} color="var(--accent-teal)" /> SELECT IMAGE ({selectedIdx + 1} of {imageUrls.length}):
             </div>
             <div style={{ display: 'flex', gap: '1.25rem', overflowX: 'auto', paddingBottom: '0.75rem' }}>
-              {imageUrls.map((url, index) => (
+              {imageUrls.map((url, index) => {
+                const thumbTitle = getImageTitle(plant, url);
+                return (
                 <button
                   key={index}
+                  title={thumbTitle || `Image ${index + 1}`}
                   onClick={() => {
                     setSelectedIdx(index);
                     setZoomLevel(1);
@@ -235,9 +244,10 @@ export default function PlantImagePage() {
                     transition: 'all 0.2s ease'
                   }}
                 >
-                  <img src={url} alt={`Thumbnail ${index + 1}`} draggable={false} style={{ width: '90px', height: '70px', objectFit: 'contain', background: '#000', display: 'block' }} onError={handleImageError} />
+                  <img src={url} alt={thumbTitle || `Thumbnail ${index + 1}`} draggable={false} style={{ width: '90px', height: '70px', objectFit: 'contain', background: '#000', display: 'block' }} onError={handleImageError} />
                 </button>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
@@ -253,11 +263,13 @@ export default function PlantImagePage() {
         images={imageUrls.map((url, idx) => ({
           url,
           organ: categoryTitle,
-          name: `${plant.name} ${categoryTitle} #${idx + 1}`
+          name: `${plant.name} ${categoryTitle} #${idx + 1}`,
+          title: getImageTitle(plant, url)
         }))}
         initialImage={currentImageUrl ? { url: currentImageUrl } : null}
         plantName={plant.name}
         annotations={plant.annotations}
+        imageTitles={plant.imageTitles}
       />
     </main>
   );
