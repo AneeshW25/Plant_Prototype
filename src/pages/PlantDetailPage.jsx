@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Sparkles, Layers, Tag, CheckSquare, Square, Share2, Printer, Calendar, Check, Download, Copy, X, MessageSquare, Smartphone, Mail, Leaf, Edit3, Trash2 } from 'lucide-react';
+import { ArrowLeft, Sparkles, Layers, Tag, CheckSquare, Square, Share2, Calendar, Check, Download, Copy, X, MessageSquare, Smartphone, Mail, Leaf, Edit3, Trash2 } from 'lucide-react';
 import { fetchPlantBySlug, extractAllPlantImages, fetchPlantStorageImages, deleteCustomPlant, isCustomOrModifiedPlant, isStaticCatalogPlant } from '../services/plantService';
 import { useAuth } from '../context/AuthContext';
 import { PlantProvider } from '../context/PlantContext';
@@ -242,7 +242,12 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
   };
 
   return (
-    <PlantProvider plant={plant} allSpecimenImages={allSpecimenImages} onOpenLightbox={handleOpenLightbox}>
+    <PlantProvider
+      plant={plant}
+      allSpecimenImages={allSpecimenImages}
+      onOpenLightbox={handleOpenLightbox}
+      onUpdatePlant={setPlant}
+    >
       <main className="page-container">
         {/* Action & Nav Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
@@ -295,7 +300,7 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
                   <Edit3 size={16} /> Modify Plant
                 </Link>
 
-                {hasCustomOverride && (
+                {hasCustomOverride && !isStaticPlant && (
                   <button
                     onClick={handleDeleteOrRevertPlant}
                     style={{
@@ -312,7 +317,7 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
                       fontWeight: 600
                     }}
                   >
-                    <Trash2 size={15} /> {isStaticPlant ? 'Revert Changes' : 'Delete Plant'}
+                    <Trash2 size={15} /> Delete Plant
                   </button>
                 )}
               </>
@@ -361,24 +366,6 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
                 </button>
               </>
             )}
-
-            <button
-              onClick={() => window.print()}
-              style={{
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid var(--border-glass)',
-                color: 'var(--text-muted)',
-                padding: '0.5rem 0.85rem',
-                borderRadius: 'var(--radius-md)',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                fontSize: '0.85rem'
-              }}
-            >
-              <Printer size={16} /> Print (A4)
-            </button>
           </div>
         </div>
 
@@ -497,6 +484,7 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
 
           {/* 6. Side-by-Side Morphological Characteristics & Specimen Photos */}
           <MorphologyOrganSection
+            key={plant.id || plant.slug}
             plant={plant}
             allSpecimenImages={allSpecimenImages}
             handleOpenLightbox={handleOpenLightbox}
@@ -510,6 +498,8 @@ export default function PlantDetailPage({ comparedPlantIds = [], onToggleCompare
           images={allSpecimenImages}
           initialImage={lightboxImage}
           plantName={plant.name}
+          annotations={plant.annotations}
+          imageTitles={plant.imageTitles}
         />
 
         {/* Mobile & Web Share Options Modal (Botanist Mail Access) */}

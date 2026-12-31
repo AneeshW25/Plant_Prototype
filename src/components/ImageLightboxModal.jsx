@@ -1,10 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCcw, ExternalLink, Leaf } from 'lucide-react';
-import { handleImageError } from '../services/plantService';
+import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCcw, Leaf } from 'lucide-react';
+import { handleImageError, getImageAnnotations, getImageTitle } from '../services/plantService';
+import { getNextDoubleClickZoom } from '../utils/imageRect';
+import AnnotatedImage from './AnnotatedImage';
 
-export default function ImageLightboxModal({ isOpen, onClose, images = [], initialImage = null, plantName = '' }) {
+export default function ImageLightboxModal({ isOpen, onClose, images = [], initialImage = null, plantName = '', annotations = {}, imageTitles = {} }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [zoomLevel, setZoomLevel] = useState(1);
+  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
   const touchStartXRef = useRef(null);
 
   useEffect(() => {
@@ -16,6 +19,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
       setCurrentIndex(0);
     }
     setZoomLevel(1);
+    setZoomOrigin({ x: 50, y: 50 });
   }, [initialImage, images]);
 
   useEffect(() => {
@@ -32,15 +36,18 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
   if (!isOpen || images.length === 0) return null;
 
   const currentImage = images[currentIndex] || images[0];
+  const currentImageTitle = currentImage?.title || getImageTitle(imageTitles, currentImage?.url);
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
     setZoomLevel(1);
+    setZoomOrigin({ x: 50, y: 50 });
   };
 
   const handleNext = () => {
     setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
     setZoomLevel(1);
+    setZoomOrigin({ x: 50, y: 50 });
   };
 
   const handleTouchStart = (e) => {
@@ -62,7 +69,17 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
 
   const handleZoomIn = () => setZoomLevel(prev => Math.min(prev + 0.35, 3));
   const handleZoomOut = () => setZoomLevel(prev => Math.max(prev - 0.35, 0.7));
-  const handleResetZoom = () => setZoomLevel(1);
+  const handleResetZoom = () => {
+    setZoomLevel(1);
+    setZoomOrigin({ x: 50, y: 50 });
+  };
+
+  const handleImageDoubleClick = (e) => {
+    if (e.target.closest('.annotation-pin')) return;
+    const next = getNextDoubleClickZoom(e, zoomLevel, zoomOrigin);
+    setZoomLevel(next.zoomLevel);
+    setZoomOrigin(next.zoomOrigin);
+  };
 
   return (
     <div 
@@ -70,6 +87,9 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
       role="dialog"
       aria-modal="true"
       aria-label={`${plantName} Specimen Image Lightbox`}
+      data-protected-image="true"
+      onContextMenu={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
       style={{
         position: 'fixed',
         inset: 0,
@@ -94,7 +114,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
           <Leaf size={20} color="var(--accent-teal)" />
           <div>
             <h3 style={{ margin: 0, fontSize: '1.1rem', fontFamily: 'var(--font-heading)' }}>
-              {plantName} — Morphological Specimen
+              {plantName}{currentImageTitle ? ` — ${currentImageTitle}` : ' — Morphological Specimen'}
             </h3>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
               Organ: <strong style={{ color: 'var(--accent-teal)', textTransform: 'capitalize' }}>{currentImage.organ || 'Specimen'}</strong> ({currentIndex + 1} of {images.length})
@@ -171,30 +191,6 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
               <RotateCcw size={14} /> Reset
             </button>
           )}
-
-          <a
-            href={currentImage.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Open Original Image"
-            aria-label="Open original image in new tab"
-            style={{
-              background: 'rgba(20, 184, 166, 0.2)',
-              border: '1px solid var(--accent-teal)',
-              color: 'var(--accent-teal)',
-              padding: '0.35rem 0.75rem',
-              borderRadius: 'var(--radius-md)',
-              fontSize: '0.8rem',
-              fontWeight: 600,
-              textDecoration: 'none',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.35rem',
-              minHeight: '40px'
-            }}
-          >
-            <ExternalLink size={14} /> Original
-          </a>
 
           <button
             onClick={onClose}
@@ -288,20 +284,36 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
           </>
         )}
 
-        <img
-          src={currentImage.url}
-          alt={currentImage.name || `${plantName} ${currentImage.organ}`}
-          onError={handleImageError}
+        <div
+          className="lightbox-zoom-stage"
+          onDoubleClick={handleImageDoubleClick}
+          title={zoomLevel >= 2.9 ? 'Double-click to reset zoom' : 'Double-click to zoom in'}
           style={{
-            maxHeight: '75vh',
-            maxWidth: '85vw',
-            objectFit: 'contain',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
             transform: `scale(${zoomLevel})`,
+            transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
             transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-            borderRadius: 'var(--radius-md)',
-            boxShadow: '0 20px 60px rgba(0, 0, 0, 0.8)'
+            cursor: zoomLevel >= 2.9 ? 'zoom-out' : 'zoom-in'
           }}
-        />
+        >
+          <AnnotatedImage
+            src={currentImage.url}
+            alt={currentImageTitle || currentImage.name || `${plantName} ${currentImage.organ}`}
+            annotations={getImageAnnotations(annotations, currentImage.url)}
+            objectFit="contain"
+            onError={handleImageError}
+            imgStyle={{
+              maxHeight: '75vh',
+              maxWidth: '85vw',
+              objectFit: 'contain',
+              display: 'block',
+              borderRadius: 'var(--radius-md)',
+              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.8)'
+            }}
+          />
+        </div>
       </div>
 
       {/* Thumbnails Row */}
@@ -313,6 +325,7 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
               onClick={() => {
                 setCurrentIndex(idx);
                 setZoomLevel(1);
+                setZoomOrigin({ x: 50, y: 50 });
               }}
               aria-label={`View photo ${idx + 1}`}
               style={{
@@ -332,7 +345,8 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], initi
                 src={img.url}
                 alt=""
                 onError={handleImageError}
-                style={{ width: '60px', height: '50px', objectFit: 'cover', display: 'block' }}
+                style={{ width: '60px', height: '50px', objectFit: 'contain', background: '#000', display: 'block' }}
+                draggable={false}
               />
             </button>
           ))}

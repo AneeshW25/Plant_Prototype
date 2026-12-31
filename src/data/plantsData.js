@@ -357,7 +357,7 @@ export const staticPlantCatalog = [
         "Peduncle": "Branches long naked to the tips where the flowers are collected (Fig 15)"
       },
       "Flower": {
-        "Bracts and Bracteoles": "Bracts, gibbous, hoary, 0.5–1 cm long, lanceolate/ovate, very acute, nerved puberulous outside (Fig 20)",
+        "Bracts and Bracteoles": "Bracts, gibbous, hoary, 0.5–1 cm long, lanceolate/ovate, very acute, nerved puberulous outside (Fig 16, 20)",
         "Attachment of Flower": "Pedunculate (Fig 19)",
         "Presence of Floral Whorls": "Incomplete",
         "Symmetry": "Actinomorphic (Fig 19)",
@@ -372,7 +372,7 @@ export const staticPlantCatalog = [
         "Number of sepals": "5",
         "Cohesion": "Gamosepalous",
         "Duration of calyx": "Deciduous (Fig 25)",
-        "Shape of Sepal": "Lanceolate (Fig 18)",
+        "Shape of Sepal": "Lanceolate (Fig 18, 26)",
         "Sepal Surface": "Puberulous (Fig 18)",
         "Size": "0.40 cm long (Fig 18)",
         "Apex of sepal": "Acute (Fig 18)"
@@ -389,7 +389,7 @@ export const staticPlantCatalog = [
         "Number of stamens": "9 (Fig 28)",
         "Cohesion of stamens": "Polypetalous (Fig 28)",
         "Adhesion of stamens": "Polyandrous (Fig 28)",
-        "Length of filament": "One larger than the rest (Fig 28)",
+        "Length of filament": "One larger than the rest (Fig 27, 28)",
         "Attachment of filament to anther": "Basifixed",
         "Types of connectives": "Discrete",
         "Other Special Characters": "All fertile, the longer one exserted beyond the recurved petals (Fig 28)"
@@ -399,13 +399,13 @@ export const staticPlantCatalog = [
         "Style": "0.4 cm long (Fig 29)"
       },
       "Fruit & Seed": {
-        "Type of Fruits": "Nuts (Fig 3, 4)",
-        "Colour and surface": "Greenish-yellow (Fig 8)",
+        "Type of Fruits": "Nuts (Fig 3, 4, 14)",
+        "Colour and surface": "Greenish-yellow (Fig 8, 12)",
         "Shape": "Reniform (Fig 3)",
         "Size": "2.5 cm long (Fig 3)",
         "Receptacle / Other": "On pyriform juicy receptacle, 5-6 cm long (Fig 8)",
         "Seed Attachment": "Stalked",
-        "Seed Shape": "Reniform (Fig 7)"
+        "Seed Shape": "Reniform (Fig 5, 7)"
       }
     },
     "description": "Small evergreen trees, c. 4–8 m tall with a short, thick, crooked trunk and terete glabrous branches. Leaves coriaceous, 4–11 x 2.5–7.0 cm, obovate or elliptic to obovate-oblong, alternate, dorsal and ventral surface glabrous, apex rounded or obtuse-retuse, base cuneate. Flowers yellow with pink stripes, polygamous, pentamerous, borne in terminal compound panicles 15–25 cm long, with sepals, bracts, petals, androecium, and gynoecium. Fruit a kidney-shaped (reniform) nut ca. 2.5 cm long attached to a large, fleshy, pyriform dark-colored/yellow receptacle (cashew apple) 5–6 cm long with stalked reniform seeds.",
@@ -446,7 +446,15 @@ export const staticPlantCatalog = [
       "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.8.jpg",
       "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.12.jpg",
       "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.14.jpg"
-    ]
+    ],
+    "imageTitles": {
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.16.jpg": "Bracts (Stages of maturity)",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.26.jpg": "Sepal",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Flower/Fig.27.jpg": "Reproductive parts",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.5.jpg": "Dissected nut",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.12.jpg": "Mature fruiting",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Anacardium/Occidentale/Fruit/Fig.14.jpg": "Initial stage of fruit"
+    }
   },
   {
     "id": "mangifera-indica",
@@ -556,12 +564,12 @@ export const staticPlantCatalog = [
         "Texture": "Coriaceous"
       },
       "Inflorescence & Position": {
-        "Position": "Terminal (Fig 12, 13, 14, 18)",
+        "Position": "Terminal (Fig 12, 13, 14, 15, 18)",
         "Type": "Panicles (Fig 18)",
         "Other": "Large, pubescent (Fig 17)"
       },
       "Flower": {
-        "Bracts and Bracteoles": "Bracts ovate, small, concave (Fig 17, 19)",
+        "Bracts and Bracteoles": "Bracts ovate, small, concave (Fig 17, 19, 20)",
         "Attachment of Flower": "Pedicels short, subsessile, rarely pedicelled (Fig 21)",
         "Presence of Floral Whorls": "Incomplete",
         "Symmetry": "Actinomorphic (Fig 22)",
@@ -587,7 +595,7 @@ export const staticPlantCatalog = [
         "Shape of Corolla": "Oblong, subacute (Fig 28, 29)",
         "Colour of Corolla": "Dull white, with 3 strong orange-coloured ridges on the inner face (Fig 28, 29)",
         "Size of corolla/petals": "4-5 mm long (Fig 28, 29)",
-        "Petals surface": "Glabrous, with 3 strong orange-colored Ridges on the inner face (Fig 28, 29)",
+        "Petals surface": "Glabrous, with 3 strong orange-colored Ridges on the inner face (Fig 28, 29, 30)",
         "Other": "Deflexed, when fresh, pure white with a yellow spot near the base on the inner side, in old ones the spot turns brown. (Fig 28, 29)"
       },
       "Disk": {
@@ -612,10 +620,10 @@ export const staticPlantCatalog = [
       },
       "Fruit": {
         "Type of Fruits": "Drupes (Fig 36)",
-        "Colour and surface": "Green when raw and yellow when ripe (Fig 37, 38)",
-        "Shape": "Obliquely pyriform, or obovoid (Fig 38, 39)",
+        "Colour and surface": "Green when raw and yellow when ripe, latex exuding (Fig 37, 38, 41)",
+        "Shape": "Obliquely pyriform, or obovoid (Fig 38, 39, 40)",
         "Size": "6-20 cm long (Fig 38)",
-        "Stone": "Compressed, fibrous, hard (Fig 42)"
+        "Stone": "Compressed, fibrous, hard (Fig 42, 43)"
       },
       "Seed": {
         "Colour and surface": "Off-white, villose (Fig 44)",
@@ -739,6 +747,14 @@ export const staticPlantCatalog = [
       "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.44.jpg",
       "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.45.jpg"
     ],
+    "imageTitles": {
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.15.jpg": "Panicle inflorescence",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.20.jpg": "Bract",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Flower/Fig.30.jpg": "Scales of petals",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.40%20(2).jpg": "Green fruit view",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.41%20(2).jpg": "Latex oozing out of Fruit",
+      "https://cusfyydtwvdbjqdniavr.supabase.co/storage/v1/object/public/Taxoproject/Anacardiaceae/Mangifera/Indica/Fruit/Fig.43.jpg": "Seed kernel or endocarp"
+    },
     "figures": [
       {
         "figure": "Plate 1",

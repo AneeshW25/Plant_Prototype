@@ -3,12 +3,19 @@ import React, { createContext, useContext } from 'react';
 const PlantContext = createContext({
   plant: null,
   allSpecimenImages: [],
-  onOpenLightbox: null
+  onOpenLightbox: null,
+  onUpdatePlant: null
 });
 
-export function PlantProvider({ plant, allSpecimenImages = [], onOpenLightbox = null, children }) {
+export function PlantProvider({
+  plant,
+  allSpecimenImages = [],
+  onOpenLightbox = null,
+  onUpdatePlant = null,
+  children
+}) {
   return (
-    <PlantContext.Provider value={{ plant, allSpecimenImages, onOpenLightbox }}>
+    <PlantContext.Provider value={{ plant, allSpecimenImages, onOpenLightbox, onUpdatePlant }}>
       {children}
     </PlantContext.Provider>
   );

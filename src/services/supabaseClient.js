@@ -15,5 +15,18 @@ const supabaseKey =
   env.SUPABASE_ANON_KEY ||
   '';
 
+const sessionStorageAdapter =
+  typeof window !== 'undefined' && window.sessionStorage
+    ? window.sessionStorage
+    : undefined;
+
 export const supabase =
-  supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
+  supabaseUrl && supabaseKey
+    ? createClient(supabaseUrl, supabaseKey, {
+        auth: {
+          storage: sessionStorageAdapter,
+          persistSession: Boolean(sessionStorageAdapter),
+          autoRefreshToken: Boolean(sessionStorageAdapter),
+        },
+      })
+    : null;

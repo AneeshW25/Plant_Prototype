@@ -1,7 +1,181 @@
+import kewGlossaryData from '../data/kewGlossary.json' with { type: 'json' };
+
 /**
  * Comprehensive Plain-English Botanical Terms Glossary
- * Designed for non-botanists and laymen to easily understand complex taxonomy jargon.
+ * Designed for non-botanists and laymen to easily understand complex taxonomy jargon,
+ * augmented with The Kew Plant Glossary (Henk Beentje, 3,663 terms & 746 illustrations).
  */
+
+export const KEW_GLOSSARY = kewGlossaryData;
+
+export const CUSTOM_GLOSSARY_STORAGE_KEY = 'floraindex_custom_glossary_terms_v1';
+
+let CUSTOM_ENTRIES = [];
+let CUSTOM_TERM_MAP = new Map();
+
+function indexCustomEntry(map, entry) {
+  if (!entry || !entry.term) return;
+  const cleanExact = String(entry.term).toLowerCase().trim();
+  if (cleanExact) {
+    map.set(cleanExact, entry);
+    map.set(cleanExact.replace(/-/g, ''), entry);
+  }
+  const aliases = expandTermAliases(entry.term);
+  for (const alias of aliases) {
+    if (!alias || alias.length < 2) continue;
+    map.set(alias, entry);
+  }
+}
+
+export function registerCustomGlossaryTerms(entries = []) {
+  const normalized = Array.isArray(entries)
+    ? entries
+        .filter((item) => item && typeof item.term === 'string' && item.term.trim() && typeof item.definition === 'string' && item.definition.trim())
+        .map((item) => ({
+          id: item.id || `custom-${item.term.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-')}`,
+          term: item.term.trim(),
+          definition: item.definition.trim(),
+          images: Array.isArray(item.images) ? item.images.filter(Boolean) : [],
+          isCustom: true,
+          created_at: item.created_at || null,
+          updated_at: item.updated_at || null
+        }))
+    : [];
+
+  CUSTOM_ENTRIES = normalized;
+  const nextMap = new Map();
+  for (const entry of normalized) {
+    indexCustomEntry(nextMap, entry);
+  }
+  CUSTOM_TERM_MAP = nextMap;
+  return CUSTOM_ENTRIES;
+}
+
+export function getCustomGlossaryEntries() {
+  return CUSTOM_ENTRIES;
+}
+
+// Hydrate any locally saved custom terms on startup so tooltips work immediately
+if (typeof window !== 'undefined' && window.localStorage) {
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_GLOSSARY_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        registerCustomGlossaryTerms(parsed);
+      }
+    }
+  } catch {
+    // Ignore malformed localStorage cache
+  }
+}
+
+export function getAllGlossaryEntries() {
+  if (CUSTOM_ENTRIES.length === 0) {
+    return KEW_GLOSSARY;
+  }
+
+  const customByKey = new Map();
+  const customById = new Map();
+  for (const entry of CUSTOM_ENTRIES) {
+    customByKey.set(entry.term.toLowerCase().trim(), entry);
+    if (entry.id) customById.set(entry.id, entry);
+  }
+
+  const merged = [...CUSTOM_ENTRIES];
+  for (const entry of KEW_GLOSSARY) {
+    const key = entry.term ? entry.term.toLowerCase().trim() : '';
+    if (customById.has(entry.id) || (key && customByKey.has(key))) {
+      continue;
+    }
+    merged.push(entry);
+  }
+
+  return merged.sort((a, b) => a.term.localeCompare(b.term, undefined, { sensitivity: 'base' }));
+}
+
+export function getGlossaryStats(entries = getAllGlossaryEntries()) {
+  return {
+    totalTerms: entries.length,
+    totalIllustrations: entries.reduce((sum, entry) => sum + (entry.images ? entry.images.length : 0), 0)
+  };
+}
+
+export const KEW_GLOSSARY_STATS = {
+  totalTerms: kewGlossaryData.length,
+  illustratedTerms: kewGlossaryData.filter((entry) => entry.images && entry.images.length > 0).length,
+  totalIllustrations: kewGlossaryData.reduce((sum, entry) => sum + (entry.images ? entry.images.length : 0), 0)
+};
+
+function expandTermAliases(rawTerm) {
+  const aliases = new Set();
+  const base = String(rawTerm || '').toLowerCase().trim();
+  if (!base) return aliases;
+
+  // Skip prefix/suffix-only entries (e.g. "a-", "-cephalous") and dot abbreviations (e.g. "cf.", "i.e.")
+  if (base.startsWith('-') || base.endsWith('-') || /\./.test(base)) {
+    return aliases;
+  }
+
+  // Handle parenthetical plural / singular / also / adjective notes: e.g. "acervulus (plural acervuli)"
+  const parenNoteMatch = base.match(/^([^()]+)\s+\((?:plural|singular|also|adjective)\s+([^)]+)\)$/i);
+  if (parenNoteMatch) {
+    const main = parenNoteMatch[1].trim();
+    const alt = parenNoteMatch[2].trim();
+    if (main) aliases.add(main);
+    if (alt) aliases.add(alt);
+    return aliases;
+  }
+
+  // Handle optional suffix or letter in parentheses: e.g. "asymmetric(al)", "acropetal(-ous)", "chim(a)era"
+  if (/\([^)]+\)/.test(base)) {
+    const withoutParenContent = base.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+    const withParenContent = base.replace(/\((-?[^)]+)\)/g, (_, inner) => inner.replace(/^-/, '')).replace(/\s+/g, ' ').trim();
+    if (withoutParenContent) aliases.add(withoutParenContent);
+    if (withParenContent) aliases.add(withParenContent);
+    return aliases;
+  }
+
+  // Handle slash variants: e.g. "staminodal/staminodial"
+  if (base.includes('/')) {
+    base.split('/').forEach((part) => {
+      const cleaned = part.trim();
+      if (cleaned) aliases.add(cleaned);
+    });
+    return aliases;
+  }
+
+  aliases.add(base);
+  return aliases;
+}
+
+const KEW_TERM_INDEX = (() => {
+  const map = new Map();
+  for (const entry of kewGlossaryData) {
+    const aliases = expandTermAliases(entry.term);
+    for (const alias of aliases) {
+      if (!alias || alias.length < 3 || alias.includes(' ')) continue;
+      const existing = map.get(alias);
+      if (!existing || (!existing.images?.length && entry.images?.length)) {
+        map.set(alias, entry);
+      }
+    }
+  }
+  return map;
+})();
+
+export function getKewTermEntry(term) {
+  if (!term) return null;
+  const clean = String(term).toLowerCase().trim();
+  const normalized = clean.replace(/-/g, '');
+  return (
+    CUSTOM_TERM_MAP.get(clean) ||
+    CUSTOM_TERM_MAP.get(normalized) ||
+    KEW_TERM_INDEX.get(clean) ||
+    KEW_TERM_INDEX.get(normalized) ||
+    null
+  );
+}
 
 export const BOTANICAL_GLOSSARY = {
   // --- FLORAL SYMMETRY & SEXUALITY ---
@@ -144,7 +318,6 @@ export const BOTANICAL_GLOSSARY = {
   tuberculate: 'Covered with small knobby bumps or pimples.',
 
   // --- FRUIT, SEED & STEM ---
-  drupe: 'Fleshy fruit with thin skin and central hard stony pit enclosing a seed (e.g. mango, plum).',
   capsule: 'A dry fruit that splits open along multiple seams when ripe to release seeds.',
   berry: 'A fleshy fruit without a hard inner stone, containing seeds embedded in soft pulp.',
   follicle: 'A dry pod-like fruit that splits open along only one seam to release seeds.',
@@ -170,9 +343,7 @@ export const BOTANICAL_GLOSSARY = {
   deciduous: 'Shedding leaves or floral parts annually or after fulfilling function.',
   persistent: 'Remaining attached long after flowering/fruiting (not falling off).',
   gibbous: 'Swollen or pouch-like on one side; protuberant near the base.',
-  subulate: 'Awl-shaped; slender and tapering gradually from a broad base to a fine sharp point.',
   reticulate: 'Net-veined; veins branched and interconnected in a mesh-like pattern.',
-  polyandrous: 'Having an indefinite or large number of stamens that are distinct and free from one another.',
   pentamerous: 'Having floral parts arranged in multiples of five (5 petals, 5 sepals, 5 stamens).',
   cymose: 'Arranged in a cyme-type inflorescence where central terminal flowers open first.',
   hoary: 'Covered with a grayish-white, very short and fine pubescence.',
@@ -206,7 +377,6 @@ export const BOTANICAL_GLOSSARY = {
   'ex-stipulate': 'Lacking stipules (small leaf-like appendages) at the base of the leaf stalk.',
   estipulate: 'Lacking stipules at the base of the leaf petiole (exstipulate).',
   stipules: 'Small paired leaf-like or scale-like appendages borne on either side of the petiole base.',
-  stipule: 'A small leaf-like or scale-like appendage borne at the base of the petiole.',
   unicostate: 'Having a single prominent primary central midrib or main vein running the length of the leaf.',
   obovoid: 'Inversely egg-shaped three-dimensional body (narrower at the base and wider near the apex).',
   'oblong-lanceolate': 'Between oblong and lanceolate; elongated shape with parallel sides near the center, tapering toward a pointed apex.',
@@ -764,33 +934,6 @@ export function getContextualTermData(baseTerm, organKey = '', traitName = '', s
 }
 
 /**
- * Specific visual diagrams / reference images assigned to specific glossary terms.
- * Add any term key and URL (local e.g. '/glossary_images/xyz.jpg' or remote CDN URL).
- */
-export const GLOSSARY_TERM_IMAGES = {
-  // Floral symmetry & whorls
-  actinomorphic: '',
-  zygomorphic: '',
-  calyx: '',
-  corolla: '',
-  androecium: '',
-  gynoecium: '',
-  stamen: '',
-  pistil: '',
-  anther: '',
-  ovary: '',
-  // Leaves & phyllotaxy
-  alternate: '',
-  opposite: '',
-  whorled: '',
-  // Fruit types
-  drupe: '',
-  berry: '',
-  capsule: '',
-  reniform: ''
-};
-
-/**
  * Smart lookup function for botanical terms:
  * Automatically handles organ/trait context, plurals (e.g. 'cymes' -> 'cyme', 'sepals' -> 'sepal'),
  * suffixes ('ed', 'ing', 'ly'), and hyphenated compound terms.
@@ -802,6 +945,81 @@ export function lookupBotanicalTerm(rawWord, organKey = '', traitName = '', subO
 
   // Strict exclusion filter for everyday non-botanical English words
   const EXCLUDED_WORDS = new Set([
+    'above', 'active', 'air', 'all', 'also', 'amber', 'anti', 'apricot', 'area', 'armed',
+    'ashen', 'aspect', 'author', 'authority', 'available', 'azure', 'back', 'banded',
+    'barren', 'barred', 'basic', 'beaded', 'beard', 'bearded', 'belt', 'beneath', 'binary',
+    'bladder', 'blade', 'blind', 'bloom', 'blossom', 'blotch', 'bluish', 'blunt', 'bony',
+    'bordered', 'boreal', 'borne', 'boss', 'brackish', 'branchlet', 'bristle', 'bristly',
+    'buff', 'bundle', 'burr', 'bush', 'cane', 'canopy', 'cap', 'carmine', 'carpet',
+    'cavity', 'cell', 'cereals', 'cerise', 'chaffy', 'channelled', 'character', 'chestnut',
+    'class', 'classification', 'claw', 'clawed', 'clay', 'cleft', 'clone', 'cluster',
+    'clumped', 'coat', 'coating', 'cob', 'code', 'coiled', 'collar', 'common', 'community',
+    'compact', 'compacted', 'compatible', 'complete', 'complicate', 'component', 'cone',
+    'congested', 'conical', 'conspicuous', 'constricted', 'contiguous', 'continuous',
+    'contracted', 'contrary', 'copious', 'coppery', 'cork', 'corky', 'correct', 'cream',
+    'creeper', 'creeping', 'crest', 'crested', 'crevices', 'crimson', 'crop', 'cross',
+    'crossing', 'crowded', 'crystal', 'cuff', 'cultivar', 'cultivated', 'cup', 'curly',
+    'cushion', 'cut', 'dark', 'degraded', 'dependent', 'deposits', 'depressed',
+    'description', 'desert', 'development', 'diagonal', 'dispersal', 'disposition',
+    'dissected', 'dissimilar', 'distant', 'distinct', 'distribution', 'divided', 'dominant',
+    'dormant', 'down', 'downy', 'drooping', 'dropper', 'duct', 'dusky', 'dwarf', 'dye',
+    'ecology', 'ecosystem', 'edged', 'elongate', 'elongated', 'elongating', 'emergent',
+    'endangered', 'endemic', 'environment', 'escape', 'escaped', 'evolutionary', 'facial',
+    'fall', 'fallow', 'false', 'felted', 'fern', 'fibre', 'filter', 'fissure', 'flaking',
+    'flange', 'flesh', 'flexible', 'flora', 'floral', 'floret', 'flush', 'fluted',
+    'foliage', 'forb', 'fork', 'forked', 'form', 'frequency', 'fringed', 'furrowed',
+    'furry', 'fused', 'gall', 'gene', 'genera', 'generation', 'generic', 'gland',
+    'gnarled', 'grain', 'granite', 'granular', 'granules', 'gregarious', 'grooved',
+    'ground', 'growing', 'growth', 'gullet', 'gum', 'habitat', 'hair', 'hairy', 'hardy',
+    'head', 'heartwood', 'heath', 'herb', 'herbaceous', 'herbarium', 'hexagonal', 'hip',
+    'honey', 'hood', 'hooded', 'hook', 'horned', 'host', 'humus', 'husk', 'hybrid',
+    'illegal', 'immersed', 'imperfect', 'impervious', 'incipient', 'inclining',
+    'inconspicuous', 'indented', 'indicator', 'indigenous', 'indigo', 'inflated',
+    'ingroup', 'insertion', 'intermediate', 'interrupted', 'interspersed', 'intricate',
+    'introduced', 'invalid', 'invasive', 'inverted', 'iridescent', 'irregular', 'isolation',
+    'joint', 'jointed', 'juvenile', 'keel', 'keeled', 'key', 'khaki', 'kingdom', 'label',
+    'lateral', 'laterally', 'latex', 'lax', 'layer', 'layered', 'leaflet', 'least', 'lens',
+    'lilac', 'limb', 'line', 'lip', 'lobe', 'lobule', 'loose', 'lumping', 'lustrous',
+    'magenta', 'male', 'marine', 'maritime', 'maroon', 'mat', 'matt', 'matted',
+    'maturation', 'mature', 'mauve', 'mealy', 'median', 'membrane', 'metabolism', 'minute',
+    'modified', 'module', 'montane', 'mosaic', 'motile', 'mottled', 'mouth', 'mucilage',
+    'multicellular', 'mutation', 'naked', 'nascent', 'native', 'natural', 'naturalised',
+    'neck', 'nectar', 'nerve', 'nested', 'nodding', 'nodular', 'nodule', 'notched',
+    'nucleotide', 'numerous', 'nut', 'olive', 'opaque', 'optimal', 'order', 'organ',
+    'organelle', 'organism', 'orientation', 'orifice', 'ornamental', 'outcross', 'outgroup',
+    'oval', 'pale', 'palm', 'papery', 'parallel', 'parasitic', 'patent', 'pathological',
+    'peach', 'pearl', 'peel', 'peeling', 'peg', 'pendant', 'pendent', 'peripheral',
+    'periphery', 'pit', 'pitted', 'plane', 'plantlet', 'pleated', 'point', 'polar',
+    'pollen', 'pollination', 'pollinator', 'population', 'pore', 'porous', 'posterior',
+    'prickle', 'primary', 'primrose', 'prior', 'priority', 'process', 'produced',
+    'profuse', 'progeny', 'prominent', 'prone', 'propagation', 'prostrate', 'protruding',
+    'proximal', 'pulp', 'pyramidal', 'race', 'radial', 'radiate', 'radiating', 'radiation',
+    'rambling', 'range', 'rank', 'ray', 'receptive', 'refuge', 'regeneration', 'regular',
+    'relic', 'relict', 'relief', 'reproduction', 'reproductive', 'resin', 'resinous',
+    'retained', 'revision', 'ridged', 'rigid', 'rim', 'rind', 'riparian', 'ripe', 'robust',
+    'rosette', 'rudimentary', 'runner', 'russet', 'sac', 'sage', 'saline', 'sapling',
+    'savanna', 'scale', 'scar', 'scarlet', 'scented', 'scrambler', 'scrambling', 'scree',
+    'secondary', 'secreting', 'secretion', 'section', 'seedling', 'segment', 'segregate',
+    'segregating', 'selection', 'senescent', 'senile', 'sensitive', 'serial', 'series',
+    'sexual', 'shade', 'shaggy', 'shale', 'sheath', 'sheathing', 'shield', 'shoot',
+    'shrublet', 'silica', 'siliceous', 'sinker', 'sister', 'skeleton', 'skin', 'slash',
+    'slender', 'softwood', 'somatic', 'species', 'specimen', 'spindle', 'spine', 'spiny',
+    'split', 'splitting', 'spore', 'spur', 'stalk', 'stalked', 'sterile', 'stinging',
+    'stock', 'stone', 'stool', 'storey', 'straggling', 'stratified', 'striation', 'stunted',
+    'subspecies', 'substrate', 'succession', 'sucker', 'suckering', 'suspensor',
+    'symbiotic', 'symmetric', 'symmetrical', 'syndrome', 'synonym', 'systematics', 'tailed',
+    'tangential', 'tapering', 'taproot', 'tawny', 'taxon', 'taxonomist', 'taxonomy',
+    'teeth', 'tendril', 'tenuous', 'terrestrial', 'tertiary', 'textured', 'thallus',
+    'thorn', 'throat', 'tiller', 'timber', 'tissue', 'tooth', 'topology', 'tortuous',
+    'trace', 'trailer', 'trailing', 'transect', 'transitional', 'translucent', 'transverse',
+    'transversely', 'tribe', 'trigger', 'triplicate', 'truss', 'tube', 'tuber', 'tubular',
+    'tufted', 'tundra', 'tunic', 'turgid', 'twig', 'twiner', 'twining', 'understorey',
+    'uniform', 'unpublished', 'variable', 'variant', 'variation', 'variegated', 'variety',
+    'varnished', 'vascular', 'vector', 'vegetative', 'vein', 'veinlet', 'velvety', 'vent',
+    'ventral', 'vermilion', 'vernacular', 'versatile', 'vessels', 'vestigial', 'viable',
+    'vigorous', 'vine', 'violet', 'volatile', 'voucher', 'vulnerable', 'wax', 'weed',
+    'whippy', 'whorl', 'wild', 'wilt', 'wing', 'winged', 'winter', 'withered', 'withering',
+    'woolly', 'zig-zag', 'zonation',
     'woody', 'aerial', 'erect', 'solid', 'evergreen', 'tree', 'trees',
     'shrub', 'shrubs', 'climber', 'climbers', 'leaf', 'leaves', 'flower',
     'flowers', 'fruit', 'fruits', 'seed', 'seeds', 'trunk', 'bark',
@@ -817,30 +1035,61 @@ export function lookupBotanicalTerm(rawWord, organKey = '', traitName = '', subO
     'narrowed', 'rounded', 'deeply', 'fleshy', 'colour', 'color', 'size',
     'type', 'types', 'bearing', 'stipules-and-their-types', 'plant'
   ]);
-  if (EXCLUDED_WORDS.has(clean)) return null;
+  if (!CUSTOM_TERM_MAP.has(clean) && EXCLUDED_WORDS.has(clean)) return null;
 
   // Helper to build returned match
   const buildResult = (termKey) => {
-    if (!termKey || EXCLUDED_WORDS.has(termKey)) return null;
+    if (!termKey || (!CUSTOM_TERM_MAP.has(termKey) && EXCLUDED_WORDS.has(termKey))) return null;
+    const kewEntry = getKewTermEntry(termKey);
+    const kewImages = kewEntry?.images || [];
+
+    // 0. Check admin-added custom terms first so updates take precedence everywhere
+    if (kewEntry?.isCustom) {
+      return {
+        term: kewEntry.term,
+        definition: kewEntry.definition,
+        category: 'Custom Botanical Term',
+        organ: getOrganForTerm(termKey, organKey, traitName, subOrgan),
+        images: kewImages,
+        kewId: kewEntry.id,
+        isCustom: true
+      };
+    }
+
     // 1. Check contextual dictionary first
     const contextual = getContextualTermData(termKey, organKey, traitName, subOrgan);
     if (contextual) {
       return {
         ...contextual,
-        image: contextual.image || GLOSSARY_TERM_IMAGES[termKey] || null
+        images: kewImages,
+        kewId: kewEntry?.id || null
       };
     }
 
-    // 2. Check general dictionary
+    // 2. Check curated plain-English dictionary
     if (BOTANICAL_GLOSSARY[termKey]) {
       return {
         term: termKey,
         definition: BOTANICAL_GLOSSARY[termKey],
         category: getTermCategory(termKey, organKey, traitName, subOrgan),
         organ: getOrganForTerm(termKey, organKey, traitName, subOrgan),
-        image: GLOSSARY_TERM_IMAGES[termKey] || null
+        images: kewImages,
+        kewId: kewEntry?.id || null
       };
     }
+
+    // 3. Fallback to full Kew Plant Glossary (3,663 entries)
+    if (kewEntry) {
+      return {
+        term: kewEntry.term,
+        definition: kewEntry.definition,
+        category: 'The Kew Plant Glossary',
+        organ: getOrganForTerm(termKey, organKey, traitName, subOrgan),
+        images: kewImages,
+        kewId: kewEntry.id
+      };
+    }
+
     return null;
   };
 

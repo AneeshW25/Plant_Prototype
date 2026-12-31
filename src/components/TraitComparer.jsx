@@ -2,7 +2,7 @@ import React from 'react';
 import { X, ArrowRight, Layers } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import GlossaryTooltip, { canonicalOrgan } from './detail/GlossaryTooltip';
-import { extractAllPlantImages } from '../services/plantService';
+import { isPlantOpenable } from '../utils/taxonomy';
 
 function stripFigCitation(str) {
   if (str === null || str === undefined) return '';
@@ -259,22 +259,24 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                           Sanskrit: {plant.sanskritName}
                         </div>
                       )}
-                      <Link
-                        to={`/plant/${plant.slug}`}
-                        onClick={onClose}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.3rem',
-                          marginTop: '0.75rem',
-                          fontSize: '0.8rem',
-                          color: 'var(--primary)',
-                          textDecoration: 'none',
-                          fontWeight: 600
-                        }}
-                      >
-                        View Profile <ArrowRight size={14} />
-                      </Link>
+                      {isPlantOpenable(plant) && (
+                        <Link
+                          to={`/plant/${plant.slug}`}
+                          onClick={onClose}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.3rem',
+                            marginTop: '0.75rem',
+                            fontSize: '0.8rem',
+                            color: 'var(--primary)',
+                            textDecoration: 'none',
+                            fontWeight: 600
+                          }}
+                        >
+                          View Profile <ArrowRight size={14} />
+                        </Link>
+                      )}
                     </th>
                   ))}
                 </tr>
@@ -318,7 +320,6 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                     </td>
                     {selectedPlants.map(plant => {
                       const organData = plant.traits?.[organKey] || {};
-                      const plantSpecimenImgs = extractAllPlantImages(plant);
                       return (
                         <td key={plant.id} style={{ padding: '0.85rem 1rem', borderLeft: '1px solid var(--table-border)', verticalAlign: 'top' }}>
                           <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-muted)' }}>
@@ -332,8 +333,6 @@ export default function TraitComparer({ selectedPlants = [], onRemovePlant, onCl
                                     organKey={canonicalOrgan(organKey)}
                                     traitName={k}
                                     subOrgan={organKey}
-                                    plant={plant}
-                                    allSpecimenImages={plantSpecimenImgs}
                                   />
                                 </li>
                               );
