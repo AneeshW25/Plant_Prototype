@@ -7836,6 +7836,115 @@ select option {
   margin-top: 1rem;
 }
 
+/* Structured Monograph Part Form Panels */
+.monograph-schema-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 0 1rem;
+  flex-wrap: wrap;
+}
+.monograph-schema-heading {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary, #f8fafc);
+}
+.monograph-expand-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.btn-inline-schema {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.14));
+  background: var(--surface-sunken, rgba(0, 0, 0, 0.2));
+  color: var(--text-muted, #94a3b8);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-inline-schema:hover {
+  color: var(--accent-teal, #14b8a6);
+  border-color: var(--accent-teal, #14b8a6);
+}
+.monograph-organs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.monograph-organ-panel {
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+.monograph-organ-panel-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  color: var(--text-primary, #f8fafc);
+  cursor: pointer;
+  text-align: left;
+}
+.monograph-organ-panel-head:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+.monograph-organ-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.monograph-organ-panel-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.monograph-count-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--text-muted, #94a3b8);
+}
+.monograph-count-badge.has-filled {
+  background: rgba(20, 184, 166, 0.18);
+  color: var(--accent-teal, #14b8a6);
+}
+.monograph-chevron {
+  transition: transform 0.2s ease;
+  color: var(--text-muted, #94a3b8);
+}
+.monograph-chevron.is-open {
+  transform: rotate(180deg);
+}
+.monograph-subfields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem 1rem;
+  padding: 0.9rem 1rem 1rem;
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+}
+.monograph-subfield-item {
+  margin-bottom: 0;
+}
+.monograph-subfield-label {
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+.monograph-subfield-input {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.86rem;
+}
+
 /* Form Groups */
 .form-group {
   display: flex;

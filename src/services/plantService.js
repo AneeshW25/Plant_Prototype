@@ -2,6 +2,7 @@ import { supabase } from './supabaseClient.js';
 import { staticPlantCatalog } from '../data/plantsData.js';
 import { getActiveOfflineSession } from './offlineDb.js';
 import { PERMISSIONS, hasRolePermission } from '../utils/rbac.js';
+import { normalizeTraitsToMonographSchema } from '../utils/monographSchema.js';
 
 function parseImageArrayField(rawValue) {
   if (!rawValue) return [];
@@ -286,7 +287,7 @@ function mapDbRecordToPlant(row) {
     floweringSeason: row.flowering_season || '',
     fruitingSeason: row.fruiting_season || '',
     description: row.description || '',
-    traits: typeof row.traits === 'string' ? JSON.parse(row.traits) : (row.traits || {}),
+    traits: normalizeTraitsToMonographSchema(typeof row.traits === 'string' ? JSON.parse(row.traits) : (row.traits || {})),
     synonyms: typeof row.synonyms === 'string' ? JSON.parse(row.synonyms) : (row.synonyms || []),
     organFolderImages,
     images: organFolderImages,
@@ -668,6 +669,7 @@ export async function saveCustomPlant(plant, options = {}) {
 
   const sanitizedPlant = {
     ...plant,
+    traits: normalizeTraitsToMonographSchema(plant.traits || {}),
     habit_images: parseImageArrayField(organMap.habit),
     stem_images: parseImageArrayField(organMap.stem),
     leaf_images: parseImageArrayField(organMap.leaf),
@@ -800,6 +802,7 @@ function mergeWithImageFallback(primary, fallback) {
     const activeMap = primary?.organFolderImages || primary?.images || {};
     return {
       ...primary,
+      traits: normalizeTraitsToMonographSchema(primary?.traits || {}),
       annotations: parseAnnotationsMap(primary?.annotations),
       imageTitles: pruneImageTitlesToImages(
         primary?.imageTitles ?? primary?.annotations?.__titles,
@@ -830,6 +833,7 @@ function mergeWithImageFallback(primary, fallback) {
   if (hasExplicitOrganContainer) {
     return {
       ...primary,
+      traits: normalizeTraitsToMonographSchema(primary?.traits || fallback?.traits || {}),
       annotations: mergedAnnotations,
       imageTitles: mergedImageTitles
     };
@@ -837,6 +841,7 @@ function mergeWithImageFallback(primary, fallback) {
 
   return {
     ...primary,
+    traits: normalizeTraitsToMonographSchema(primary?.traits || fallback?.traits || {}),
     organFolderImages: fallback.organFolderImages || primary.organFolderImages,
     images: fallback.images || primary.images,
     annotations: mergedAnnotations,
@@ -984,8 +989,9 @@ export async function fetchAllPlants() {
   // Merge static catalog, Supabase DB records, and custom admin-added plants
   const plantMap = new Map();
   staticPlantCatalog.forEach(p => {
-    if (p.slug) plantMap.set(p.slug, p);
-    if (p.id) plantMap.set(p.id, p);
+    const normalized = { ...p, traits: normalizeTraitsToMonographSchema(p.traits || {}) };
+    if (normalized.slug) plantMap.set(normalized.slug, normalized);
+    if (normalized.id) plantMap.set(normalized.id, normalized);
   });
   dbPlants.forEach(p => {
     const existing = plantMap.get(p.slug) || plantMap.get(p.id);
@@ -1072,6 +1078,7 @@ export async function fetchPlantBySlug(slug) {
   if (staticFallback) {
     const mergedStatic = {
       ...staticFallback,
+      traits: normalizeTraitsToMonographSchema(staticFallback.traits || {}),
       annotations: parseAnnotationsMap(staticFallback.annotations),
       imageTitles: parseImageTitlesMap(staticFallback.imageTitles ?? staticFallback.annotations?.__titles)
     };
@@ -1099,9 +1106,9 @@ export function extractAllPlantImages(plant, storageImages = []) {
 
     let dedupKey = lower;
     try {
-      dedupKey = decodeURIComponent(resolvedUrl).toLowerCase();
+      dedupKey = decodeURIComponent(resolvedUrl).trim().toLowerCase();
     } catch {
-      dedupKey = lower;
+      dedupKey = lower.trim();
     }
 
     if (
@@ -1196,11 +1203,21 @@ export function extractAllPlantImages(plant, storageImages = []) {
 export function getOrganImagesMap(plant, storageImages = []) {
   const images = extractAllPlantImages(plant, storageImages);
   const map = { habit: [], stem: [], leaf: [], flower: [], fruit: [] };
+  const seenKeys = new Set();
   images.forEach(img => {
     if (!img || !img.url || typeof img.url !== 'string') return;
     const cleanUrl = img.url.trim();
     const lower = cleanUrl.toLowerCase();
     if (!cleanUrl || lower === 'null' || lower === 'undefined' || lower.endsWith('/null') || lower.endsWith('/undefined')) return;
+
+    let dedupKey = lower;
+    try {
+      dedupKey = decodeURIComponent(cleanUrl).trim().toLowerCase();
+    } catch {
+      dedupKey = lower;
+    }
+    if (seenKeys.has(dedupKey)) return;
+    seenKeys.add(dedupKey);
 
     const key = img.organ.toLowerCase();
     const matchedKey = key.includes('habit') ? 'habit'
@@ -1210,9 +1227,7 @@ export function getOrganImagesMap(plant, storageImages = []) {
             : key.includes('fruit') ? 'fruit'
               : key;
     if (!map[matchedKey]) map[matchedKey] = [];
-    if (!map[matchedKey].includes(cleanUrl)) {
-      map[matchedKey].push(cleanUrl);
-    }
+    map[matchedKey].push(cleanUrl);
   });
   return map;
 }

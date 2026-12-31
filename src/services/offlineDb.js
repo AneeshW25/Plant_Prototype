@@ -491,11 +491,13 @@ export function updateOfflineUserPassword(identifier, newPassword) {
 }
 
 /**
- * Persist, read, and clear the active user session in localStorage.
+ * Persist, read, and clear the active user session in sessionStorage only
+ * so every new visit or tab opens signed out by default.
  */
 export function getActiveOfflineSession() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+    if (typeof window === 'undefined' || !window.sessionStorage) return null;
+    const raw = window.sessionStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -504,8 +506,8 @@ export function getActiveOfflineSession() {
 
 export function setActiveOfflineSession(user) {
   try {
-    if (user) {
-      localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(user));
+    if (user && typeof window !== 'undefined' && window.sessionStorage) {
+      window.sessionStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(user));
     }
   } catch (err) {
     console.warn('Failed to persist active session:', err);
@@ -514,7 +516,10 @@ export function setActiveOfflineSession(user) {
 
 export function clearActiveOfflineSession() {
   try {
-    localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+    if (typeof window !== 'undefined') {
+      window.sessionStorage?.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      window.localStorage?.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+    }
   } catch {
     // ignore
   }

@@ -29,11 +29,26 @@ import { clearPlantSessionData } from '../services/plantService';
 
 const AuthContext = createContext(null);
 
+function clearLegacyPersistentAuth() {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    window.localStorage.removeItem('flora_quick_session');
+    window.localStorage.removeItem('flora_quick_admin');
+    window.localStorage.removeItem('flora_db_active_session_v1');
+    Object.keys(window.localStorage).forEach((key) => {
+      if (key.startsWith('sb-') && key.endsWith('-auth-token')) {
+        window.localStorage.removeItem(key);
+      }
+    });
+  } catch {
+    // Ignore storage cleanup errors
+  }
+}
+
 function clearPreviousSessionData() {
+  clearLegacyPersistentAuth();
   try {
     if (typeof window !== 'undefined') {
-      window.localStorage?.removeItem('flora_quick_session');
-      window.localStorage?.removeItem('flora_quick_admin');
       window.sessionStorage?.clear();
     }
   } catch {
@@ -85,11 +100,13 @@ export function AuthProvider({ children }) {
   const [authError, setAuthError] = useState('');
   const [authSuccess, setAuthSuccess] = useState('');
 
-  // Initialize session from Supabase Auth & local storage on mount
+  // Initialize session for the current tab (always starts signed out by default on new visits)
   useEffect(() => {
     let isMounted = true;
 
     async function checkCurrentSession() {
+      clearLegacyPersistentAuth();
+
       if (supabase) {
         try {
           const { data: { session } } = await supabase.auth.getSession();
@@ -123,17 +140,6 @@ export function AuthProvider({ children }) {
           setUserRole(normalizeRole(activeUser.role));
           setLoading(false);
           return;
-        }
-
-        const quickSaved = localStorage.getItem('flora_quick_session') || localStorage.getItem('flora_quick_admin');
-        if (quickSaved) {
-          const parsed = JSON.parse(quickSaved);
-          if (parsed && parsed.role && isMounted) {
-            setUser(parsed);
-            setUserRole(normalizeRole(parsed.role));
-            setLoading(false);
-            return;
-          }
         }
       } catch {
         // Fallback

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { fetchAllPlants } from '../services/plantService';
 import { isPlantOpenable } from '../utils/taxonomy';
+import { MONOGRAPH_ORGAN_ORDER } from '../utils/monographSchema';
 import { useAuth } from '../context/AuthContext';
 import TaxonomicSuggestionModal from '../components/TaxonomicSuggestionModal';
 
@@ -162,21 +163,7 @@ export default function ComparePage({ comparedPlantIds = [], onToggleCompare, on
 
   // All unique morphological trait sections in standard botanical order
   const allTraitSections = useMemo(() => {
-    const STANDARD_ORDER = [
-      'plant habit',
-      'stem & bark',
-      'foliage & leaf',
-      'inflorescence & position',
-      'flower',
-      'calyx',
-      'corolla',
-      'disk',
-      'androecium',
-      'gynoecium',
-      'fruit & seed',
-      'fruit',
-      'seed'
-    ];
+    const STANDARD_ORDER = MONOGRAPH_ORGAN_ORDER.map(o => o.toLowerCase());
     const sections = new Set();
     selectedPlants.forEach(plant => {
       if (plant.traits) {

@@ -15,7 +15,8 @@ const SUB_ORGAN_SYNONYMS = {
   ],
   corolla: [
     'corolla', 'petal', 'petals', 'polypetalous', 'gamopetalous',
-    'corolla tube', 'corolla lobe', 'corolla lobes', 'upper lip', 'lower lip', 'throat'
+    'corolla tube', 'corolla lobe', 'corolla lobes', 'upper lip', 'lower lip', 'throat',
+    'scales of petals', 'petal scale', 'petal scales'
   ],
   disk: [
     'disk', 'disc', 'nectary', 'nectariferous'
@@ -28,20 +29,23 @@ const SUB_ORGAN_SYNONYMS = {
   gynoecium: [
     'gynoecium', 'pistil', 'carpel', 'carpels', 'ovary', 'style',
     'stigma', 'ovule', 'ovules', 'placenta', 'locule',
-    'monocarpellary', 'syncarpous'
+    'monocarpellary', 'syncarpous', 'nectary', 'nectaries',
+    'nectarine', 'nectarines', 'nectariferous'
   ],
   flower: [
     'flower', 'flowers', 'floral', 'floret', 'bract', 'bracts',
     'bracteole', 'bracteoles', 'pedicel', 'bud', 'buds', 'perianth',
-    'tepal', 'tepals', 'complete flower', 'whole flower'
+    'tepal', 'tepals', 'complete flower', 'whole flower',
+    'stages', 'flower stage', 'floral stage', 'pseudostipule', 'pseudostipules'
   ],
   seed: [
     'seed', 'seeds', 'stone', 'kernel', 'endocarp', 'testa',
     'cotyledon', 'cotyledons', 'hilum', 'embryo', 'dissected nut', 'dissected fruit'
   ],
   fruit: [
-    'fruit', 'fruits', 'fruiting', 'drupe', 'drupes', 'nut', 'nuts',
-    'berry', 'pod', 'capsule', 'receptacle', 'cashew apple', 'pericarp', 'mesocarp'
+    'fruit', 'fruits', 'fruiting', 'frutting', 'drupe', 'drupes', 'nut', 'nuts',
+    'berry', 'pod', 'capsule', 'receptacle', 'cashew apple', 'pericarp', 'mesocarp',
+    'mature fruit', 'mature fruiting', 'initial stage of fruit', 'latex'
   ],
   leaf: [
     'leaf', 'leaves', 'foliage', 'leaflet', 'leaflets', 'lamina',
@@ -512,31 +516,78 @@ function scoreImageForSubOrgan(organ, pairs, img, plant) {
   return figHits * 100 + titleHits * 65 + pinHits * 50 + fileHits * 40 + Math.min(rowScoreSum, 80);
 }
 
+function getCanonicalImageKey(img) {
+  const url = typeof img === 'string' ? img : img?.url;
+  if (!url || typeof url !== 'string') return '';
+  try {
+    return decodeURIComponent(url).trim().toLowerCase();
+  } catch {
+    return url.trim().toLowerCase();
+  }
+}
+
+function deduplicateImageList(images = []) {
+  const out = [];
+  const seen = new Set();
+  for (const img of images || []) {
+    const key = getCanonicalImageKey(img);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(img);
+  }
+  return out;
+}
+
+function getSpecificityTieWeight(catKey, organName) {
+  const keys = classifySubOrganKeys(organName);
+  if (catKey === 'flower') {
+    const isGenericFlowerOnly = keys.length === 1 && keys[0] === 'flower';
+    return isGenericFlowerOnly ? 0 : 1;
+  }
+  if (catKey === 'fruit') {
+    const isGenericFruitOnly = keys.length === 1 && keys[0] === 'fruit';
+    return isGenericFruitOnly ? 0 : 1;
+  }
+  return 1;
+}
+
 /**
  * Builds the photo-to-sub-organ alignment plan for a morphological category.
+ * Guarantees each specimen photo is assigned to at most one sub-organ and never duplicated.
  */
 export function buildSubOrganPhotoPlan({
   catKey,
   catTraits = [],
   catImages = [],
   allSpecimenImages = [],
+  excludedUrls = [],
   plant
 }) {
+  const uniqueCatImages = deduplicateImageList(catImages);
+  const uniqueAllImages = deduplicateImageList(allSpecimenImages);
+  const excludedKeys = new Set();
+  for (const item of excludedUrls || []) {
+    const k = getCanonicalImageKey(item);
+    if (k) excludedKeys.add(k);
+  }
+
   if (!Array.isArray(catTraits) || catTraits.length === 0) {
     return {
       useAlignedSubOrganRows: false,
       subOrganRows: [],
-      unmatchedCatImages: catImages
+      unmatchedCatImages: uniqueCatImages
     };
   }
 
   // Single sub-organ (e.g. Foliage & Leaf, Stem & Bark, Plant Habit)
   if (catTraits.length === 1) {
     const only = catTraits[0];
-    let images = catImages;
-    if (images.length === 0 && allSpecimenImages.length > 0) {
+    let images = uniqueCatImages;
+    if (images.length === 0 && uniqueAllImages.length > 0) {
       const fallbackMatched = [];
-      for (const img of allSpecimenImages) {
+      for (const img of uniqueAllImages) {
+        const key = getCanonicalImageKey(img);
+        if (!key || excludedKeys.has(key)) continue;
         if (scoreImageForSubOrgan(only.organ, only.pairs, img, plant) >= 100) {
           fallbackMatched.push(img);
         }
@@ -557,39 +608,81 @@ export function buildSubOrganPhotoPlan({
     };
   }
 
-  // Multi-sub-organ category (e.g. Flower & Inflorescence, Fruit & Seed)
-  const claimedUrls = new Set();
-  const rawRows = catTraits.map(({ organ, pairs }) => {
-    const scored = [];
-    for (let i = 0; i < catImages.length; i += 1) {
-      const img = catImages[i];
+  // Multi-sub-organ category (e.g. Flower & Inflorescence, Fruit & Seed):
+  // Assign each unique photo strictly once to its single highest-scoring sub-organ.
+  const claimedKeys = new Set();
+  const rowAssignments = catTraits.map(() => []);
+
+  uniqueCatImages.forEach((img, imgOrder) => {
+    const key = getCanonicalImageKey(img);
+    if (!key) return;
+
+    let bestRowIdx = -1;
+    let bestScore = 0;
+    let bestSpecificity = -1;
+
+    catTraits.forEach(({ organ, pairs }, rowIdx) => {
       const score = scoreImageForSubOrgan(organ, pairs, img, plant);
-      if (score > 0) {
-        scored.push({ img, score, order: i });
+      if (score <= 0) return;
+      const spec = getSpecificityTieWeight(catKey, organ);
+      if (
+        score > bestScore ||
+        (score === bestScore && spec > bestSpecificity)
+      ) {
+        bestScore = score;
+        bestSpecificity = spec;
+        bestRowIdx = rowIdx;
       }
+    });
+
+    if (bestRowIdx !== -1) {
+      rowAssignments[bestRowIdx].push({ img, score: bestScore, order: imgOrder });
+      claimedKeys.add(key);
     }
-    scored.sort((a, b) => (b.score - a.score) || (a.order - b.order));
+  });
 
-    let matchedImages = scored.map((s) => s.img);
+  // Cross-category fallback ONLY for sub-organs with no local match and ONLY using images
+  // not claimed by any sub-organ or owned by another visible organ category.
+  if (uniqueAllImages.length > 0) {
+    const unmatchedRows = catTraits
+      .map((t, idx) => ({ ...t, idx }))
+      .filter(({ idx }) => rowAssignments[idx].length === 0);
 
-    // Fallback: if no match inside catImages, allow explicit Fig citations across allSpecimenImages
-    if (matchedImages.length === 0 && allSpecimenImages.length > 0) {
-      const crossScored = [];
-      for (let i = 0; i < allSpecimenImages.length; i += 1) {
-        const img = allSpecimenImages[i];
-        const score = scoreImageForSubOrgan(organ, pairs, img, plant);
-        if (score >= 100) {
-          crossScored.push({ img, score, order: i });
+    if (unmatchedRows.length > 0) {
+      uniqueAllImages.forEach((img, imgOrder) => {
+        const key = getCanonicalImageKey(img);
+        if (!key || claimedKeys.has(key) || excludedKeys.has(key)) return;
+
+        let bestRowIdx = -1;
+        let bestScore = 99; // require >= 100 explicit citation match
+        let bestSpecificity = -1;
+
+        for (const { organ, pairs, idx } of unmatchedRows) {
+          const score = scoreImageForSubOrgan(organ, pairs, img, plant);
+          if (score < 100) continue;
+          const spec = getSpecificityTieWeight(catKey, organ);
+          if (
+            score > bestScore ||
+            (score === bestScore && spec > bestSpecificity)
+          ) {
+            bestScore = score;
+            bestSpecificity = spec;
+            bestRowIdx = idx;
+          }
         }
-      }
-      crossScored.sort((a, b) => (b.score - a.score) || (a.order - b.order));
-      matchedImages = crossScored.map((s) => s.img);
-    }
 
-    for (const img of matchedImages) {
-      if (img?.url) claimedUrls.add(img.url);
+        if (bestRowIdx !== -1) {
+          rowAssignments[bestRowIdx].push({ img, score: bestScore, order: imgOrder });
+          claimedKeys.add(key);
+        }
+      });
     }
+  }
 
+  const rawRows = catTraits.map(({ organ, pairs }, rowIdx) => {
+    const assigned = rowAssignments[rowIdx];
+    assigned.sort((a, b) => (b.score - a.score) || (a.order - b.order));
+    const matchedImages = assigned.map((entry) => entry.img);
     return {
       organ,
       pairs,
@@ -610,25 +703,37 @@ export function buildSubOrganPhotoPlan({
     };
   }
 
-  const unclaimedCatImages = catImages.filter((img) => img?.url && !claimedUrls.has(img.url));
+  const unclaimedCatImages = uniqueCatImages.filter((img) => {
+    const key = getCanonicalImageKey(img);
+    return key && !claimedKeys.has(key);
+  });
 
-  // If there is a general primary sub-organ matching catKey (e.g. "Flower" or "Fruit") that had no
-  // explicit matches of its own, route untagged category photos to it so they are immediately visible.
+  // Route remaining category photos to an existing sub-organ row (never into a separate section)
   if (unclaimedCatImages.length > 0) {
-    const generalRow = rawRows.find((r) => {
-      if (r.hasDirectMatch) return false;
-      const keys = classifySubOrganKeys(r.organ);
-      return keys.includes(catKey);
-    });
-    if (generalRow) {
-      generalRow.images = unclaimedCatImages;
+    const targetRow =
+      rawRows.find((r) => {
+        if (r.hasDirectMatch) return false;
+        const keys = classifySubOrganKeys(r.organ);
+        return keys.includes(catKey);
+      }) ||
+      rawRows.find((r) => {
+        const keys = classifySubOrganKeys(r.organ);
+        return keys.includes(catKey);
+      }) ||
+      rawRows[0];
+    if (targetRow) {
+      targetRow.images = [...targetRow.images, ...unclaimedCatImages];
       for (const img of unclaimedCatImages) {
-        if (img?.url) claimedUrls.add(img.url);
+        const key = getCanonicalImageKey(img);
+        if (key) claimedKeys.add(key);
       }
     }
   }
 
-  const finalUnmatched = catImages.filter((img) => img?.url && !claimedUrls.has(img.url));
+  const finalUnmatched = uniqueCatImages.filter((img) => {
+    const key = getCanonicalImageKey(img);
+    return key && !claimedKeys.has(key);
+  });
 
   return {
     useAlignedSubOrganRows: true,

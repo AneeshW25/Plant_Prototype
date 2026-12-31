@@ -15,7 +15,8 @@ import {
   BookOpen,
   MapPin,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  ChevronDown
 } from 'lucide-react';
 import {
   saveCustomPlant,
@@ -28,6 +29,11 @@ import {
 } from '../services/plantService';
 import { useAuth } from '../context/AuthContext';
 import AnnotationEditor from '../components/AnnotationEditor';
+import {
+  MONOGRAPH_ORGAN_SCHEMA,
+  createEmptyMonographDraft,
+  sanitizeMonographDraftForSave
+} from '../utils/monographSchema';
 
 const ORGAN_PHOTO_CONFIG = [
   { key: 'habit', title: 'Habit Photos', empty: 'No habit photos uploaded.' },
@@ -91,17 +97,38 @@ export default function AddPlantPage() {
   const [fruitingSeason, setFruitingSeason] = useState('');
   const [overviewDescription, setOverviewDescription] = useState('');
 
-  // 3. Organ Morphology Details
-  const [habitDescription, setHabitDescription] = useState('');
-  const [stemDescription, setStemDescription] = useState('');
-  const [leafDescription, setLeafDescription] = useState('');
-  const [inflorescenceDescription, setInflorescenceDescription] = useState('');
-  const [calyxDescription, setCalyxDescription] = useState('');
-  const [corollaDescription, setCorollaDescription] = useState('');
-  const [androeciumDescription, setAndroeciumDescription] = useState('');
-  const [gynoeciumDescription, setGynoeciumDescription] = useState('');
-  const [fruitDescription, setFruitDescription] = useState('');
-  const [seedDescription, setSeedDescription] = useState('');
+  // 3. Organ Morphology Details (strict canonical monograph table format)
+  const [monographTraits, setMonographTraits] = useState(() => createEmptyMonographDraft());
+  const [expandedOrgans, setExpandedOrgans] = useState(() => ({
+    Habit: true,
+    Stem: true,
+    Leaf: true
+  }));
+
+  const handleTraitFieldChange = (organ, field, value) => {
+    setMonographTraits((prev) => ({
+      ...prev,
+      [organ]: {
+        ...(prev[organ] || {}),
+        [field]: value
+      }
+    }));
+  };
+
+  const toggleOrganPanel = (organ) => {
+    setExpandedOrgans((prev) => ({
+      ...prev,
+      [organ]: !prev[organ]
+    }));
+  };
+
+  const setAllOrganPanels = (isOpen) => {
+    const next = {};
+    MONOGRAPH_ORGAN_SCHEMA.forEach(({ organ }) => {
+      next[organ] = isOpen;
+    });
+    setExpandedOrgans(next);
+  };
 
   // 4. Specimen Photos & Annotations by Organ
   const [organPhotos, setOrganPhotos] = useState({
@@ -187,28 +214,14 @@ export default function AddPlantPage() {
       setFruitingSeason(record.fruitingSeason || '');
       setOverviewDescription(record.description || '');
 
-      const t = record.traits || {};
-      const readOrganDesc = (keys) => {
-        for (const k of keys) {
-          if (t[k] && typeof t[k] === 'object') {
-            if (t[k].Description) return t[k].Description;
-            const firstVal = Object.values(t[k]).find((v) => v && String(v).trim());
-            if (firstVal) return String(firstVal);
-          }
-        }
-        return '';
-      };
-
-      setHabitDescription(readOrganDesc(['Habit', 'Plant Habit']));
-      setStemDescription(readOrganDesc(['Stem', 'Stem & Bark']));
-      setLeafDescription(readOrganDesc(['Leaf', 'Foliage & Leaf']));
-      setInflorescenceDescription(readOrganDesc(['Inflorescence', 'Inflorescence & Position']));
-      setCalyxDescription(readOrganDesc(['Calyx']));
-      setCorollaDescription(readOrganDesc(['Corolla']));
-      setAndroeciumDescription(readOrganDesc(['Androecium']));
-      setGynoeciumDescription(readOrganDesc(['Gynoecium']));
-      setFruitDescription(readOrganDesc(['Fruit', 'Fruit & Seed']));
-      setSeedDescription(readOrganDesc(['Seed']));
+      const hydratedDraft = createEmptyMonographDraft(record.traits || {});
+      setMonographTraits(hydratedDraft);
+      const nextExpanded = {};
+      MONOGRAPH_ORGAN_SCHEMA.forEach(({ organ }) => {
+        const hasValues = Object.values(hydratedDraft[organ] || {}).some((v) => v && String(v).trim() !== '');
+        if (hasValues || organ === 'Habit') nextExpanded[organ] = true;
+      });
+      setExpandedOrgans(nextExpanded);
 
       const storageImages = await fetchPlantStorageImages(record, editSlug, 2500);
       if (!active) return;
@@ -655,23 +668,8 @@ export default function AddPlantPage() {
 
       const slug = existingPlant?.slug || generateSlug(scientificName);
 
-      // Build traits structure, preserving existing trait sections when modifying
-      const traits = existingPlant?.traits ? { ...existingPlant.traits } : {};
-      const mergeOrganTrait = (primaryKey, altKey, val) => {
-        if (!val) return;
-        const targetKey = traits[altKey] ? altKey : primaryKey;
-        traits[targetKey] = { ...(traits[targetKey] || {}), Description: val };
-      };
-      mergeOrganTrait('Habit', 'Plant Habit', habitDescription);
-      mergeOrganTrait('Stem', 'Stem & Bark', stemDescription);
-      mergeOrganTrait('Leaf', 'Foliage & Leaf', leafDescription);
-      mergeOrganTrait('Inflorescence', 'Inflorescence & Position', inflorescenceDescription);
-      if (calyxDescription) traits.Calyx = { ...(traits.Calyx || {}), Description: calyxDescription };
-      if (corollaDescription) traits.Corolla = { ...(traits.Corolla || {}), Description: corollaDescription };
-      if (androeciumDescription) traits.Androecium = { ...(traits.Androecium || {}), Description: androeciumDescription };
-      if (gynoeciumDescription) traits.Gynoecium = { ...(traits.Gynoecium || {}), Description: gynoeciumDescription };
-      mergeOrganTrait('Fruit', 'Fruit & Seed', fruitDescription);
-      if (seedDescription) traits.Seed = { ...(traits.Seed || {}), Description: seedDescription };
+      // Build canonical traits structure strictly matching the 11-organ monograph schema (no Description fields)
+      const traits = sanitizeMonographDraftForSave(monographTraits);
 
       // Upload pending raw files to Supabase Storage and resolve final URLs + annotations + titles.
       // Never store blob: URLs and only attach annotations/titles for uploads that succeed.
@@ -771,7 +769,7 @@ export default function AddPlantPage() {
         synonyms: synonyms.filter(s => s.name.trim()),
         floweringSeason: floweringSeason.trim(),
         fruitingSeason: fruitingSeason.trim(),
-        description: overviewDescription.trim() || habitDescription.trim() || `${fullName} in family ${family.trim()}.`,
+        description: overviewDescription.trim() || monographTraits.Habit?.Habit?.trim() || `${fullName} in family ${family.trim()}.`,
         traits: traits,
         organFolderImages,
         images: organFolderImages,
@@ -1165,106 +1163,97 @@ export default function AddPlantPage() {
 
             <div className="form-group">
               <label className="form-label" htmlFor="overview-desc">
-                General Overview & Habit
+                General Overview
               </label>
               <textarea
                 id="overview-desc"
                 className="form-textarea"
                 rows="3"
-                placeholder="Large woody perennial shrub or small tree up to 3–5 m in height, branching profusely..."
+                placeholder="Summary narrative for the top species overview..."
                 value={overviewDescription}
                 onChange={(e) => setOverviewDescription(e.target.value)}
               />
             </div>
 
-            <div className="organ-fields-grid">
-              <div className="form-group">
-                <label className="form-label">Stem & Bark</label>
-                <textarea
-                  className="form-textarea"
-                  rows="2"
-                  placeholder="Cylindrical, woody, lenticellate, greyish-brown bark..."
-                  value={stemDescription}
-                  onChange={(e) => setStemDescription(e.target.value)}
-                />
+            <div className="monograph-schema-toolbar">
+              <div>
+                <h3 className="monograph-schema-heading">Organ &amp; Part Monograph Characteristics</h3>
+                <p className="field-hint">
+                  Structured botanical characteristics per part (Habit through Seed). Empty fields are omitted on publish.
+                </p>
               </div>
+              <div className="monograph-expand-actions">
+                <button
+                  type="button"
+                  className="btn-inline-schema"
+                  onClick={() => setAllOrganPanels(true)}
+                >
+                  Expand All
+                </button>
+                <button
+                  type="button"
+                  className="btn-inline-schema"
+                  onClick={() => setAllOrganPanels(false)}
+                >
+                  Collapse All
+                </button>
+              </div>
+            </div>
 
-              <div className="form-group">
-                <label className="form-label">Leaves & Venation</label>
-                <textarea
-                  className="form-textarea"
-                  rows="2"
-                  placeholder="Simple, alternate, ovate-lanceolate, pinnately veined with entire or coarsely dentate margins..."
-                  value={leafDescription}
-                  onChange={(e) => setLeafDescription(e.target.value)}
-                />
-              </div>
+            <div className="monograph-organs-stack">
+              {MONOGRAPH_ORGAN_SCHEMA.map(({ organ, fields }) => {
+                const organValues = monographTraits[organ] || {};
+                const filledCount = fields.filter((f) => organValues[f] && String(organValues[f]).trim() !== '').length;
+                const isOpen = Boolean(expandedOrgans[organ]);
 
-              <div className="form-group">
-                <label className="form-label">Inflorescence</label>
-                <textarea
-                  className="form-textarea"
-                  rows="2"
-                  placeholder="Flowers solitary, pendulous, borne in leaf axils or branch forks..."
-                  value={inflorescenceDescription}
-                  onChange={(e) => setInflorescenceDescription(e.target.value)}
-                />
-              </div>
+                return (
+                  <div key={organ} className={`monograph-organ-panel ${isOpen ? 'is-open' : ''}`}>
+                    <button
+                      type="button"
+                      className="monograph-organ-panel-head"
+                      onClick={() => toggleOrganPanel(organ)}
+                      aria-expanded={isOpen}
+                    >
+                      <div className="monograph-organ-panel-title">
+                        <Leaf size={15} className="section-icon" />
+                        <span>{organ}</span>
+                      </div>
+                      <div className="monograph-organ-panel-meta">
+                        <span className={`monograph-count-badge ${filledCount > 0 ? 'has-filled' : ''}`}>
+                          {filledCount} / {fields.length}
+                        </span>
+                        <ChevronDown
+                          size={16}
+                          className={`monograph-chevron ${isOpen ? 'is-open' : ''}`}
+                        />
+                      </div>
+                    </button>
 
-              <div className="form-group">
-                <label className="form-label">Calyx</label>
-                <textarea
-                  className="form-textarea"
-                  rows="2"
-                  placeholder="Synsepalous, tubular, 5-lobed at apex, persistent or circumscissile at base..."
-                  value={calyxDescription}
-                  onChange={(e) => setCalyxDescription(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">Corolla</label>
-                <textarea
-                  className="form-textarea"
-                  rows="2"
-                  placeholder="Sympetalous, large trumpet-shaped (infundibuliform), 5 recurved teeth, fragrant..."
-                  value={corollaDescription}
-                  onChange={(e) => setCorollaDescription(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">Androecium (Stamens)</label>
-                <textarea
-                  className="form-textarea"
-                  rows="2"
-                  placeholder="5 stamens, epipetalous, inserted near middle of corolla tube, anthers dithecous..."
-                  value={androeciumDescription}
-                  onChange={(e) => setAndroeciumDescription(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">Gynoecium (Pistil)</label>
-                <textarea
-                  className="form-textarea"
-                  rows="2"
-                  placeholder="Bicarpellary, syncarpous, superior ovary, 2-locular with swollen axile placentae, style filiform, stigma bilobed..."
-                  value={gynoeciumDescription}
-                  onChange={(e) => setGynoeciumDescription(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">Fruit & Seeds</label>
-                <textarea
-                  className="form-textarea"
-                  rows="2"
-                  placeholder="Smooth, indehiscent berry or woody unarmed capsule containing numerous flattened corky seeds..."
-                  value={fruitDescription}
-                  onChange={(e) => setFruitDescription(e.target.value)}
-                />
-              </div>
+                    {isOpen && (
+                      <div className="monograph-subfields-grid">
+                        {fields.map((field) => {
+                          const inputId = `trait-${organ}-${field}`.replace(/[^a-zA-Z0-9_-]/g, '-');
+                          return (
+                            <div key={field} className="form-group monograph-subfield-item">
+                              <label className="form-label monograph-subfield-label" htmlFor={inputId}>
+                                {field}
+                              </label>
+                              <input
+                                id={inputId}
+                                type="text"
+                                className="form-input monograph-subfield-input"
+                                placeholder={`Enter ${field.toLowerCase()}...`}
+                                value={organValues[field] || ''}
+                                onChange={(e) => handleTraitFieldChange(organ, field, e.target.value)}
+                              />
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
             <div className="form-step-actions">

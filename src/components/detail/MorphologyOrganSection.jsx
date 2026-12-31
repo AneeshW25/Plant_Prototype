@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Info, Search, X, Leaf, Maximize2, ChevronLeft, ChevronRight, ChevronDown, Tag, Camera } from 'lucide-react';
 import { handleImageError, getImageAnnotations, getImageTitle } from '../../services/plantService';
 import { buildSubOrganPhotoPlan, matchImagesForTraitRow, sortSubOrgansByCategory } from '../../utils/organPhotoMatcher';
+import { normalizeTraitsToMonographSchema } from '../../utils/monographSchema';
 import GlossaryTooltip from './GlossaryTooltip';
 import AnnotatedImage from '../AnnotatedImage';
 
@@ -332,6 +333,13 @@ function OrganContentBlock({
   onNextPhoto,
   handleOpenLightbox
 }) {
+  const excludedUrls = useMemo(() => {
+    const catSet = new Set(catImages.map((img) => img?.url).filter(Boolean));
+    return allSpecimenImages
+      .filter((img) => img?.url && !catSet.has(img.url))
+      .map((img) => img.url);
+  }, [catImages, allSpecimenImages]);
+
   const plan = useMemo(
     () =>
       buildSubOrganPhotoPlan({
@@ -339,9 +347,10 @@ function OrganContentBlock({
         catTraits,
         catImages,
         allSpecimenImages,
+        excludedUrls,
         plant
       }),
-    [cat.key, catTraits, catImages, allSpecimenImages, plant]
+    [cat.key, catTraits, catImages, allSpecimenImages, excludedUrls, plant]
   );
 
   // Aligned per-sub-organ rows (e.g. Inflorescence, Flower, Calyx, Corolla, Disk, Androecium, Gynoecium)
@@ -349,77 +358,43 @@ function OrganContentBlock({
     const isMultiSubOrgan = plan.subOrganRows.length > 1;
 
     return (
-      <>
-        <div className="organ-suborgan-rows">
-          {plan.subOrganRows.map((row, rIdx) => {
-            const selectionKey = isMultiSubOrgan ? `${cat.key}::${row.organ}` : cat.key;
-            const selectedIdx = selectedPhotoMap[selectionKey] || 0;
+      <div className="organ-suborgan-rows">
+        {plan.subOrganRows.map((row, rIdx) => {
+          const selectionKey = isMultiSubOrgan ? `${cat.key}::${row.organ}` : cat.key;
+          const selectedIdx = selectedPhotoMap[selectionKey] || 0;
 
-            return (
-              <div
-                key={row.organ}
-                className={`organ-suborgan-row ${rIdx > 0 ? 'has-divider' : ''}`}
-              >
-                <AlignedPhotoTraitsRow
-                  cat={cat}
-                  subOrgans={[{ organ: row.organ, pairs: row.pairs }]}
-                  rowImages={row.images}
-                  badgeLabel={isMultiSubOrgan ? row.organ : cat.title}
-                  emptyTitle={isMultiSubOrgan ? `No ${row.organ} Photo` : `No ${cat.title} Photo`}
-                  emptyDesc={
-                    isMultiSubOrgan
-                      ? `No specimen photo specifically matched to ${row.organ} yet.`
-                      : 'Herbarium or field specimen photo not yet cataloged for this organ.'
-                  }
-                  selectionKey={selectionKey}
-                  selectedIdx={selectedIdx}
-                  onSelectPhoto={onSelectPhoto}
-                  onPrevPhoto={onPrevPhoto}
-                  onNextPhoto={onNextPhoto}
-                  plant={plant}
-                  handleOpenLightbox={handleOpenLightbox}
-                  showSubOrganHeader={isMultiSubOrgan}
-                  showInlineThumbStrip={isMultiSubOrgan}
-                  showBottomThumbStrip={!isMultiSubOrgan}
-                  isCompactEmpty={isMultiSubOrgan}
-                />
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Keep any untagged/extra category photos accessible at the bottom */}
-        {plan.unmatchedCatImages.length > 0 && (
-          <div className="organ-thumb-strip-container organ-thumb-strip-below">
-            <div className="thumb-strip-header">
-              <span>Additional {cat.title} Specimen Photos:</span>
-              <span className="thumb-strip-counter">({plan.unmatchedCatImages.length})</span>
+          return (
+            <div
+              key={row.organ}
+              className={`organ-suborgan-row ${rIdx > 0 ? 'has-divider' : ''}`}
+            >
+              <AlignedPhotoTraitsRow
+                cat={cat}
+                subOrgans={[{ organ: row.organ, pairs: row.pairs }]}
+                rowImages={row.images}
+                badgeLabel={isMultiSubOrgan ? row.organ : cat.title}
+                emptyTitle={isMultiSubOrgan ? `No ${row.organ} Photo` : `No ${cat.title} Photo`}
+                emptyDesc={
+                  isMultiSubOrgan
+                    ? `No specimen photo specifically matched to ${row.organ} yet.`
+                    : 'Herbarium or field specimen photo not yet cataloged for this organ.'
+                }
+                selectionKey={selectionKey}
+                selectedIdx={selectedIdx}
+                onSelectPhoto={onSelectPhoto}
+                onPrevPhoto={onPrevPhoto}
+                onNextPhoto={onNextPhoto}
+                plant={plant}
+                handleOpenLightbox={handleOpenLightbox}
+                showSubOrganHeader={isMultiSubOrgan}
+                showInlineThumbStrip={isMultiSubOrgan}
+                showBottomThumbStrip={!isMultiSubOrgan}
+                isCompactEmpty={isMultiSubOrgan}
+              />
             </div>
-            <div className="organ-thumb-strip">
-              {plan.unmatchedCatImages.map((img, idx) => {
-                const thumbTitle = img.title || getImageTitle(plant, img.url);
-                return (
-                  <button
-                    key={img.url || idx}
-                    type="button"
-                    className="organ-thumb-btn"
-                    onClick={() => handleOpenLightbox && handleOpenLightbox(img)}
-                    title={thumbTitle ? `${thumbTitle} — Click to view fullscreen` : `View ${cat.title} photo`}
-                    aria-label={thumbTitle || `View additional ${cat.title} photo ${idx + 1}`}
-                  >
-                    <img
-                      src={img.url}
-                      alt={thumbTitle || `${plant.name} ${cat.title} #${idx + 1}`}
-                      loading="lazy"
-                      onError={handleImageError}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-      </>
+          );
+        })}
+      </div>
     );
   }
 
@@ -513,11 +488,18 @@ export default function MorphologyOrganSection({
 
   if (!plant) return null;
 
+  // Normalize traits to canonical 11-organ monograph schema (no generic Description fields)
+  const canonicalTraits = plant.traits ? normalizeTraitsToMonographSchema(plant.traits) : {};
+
   // Process Trait Cards & Trait Filter
-  const validOrgans = plant.traits ? Object.entries(plant.traits)
+  const validOrgans = Object.entries(canonicalTraits)
     .map(([organ, rawProps]) => {
       let validPairs = Object.entries(rawProps || {}).filter(
-        ([, v]) => v !== null && v !== undefined && String(v).trim() !== ''
+        ([k, v]) =>
+          k.toLowerCase().trim() !== 'description' &&
+          v !== null &&
+          v !== undefined &&
+          String(v).trim() !== ''
       );
 
       if (traitSearchQuery.trim() !== '') {
@@ -529,7 +511,7 @@ export default function MorphologyOrganSection({
 
       return { organ, pairs: validPairs };
     })
-    .filter(item => item.pairs.length > 0) : [];
+    .filter(item => item.pairs.length > 0);
 
   const getOrganCategory = (organName) => {
     if (!organName) return 'other';
